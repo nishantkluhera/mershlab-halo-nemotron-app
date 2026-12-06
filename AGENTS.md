@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Research dashboard architecture
+- Keep submitted telemetry and illustrative scenarios in `src/lib/research-data.ts`, independent of rendering, so comparisons share exact values and can be tested.
+- Implement the five research views as client-state tabs on the index route; this is one explicitly requested interactive dashboard, not separate marketing pages.
+- Treat the trajectory viewer as an illustrative local replay, never as a live White Circle API verdict; no external service is called by this dashboard.
