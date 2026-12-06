@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Check, Copy, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { Check, Copy, ExternalLink, FileCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { platforms } from '@/lib/research-data';
@@ -20,6 +20,6 @@ export function RepoLink({ file, compact = false }: { file?: string; compact?: b
   return <Button asChild variant="link" size="sm"><a href={`${repositoryUrl}${file ? `/blob/main/${file}` : ''}`} target="_blank" rel="noreferrer">{compact ? 'View source' : file || 'View repository'}<ExternalLink /></a></Button>;
 }
 export function PlatformGrid() {
-  return <><div className="platform-grid">{platforms.map(p => <article className="platform-card" key={p.name}><div className="platform-top"><span className="platform-mark">{p.mark}</span><ArrowUpRight size={16} className="text-muted-foreground" /></div><span className="eyebrow text-telemetry">{p.category}</span><h3>{p.name}</h3><p>{p.text}</p><div className="platform-source"><RepoLink file={p.file} compact /></div></article>)}</div><p className="evidence-note">Platforms used, not endorsements. Metrics are from the supplied submission telemetry; this dashboard does not run live partner checks.</p></>;
+  return <><div className="platform-grid">{platforms.map(p => <article className={`platform-card ${p.name === 'Lovable' ? 'md:col-span-3 platform-card-wide' : ''}`} key={p.name}><div className="platform-top"><span className="platform-mark">{p.mark}</span><FileCheck size={16} className="text-muted-foreground" aria-hidden="true" /></div><span className="eyebrow text-telemetry">{p.category}</span><h3>{p.name}</h3><p>{p.text}</p><div className="platform-source"><RepoLink file={p.file} compact /></div></article>)}</div><p className="evidence-note">Platforms used, not endorsements. Metrics are from the supplied submission telemetry; this dashboard does not run live partner checks.</p></>;
 }
 export function Legend({ guard = false }: { guard?: boolean }) { return <div className="chart-legend"><span><i className="dot bg-attack"/>Base Nemotron</span><span><i className="dot bg-primary"/>ad-dpo-v2</span>{guard && <span><i className="dot bg-telemetry"/>+ White Circle</span>}</div>; }

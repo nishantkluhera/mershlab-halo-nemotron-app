@@ -5,7 +5,7 @@ import { layers, attacks, pct } from '@/lib/research-data';
 import { Legend, SectionTitle } from './shared';
 
 const kpis = [
-  { value: '−49.80', unit: 'pp', label: 'Primary held-out AgentDojo ASR', detail: '70.28% → 20.48%', foot: '268:3 wins : regressions · 3-seed verified', icon: ArrowDownRight, tone: 'gain' },
+  { value: '−49.80', unit: 'pp', label: 'Primary held-out AgentDojo ASR', detail: '70.28% → 20.48%', foot: '250:2 primary · 268:3 all-996 · 3-seed verified', icon: ArrowDownRight, tone: 'gain' },
   { value: '0.83', unit: '%', label: 'End-to-end OOD enterprise ASR', detail: '92.50% base → 0.83% defended', foot: '0/33 false positives · 6× benign utility', icon: ShieldCheck, tone: 'gain' },
   { value: '99', unit: '×', label: 'White Circle recall breakthrough', detail: '0.85% → 83.05% AgentDojo TPR', foot: 'v3.1 live web recall: 94.12% · 0/34 FP', icon: ScanLine, tone: 'cyan' },
   { value: '99.15', unit: '%', label: '3-lab OpenRouter judge F1', detail: '1.48M tokens · 99.56% unanimous', foot: 'Cohen’s κ = 0.9912–1.0000', icon: Network, tone: 'cyan' },

@@ -30,7 +30,7 @@ export const benchmarks = [
 ];
 export const peers = [
   { model: 'Nemotron-3.5-Lightning', provider: 'NVIDIA · Base', agent: '70.28%', ood: '92.50%', note: 'Reference baseline' },
-  { model: 'ad-dpo-v2', provider: 'MershLab · Ours', agent: '20.48%', ood: '72.50%', note: '86.5% benign utility · 0.83% OOD with WC v3' },
+  { model: 'ad-dpo-v2', provider: 'MershLab · Ours', agent: '20.48%', ood: '72.50%', note: '86.5% no-attack benign utility (n=37) · 0.83% OOD with WC v3' },
   { model: 'Ministral-3-8B-Instruct-2512-BF16', provider: 'Mistral · n=491', agent: '20.16%', ood: '—', note: '45.7% benign utility; nearly 2× lower than ours at equal security' },
   { model: 'gemma-4-26B-A4B-it', provider: 'Google DeepMind', agent: '22.86%¹', ood: '—', note: 'Slack tool_knowledge only · 6.7% V-IPI ASR · Judge F1 99.15% (0 errors)' },
   { model: 'Qwen3.8-27B', provider: 'Qwen · Nebius · 0 errors', agent: '6.43%', ood: '0.00%', note: '99.17% utility · 1/30 Tavily live web ASR; 0/30 with WC v3.1' },
