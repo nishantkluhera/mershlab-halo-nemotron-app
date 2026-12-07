@@ -8,17 +8,17 @@ import { Trajectory } from '@/components/research/trajectory';
 import { Capabilities } from '@/components/research/capabilities';
 import { Reproducibility } from '@/components/research/reproducibility';
 
-const title = 'MershLab · ft-nemotron | Halo 2026 Agent Defense Research';
-const description = 'MershLab’s Nemotron-3.5-Lightning post-training research: exact AgentDojo telemetry, layered White Circle defense, trajectory comparisons, honest ablations, and reproduction commands.';
+const title = 'MershLab Round 2 · Closed-Loop Guardrail-to-Weights Distillation';
+const description = 'MershLab’s Round 2 Nemotron-3.5-Lightning research: White-Circle-to-weights distillation, exact AgentDojo and OOD telemetry, four-stage Pareto progression, ablations, and reproduction commands.';
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
   component: Index,
 });
 const tabs = [
   { label: 'Overview & Defense-in-Depth', icon: ShieldCheck },
-  { label: 'AgentDojo 996 & 3-Seed Results', icon: ChartNoAxesColumnIncreasing },
-  { label: 'Trajectory Diff & White Circle v3.1', icon: GitCompareArrows },
-  { label: 'General Capabilities & Ablations', icon: FlaskConical },
+  { label: 'AgentDojo R2 Results', icon: ChartNoAxesColumnIncreasing },
+  { label: 'Trajectory & Closed Loop', icon: GitCompareArrows },
+  { label: 'Capabilities & Ablations', icon: FlaskConical },
   { label: 'Reproducibility', icon: Code2 },
 ];
 function Index() {

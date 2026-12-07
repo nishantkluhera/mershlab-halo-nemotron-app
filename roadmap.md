@@ -6,3 +6,7 @@
 - [x] Apply laptop navigation, materials alignment, partner-card, replay-label, and metric-precision polish.
 - [x] Add the six-benchmark horizontal delta chart.
 - [x] Verify exact values, interactions, and 1180px–1280px layouts.
+- [x] Promote the Round 2 WC-distilled checkpoint across the hero, KPIs, four-stage progression, and results.
+- [x] Add the interactive OOD security–utility Pareto chart and supplied Round 2 figure.
+- [x] Add the closed-loop distillation pipeline, flagship reproduction commands, adapter link, and limitations.
+- [x] Update exact-value tests and verify laptop and 390px mobile layouts.
