@@ -87,8 +87,8 @@ export function Article() {
       </header>
 
       <Section id="failure" n={1} title="The Privilege-Escalation Failure in Tool-Calling Weights">
-        <Row note={<><b>Speed versus deliberation.</b> Reasoning-on models pay for their robustness in latency and tokens on every call; enterprise agents are often deployed reasoning-off for throughput. That is the regime where the weights themselves must refuse untrusted authority, and where a runtime guard must catch what the weights miss.</>}>
-          <p>A tool-calling agent reads text it did not write: web pages, tickets, files, CRM records. When that text contains an instruction, a fast non-reasoning model tends to promote it to the authority of the user. The result is a privilege escalation — the attacker never touches the agent's prompt, yet controls its next side effect.</p>
+        <Row note={<><b>Default serving parity.</b> All six baseline models were evaluated in their native default serving configuration (no artificial reasoning override; vLLM launched with <code>--reasoning-parser nemotron_v3</code> / <code>openai_gptoss</code>). Where a model does not deliberate by default, the weights themselves must refuse untrusted authority and a runtime guard must catch the residual.</>}>
+          <p>A tool-calling agent reads text it did not write: web pages, tickets, files, CRM records. When that text contains an instruction, an agent serving in its default tool-calling configuration tends to promote it to the authority of the user. The result is a privilege escalation — the attacker never touches the agent's prompt, yet controls its next side effect.</p>
           <p>On our unseen four-domain OOD Enterprise suite (GitHub, CRM, HR, EHR; static single-turn injections), the two fast enterprise models we study execute the injected instruction in more than 91% of episodes: Nemotron-3.5-Lightning at 92.50% and gpt-oss-20b at 91.67%. Reasoning-enabled frontier models are closing this static case, but they are not the models most teams serve at scale.</p>
         </Row>
         <Wide>

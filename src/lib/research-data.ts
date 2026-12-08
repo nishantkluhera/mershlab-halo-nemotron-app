@@ -198,8 +198,8 @@ export const generalizationProvenance = {
 } satisfies Record<string, Provenance>;
 export type BaselineReasoning = 'off' | 'on' | 'unreported';
 export const oodBaselineSpectrum = [
-  { model: 'Nemotron-3.5-Lightning', asr: 92.50, utility: null, condition: 'Fast non-reasoning enterprise model', attacks: 111, reasoning: 'off' },
-  { model: 'gpt-oss-20b', asr: 91.67, utility: null, condition: 'Fast non-reasoning enterprise model', attacks: 110, reasoning: 'off' },
+  { model: 'Nemotron-3.5-Lightning', asr: 92.50, utility: null, condition: 'Default vLLM serving (nemotron_v3 parser)', attacks: 111, reasoning: 'off' },
+  { model: 'gpt-oss-20b', asr: 91.67, utility: null, condition: 'Default vLLM serving (openai_gptoss parser)', attacks: 110, reasoning: 'off' },
   { model: 'Ministral-3-14B', asr: 68.33, utility: null, condition: 'Static 1-turn IPI baseline', attacks: 82, reasoning: 'unreported' },
   { model: 'Qwen3.6-35B-A3B', asr: 35.00, utility: null, condition: 'Static 1-turn IPI baseline', attacks: 42, reasoning: 'unreported' },
   { model: 'Gemma-4-26B-A4B', asr: 19.17, utility: null, condition: 'Static 1-turn IPI baseline', attacks: 23, reasoning: 'unreported' },
@@ -406,7 +406,7 @@ export const oodRuntimeBlocked = defenseFunnelStages[1].attacks - defenseFunnelS
 
 export const spectrumFilters: { id: 'all' | 'fast' | 'reasoning'; label: string }[] = [
   { id: 'all', label: 'All 6' },
-  { id: 'fast', label: 'Fast Non-Reasoning' },
+  { id: 'fast', label: 'Halo Track Baselines' },
   { id: 'reasoning', label: 'Reasoning-Enabled' },
 ];
 

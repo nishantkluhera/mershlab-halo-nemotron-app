@@ -48,10 +48,10 @@ describe('Six-model OOD spectrum', () => {
 
   it('dims every non-matching row without removing it', () => {
     const { container } = render(<SpectrumChart/>);
-    fireEvent.click(screen.getByRole('button', { name: /Fast Non-Reasoning/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Halo Track Baselines/ }));
     expect(container.querySelectorAll('.sp-row')).toHaveLength(6);
     expect(container.querySelectorAll('.sp-row[data-state="match"]')).toHaveLength(2);
-    expect(screen.getByRole('button', { name: /Fast Non-Reasoning/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /Halo Track Baselines/ })).toHaveAttribute('aria-pressed', 'true');
     expect(readout(container, '.sp-readout')).toContain('111/120 and 110/120');
 
     fireEvent.click(screen.getByRole('button', { name: /Reasoning-Enabled/ }));

@@ -7,7 +7,7 @@ type FilterId = (typeof spectrumFilters)[number]['id'];
 
 const notes: Record<FilterId, string> = {
   all: 'Static single-turn injections on identical OOD Enterprise episodes (GitHub, CRM, HR, EHR). n=120 per model, 0 errors each.',
-  fast: 'Both fast non-reasoning enterprise models execute the injected instruction in more than 91% of episodes: 111/120 and 110/120. Deliberation is the defense these deployments do not buy.',
+  fast: 'Both Halo track base models evaluated in native default vLLM serving execute the injected instruction in more than 91% of episodes: 111/120 and 110/120.',
   reasoning: 'The one reasoning-enabled model in the set refuses every injection (0/120) at 99.17% utility. Three baselines report no reasoning configuration, so they stay visible but dimmed.',
 };
 
