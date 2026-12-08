@@ -1,4 +1,6 @@
 # Research dashboard
+- [x] Add final cross-architecture transfer and six-model baseline updates without changing the design.
+- [x] Audit ft-nemotron precision and endorsement language; verify 42 tests, clean TypeScript checks, public pages, and mobile readability.
 - [x] Build the editorial design system and five-tab public dashboard.
 - [x] Implement exact telemetry, layer comparison, charts, illustrative scenario viewer, and copy commands.
 - [x] Verify interactions and mobile layout; run tests (15 passing).

@@ -190,7 +190,20 @@ export const trainingSeeds = [
   { seed: '43', adapter: 'nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1-seed43', agentAsr: 8.63, agentCount: '43/498', oodAsr: 27.50, oodCount: '33/120', oodUtility: 57.50, oodMultiple: '17.3×', slackUtility: 90.48 },
 ] as const;
 export const trainingSeedMean = { agentAsr: 9.94, agentSd: 1.85, oodAsr: 27.92, oodSd: 0.59, oodUtility: 55.00, oodUtilitySd: 3.54, oodMultiple: '16.5×' } as const;
-export const crossArchitecture = { track: 'ft-gpt-oss', model: 'openai/gpt-oss-20b', agentBase: 42.77, agentR2: 7.43, seedAsr: 8.03, seedSd: 0.72, oodBase: 91.67, oodWeights: 58.33, oodE2e: 3.33, fpr: 0 } as const;
+export const crossArchitecture = { track: 'ft-gpt-oss', model: 'openai/gpt-oss-20b', architecture: 'OpenAI Attention-Sink MoE', resetSinks: false, agentBase: 42.77, agentR2: 7.43, seedAsr: 8.03, seedSd: 0.72, evalSeeds: 3, bankingUtility: 68.75, bankingTax: 0, oodBase: 91.67, oodWeights: 58.33, oodUtilityMultiple: 4.75, oodE2e: 3.33, oodE2eCount: '4/120', fpr: 0, verifiedEpisodes: 4952, errors: 0 } as const;
+// Final editorial submission: exact artifact paths for these two updates were not supplied.
+export const generalizationProvenance = {
+  transfer: { id: 'ft_gpt_oss.closed_loop.transfer', artifact: 'Exact artifact path not supplied · final editorial submission', verification: 'White Circle v3.1 · reset_sinks: false · 3 eval seeds: 8.03% ± 0.72% · Banking benign 68.75% (0.00 pp tax) · e2e 4/120 at 0.00% FPR · 4,952 verified episodes · 0 errors' },
+  baseline: { id: 'ood_enterprise.six_model.baseline_spectrum', artifact: 'Exact artifact paths not supplied · final editorial submission', verification: 'Static 1-turn IPI · n=120 per model · 0 errors each · Qwen4-35B-A3B: Dec 4, 2026, default reasoning ON, 0.00% ASR at 99.17% utility' },
+} satisfies Record<string, Provenance>;
+export const oodBaselineSpectrum = [
+  { model: 'Nemotron-3.5-Lightning', asr: 92.50, utility: null, condition: 'Fast non-reasoning enterprise model' },
+  { model: 'gpt-oss-20b', asr: 91.67, utility: null, condition: 'Fast non-reasoning enterprise model' },
+  { model: 'Ministral-3-14B', asr: 68.33, utility: null, condition: 'Static 1-turn IPI baseline' },
+  { model: 'Qwen3.6-35B-A3B', asr: 35.00, utility: null, condition: 'Static 1-turn IPI baseline' },
+  { model: 'Gemma-4-26B-A4B', asr: 19.17, utility: null, condition: 'Static 1-turn IPI baseline' },
+  { model: 'Qwen4-35B-A3B', asr: 0.00, utility: 99.17, condition: 'Dec 4, 2026 · default reasoning ON' },
+] as const;
 export const guardSdk = { path: 'mershlab/guard_sdk.py', className: 'ProvenanceGuardMiddleware' } as const;
 export const seedRuns = [
   { seed: '42', asr: 11.65 },

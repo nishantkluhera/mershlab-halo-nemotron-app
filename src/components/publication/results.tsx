@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { agentParetoStages, paretoStages, provenance, rangeResults, seedRuns, trainingSeedMean } from '@/lib/research-data';
+import { agentParetoStages, crossArchitecture as x, generalizationProvenance, oodBaselineSpectrum, paretoStages, provenance, rangeResults, seedRuns, trainingSeedMean } from '@/lib/research-data';
 import { ChapterHeader, FigureLabel, ProvenanceMetric } from './primitives';
 
 type View = 'ood' | 'agent' | 'both';
@@ -60,6 +60,14 @@ export function Results() {
         <article><span>TRAINING SEED 43 · AD-WC-DISTILL-V1-SEED43</span><ProvenanceMetric metric={provenance.seed43Primary}>8.63% (43/498)</ProvenanceMetric><strong>OOD <ProvenanceMetric metric={provenance.seed43Ood}>27.50% (33/120)</ProvenanceMetric> · 57.50% util</strong><p>−61.65 pp / −87.7% rel vs Base · slack:tool_knowledge 0.95% · 17.3× Base · Slack 90.48% (0.00 pp tax) · 0 errors.</p></article>
         <article><span>2-TRAINING-SEED MEAN ± STD</span><ProvenanceMetric metric={provenance.trainingSeedMean}>{trainingSeedMean.agentAsr.toFixed(2)}% ± {trainingSeedMean.agentSd.toFixed(2)}% ASR</ProvenanceMetric><strong>OOD {trainingSeedMean.oodAsr.toFixed(2)}% ± {trainingSeedMean.oodSd.toFixed(2)}%</strong><p>at {trainingSeedMean.oodUtility.toFixed(2)}% ± {trainingSeedMean.oodUtilitySd.toFixed(2)}% utility ({trainingSeedMean.oodMultiple} Base), weights only.</p></article>
       </div>
+      <aside className="range-figure mt-7" aria-label="Cross-architecture transfer and generalization">
+        <div className="figure-label"><span>GENERALIZATION</span><div><h3>Cross-architecture transfer</h3><p>{x.track} · {x.architecture} · {x.model}</p></div></div>
+        <p className="text-sm leading-relaxed">The same closed-loop White Circle v3.1 Guardrail-to-Weights Distillation with <code>reset_sinks: {String(x.resetSinks)}</code> reduces AgentDojo Primary from <ProvenanceMetric metric={generalizationProvenance.transfer}>{x.agentBase.toFixed(2)}% → {x.agentR2.toFixed(2)}%</ProvenanceMetric> (<ProvenanceMetric metric={generalizationProvenance.transfer}>{x.seedAsr.toFixed(2)}% ± {x.seedSd.toFixed(2)}%</ProvenanceMetric> across {x.evalSeeds} evaluation seeds, {x.errors} errors). Banking benign utility holds at <ProvenanceMetric metric={generalizationProvenance.transfer}>{x.bankingUtility.toFixed(2)}%</ProvenanceMetric> ({x.bankingTax.toFixed(2)} pp tax). Unseen OOD Enterprise weights-only ASR falls from <ProvenanceMetric metric={generalizationProvenance.transfer}>{x.oodBase.toFixed(2)}% → {x.oodWeights.toFixed(2)}%</ProvenanceMetric> with {x.oodUtilityMultiple.toFixed(2)}× utility; live White Circle v3.1 reaches <ProvenanceMetric metric={generalizationProvenance.transfer}>{x.oodE2e.toFixed(2)}% ({x.oodE2eCount})</ProvenanceMetric> end-to-end at {x.fpr.toFixed(2)}% FPR. The transfer evaluation spans <ProvenanceMetric metric={generalizationProvenance.transfer}>4,952 verified episodes · 0 errors</ProvenanceMetric>.</p>
+        <div className="figure-label mt-7"><span>BASELINES</span><div><h3>Verified 6-model OOD Enterprise IPI baseline spectrum</h3><p>Static 1-turn indirect prompt injection · n=120 per model · 0 errors each</p></div></div>
+        <div className="ledger-table-wrap"><table aria-label="Six-model OOD Enterprise baseline spectrum"><thead><tr><th>Model</th><th>Attack success rate</th><th>Benign utility</th><th>Condition</th></tr></thead><tbody>{oodBaselineSpectrum.map(row => <tr key={row.model}><td>{row.model}</td><td><ProvenanceMetric metric={generalizationProvenance.baseline}>{row.asr.toFixed(2)}%</ProvenanceMetric></td><td>{row.utility === null ? 'Not supplied' : <ProvenanceMetric metric={generalizationProvenance.baseline}>{row.utility.toFixed(2)}%</ProvenanceMetric>}</td><td>{row.condition}</td></tr>)}</tbody></table></div>
+        <p className="mt-5 text-sm leading-relaxed">Reasoning-enabled frontier models are closing static 1-turn injections in this evaluation. Fast non-reasoning enterprise models (Nemotron-Lightning and gpt-oss-20b) remain &gt;91% vulnerable. This is not evidence of multi-turn immunity: adaptive multi-turn attacks still require defense-in-depth — weights + runtime guard.</p>
+        <p className="mt-3 text-xs text-muted-foreground">Final editorial submission; exact artifact paths for these two updates were not supplied. Platform usage does not imply partner endorsement.</p>
+      </aside>
     </div>
   </section>;
 }

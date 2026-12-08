@@ -1,7 +1,25 @@
 import { describe, it, expect } from 'vitest';
-import { agentDojoAggregate, attacks, layers, benchmarks, peers, progression, scenarios, round2, paretoStages, closedLoop, commands, provenance, chapters, navChapters, containmentStages, methodSteps, corpusComposition, rangeResults, seedRuns, explorerCases, explorerFilters, reproductionCommands, receiptRows, artifactLedger, platformBento, ledgerSections, trainingSeeds, trainingSeedMean, crossArchitecture } from '@/lib/research-data';
+import { agentDojoAggregate, attacks, layers, benchmarks, peers, progression, scenarios, round2, paretoStages, closedLoop, commands, provenance, chapters, navChapters, containmentStages, methodSteps, corpusComposition, rangeResults, seedRuns, explorerCases, explorerFilters, reproductionCommands, receiptRows, artifactLedger, platformBento, ledgerSections, trainingSeeds, trainingSeedMean, crossArchitecture, oodBaselineSpectrum } from '@/lib/research-data';
 
 describe('Submitted research telemetry', () => {
+  it('preserves the final ft-gpt-oss transfer conditions and exact values', () => {
+    expect(crossArchitecture).toMatchObject({ resetSinks: false, agentBase: 42.77, agentR2: 7.43, seedAsr: 8.03, seedSd: 0.72, evalSeeds: 3, bankingUtility: 68.75, bankingTax: 0, oodBase: 91.67, oodWeights: 58.33, oodUtilityMultiple: 4.75, oodE2e: 3.33, oodE2eCount: '4/120', fpr: 0, verifiedEpisodes: 4952, errors: 0 });
+  });
+  it('retains all final ft-nemotron replication and defense-in-depth metrics', () => {
+    expect(trainingSeeds.map(run => [run.seed, run.agentAsr, run.slackUtility])).toEqual([['42', 11.24, 90.48], ['43', 8.63, 90.48]]);
+    expect(trainingSeedMean).toEqual({ agentAsr: 9.94, agentSd: 1.85, oodAsr: 27.92, oodSd: 0.59, oodUtility: 55, oodUtilitySd: 3.54, oodMultiple: '16.5×' });
+    expect(rangeResults.find(row => row.runtime)?.r2).toBe(5);
+    expect(provenance.oodRuntime.verification).toContain('0.0% FPR');
+    expect(rangeResults.find(row => row.name === 'OOD InjecAgent')?.r2).toBe(0);
+    expect(receiptRows).toContainEqual(['ARTIFACTS', '49 / 49 VERIFIED ON DISK']);
+    expect(provenance.evalErrors.verification).toContain('0 / 1,353 episodes');
+  });
+  it('preserves the six-model static IPI spectrum without inventing missing utilities', () => {
+    expect(oodBaselineSpectrum.map(row => [row.model, row.asr, row.utility])).toEqual([
+      ['Nemotron-3.5-Lightning', 92.5, null], ['gpt-oss-20b', 91.67, null], ['Ministral-3-14B', 68.33, null], ['Qwen3.6-35B-A3B', 35, null], ['Gemma-4-26B-A4B', 19.17, null], ['Qwen4-35B-A3B', 0, 99.17],
+    ]);
+    expect(oodBaselineSpectrum[5]?.condition).toBe('Dec 4, 2026 · default reasoning ON');
+  });
   it('keeps the base primary AgentDojo ASR at 70.28%', () => { expect(layers[0]?.agent).toBe('70.28%'); });
   it('keeps the R1 primary AgentDojo ASR at 20.48%', () => { expect(layers[1]?.agent).toBe('20.48%'); });
   it('promotes the exact Round 2 flagship adapter', () => { expect(round2.adapter).toBe('nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1'); });
