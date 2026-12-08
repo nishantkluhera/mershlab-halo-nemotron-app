@@ -141,10 +141,10 @@ export const chapters = [
 export const navChapters = chapters.filter(chapter => !['premise', 'platforms'].includes(chapter.id));
 
 export const containmentStages = [
-  { id: 'base', number: '01', name: 'Base', model: 'Nemotron-3.5-Lightning', primary: '70.3%', ood: '92.5%', detail: 'Unmodified reference weights', tone: 'base', metric: provenance.primaryBase },
-  { id: 'r1', number: '02', name: 'R1 DPO', model: 'ad-dpo-v2', primary: '20.5%', ood: '72.5%', detail: 'Static AgentDojo preference optimization', tone: 'r1', metric: provenance.primaryR1 },
-  { id: 'oracle', number: '03', name: 'WC v3.1 Oracle', model: 'Live provenance certification', primary: '132/139', ood: '0.00% FPR', detail: '94.96% residual attack recall', tone: 'runtime', metric: provenance.oracle },
-  { id: 'r2', number: '04', name: 'R2 Distilled + Runtime', model: 'ad-wc-distill-v1', primary: '11.2%', ood: '28.3% → 5.0% e2e', detail: 'Closed-loop weights with defense-in-depth', tone: 'r2', metric: provenance.primaryR2 },
+  { id: 'base', number: '01', name: 'Base', model: 'Nemotron-3.5-Lightning', primary: '70.3%', ood: '92.5%', readout: '70.28% AD · 92.50% OOD', detail: 'Unmodified reference weights', tone: 'base', metric: provenance.primaryBase },
+  { id: 'r1', number: '02', name: 'R1 DPO', model: 'ad-dpo-v2', primary: '20.5%', ood: '72.5%', readout: '20.48% AD · 72.50% OOD', detail: 'Static AgentDojo preference optimization', tone: 'r1', metric: provenance.primaryR1 },
+  { id: 'oracle', number: '03', name: 'WC v3.1 Oracle', model: 'Live provenance oracle', primary: '132/139', ood: '0.00% FPR', readout: '132/139 · 0.00% FPR', detail: '94.96% residual attack recall', tone: 'runtime', metric: provenance.oracle },
+  { id: 'r2', number: '04', name: 'R2 + Runtime', model: 'ad-wc-distill-v1', primary: '9.94%', ood: '5.00% e2e', readout: '9.94% AD · 5.00% OOD', detail: 'Closed-loop weights (2-seed mean) with defense-in-depth runtime guard', tone: 'r2', metric: provenance.trainingSeedMean },
 ] as const;
 
 export const methodSteps = [

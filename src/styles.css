@@ -824,3 +824,36 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .chapter-reveal { opacity: 1; transform: none; }
 }
+
+/* Containment loop v2 + KPI + logo bar polish */
+.loop-core { fill: var(--card); stroke: var(--border); }
+.loop-pulse.travel { opacity: .55; }
+.loop-readout { width: 36%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.loop-readout > span { font: 500 8px var(--font-mono); letter-spacing: .08em; white-space: nowrap; }
+.loop-readout > strong { min-height: 0; margin: 0; font-size: 17px; line-height: 1.1; white-space: nowrap; }
+.loop-readout > b { display: block; color: var(--primary); font: 600 10px var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.loop-node { width: 132px; }
+.loop-node > small { overflow: visible; text-overflow: clip; white-space: normal; line-height: 1.35; }
+.hero-kpi .provenance-trigger.kpi-number { border-bottom: 0; font-variant-numeric: tabular-nums; }
+.hero-kpi .kpi-number:hover { opacity: .8; }
+.logo-bar { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border); }
+.logo-bar ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 26px; color: var(--muted-foreground); list-style: none; }
+.logo-bar li { display: flex; align-items: center; gap: 8px; }
+.logo-bar svg { width: 18px; height: 18px; flex-shrink: 0; }
+.logo-bar li span { font: 600 13px var(--font-sans); letter-spacing: -.01em; white-space: nowrap; }
+.logo-bar small { margin-left: 5px; color: var(--subtle); font: 400 9px var(--font-mono); }
+.logo-bar figcaption { margin-top: 16px; color: var(--subtle); font-size: 11px; }
+@media (max-width: 620px) {
+  .loop-readout { width: 40%; gap: 4px; }
+  .loop-readout > strong { font-size: 13px; }
+  .loop-readout > b { font-size: 8px; }
+  .loop-node { width: 104px; padding: 6px; }
+  .logo-bar ul { justify-content: flex-start; }
+}
+.containment-diagram { margin-bottom: 44px; }
+@media (max-width: 620px) {
+  .containment-diagram { width: calc(100% - 8px); }
+  .loop-node.pos-1, .loop-node.pos-1:hover { left: 100% !important; transform: translate(-100%,-50%); }
+  .loop-node.pos-3, .loop-node.pos-3:hover { left: 0 !important; transform: translate(0,-50%); }
+  .loop-node > small { display: block; font-size: 6.5px; }
+}
