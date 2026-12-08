@@ -3,6 +3,7 @@ import { ArrowLeft, Check, FileCheck } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { agentDojoAggregate, attacks, hyperparameters, labAudit, ledgerSections, progression, provenance, seedRuns, trainingSeeds, trainingSeedMean } from '@/lib/research-data';
 import { ContainmentMark, CopyButton, ProvenanceMetric } from './primitives';
+import { ThemeToggle } from '@/components/article/theme-toggle';
 
 function LedgerSection({ id, number, title, description, children }: { id: string; number: string; title: string; description: string; children: ReactNode }) {
   return <section id={id} className="ledger-section scroll-mt-28"><div className="ledger-section-heading"><span>{number}</span><div><h2>{title}</h2><p>{description}</p></div></div>{children}</section>;
@@ -15,7 +16,7 @@ export function DetailsLedger() {
     return () => window.cancelAnimationFrame(frame);
   }, []);
   return <div className="ledger-shell">
-    <header className="ledger-hero"><div className="ledger-hero-inner"><Link to="/" className="back-link"><ArrowLeft/> Back to Overview</Link><div className="ledger-brand"><ContainmentMark/><span>MERSHLAB / TECHNICAL LEDGER</span></div><h1>Every number, in one audit surface.</h1><p>Companion evidence ledger for Closed-Loop Guardrail-to-Weights Distillation on Nemotron-3.5-Lightning. Exact submitted telemetry from commit <code>e4a73fe5</code>.</p><div className="ledger-badges"><span><FileCheck/>49 verified artifacts</span><span><Check/>0 eval errors</span><span><Check/>0 contaminated rows</span><span>commit e4a73fe5</span></div></div></header>
+    <header className="ledger-hero"><div className="ledger-hero-inner"><div className="ledger-topbar"><Link to="/" className="back-link"><ArrowLeft/> Back to Overview</Link><ThemeToggle/></div><div className="ledger-brand"><ContainmentMark/><span>MERSHLAB / TECHNICAL LEDGER</span></div><h1>Every number, in one audit surface.</h1><p>Companion evidence ledger for Closed-Loop Guardrail-to-Weights Distillation on Nemotron-3.5-Lightning. Exact submitted telemetry from commit <code>e4a73fe5</code>.</p><div className="ledger-badges"><span><FileCheck/>49 verified artifacts</span><span><Check/>0 eval errors</span><span><Check/>0 contaminated rows</span><span>commit e4a73fe5</span></div></div></header>
     <div className="ledger-layout">
       <aside className="ledger-rail"><span>ON THIS PAGE</span><nav>{ledgerSections.map(section => <a href={`#${section.id}`} key={section.id}><b>{section.number}</b>{section.label}</a>)}</nav><Link to="/" className="rail-back">← Publication</Link></aside>
       <main className="ledger-content">

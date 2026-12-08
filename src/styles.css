@@ -912,7 +912,7 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
 .ar-meta dt { margin-bottom: 4px; color: var(--ar-ink-2); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .ar-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .ar-meta-model { display: flex; align-items: flex-start; gap: 6px; }
-.ar-logo { width: 16px; height: 16px; flex-shrink: 0; object-fit: contain; filter: grayscale(1); opacity: .85; }
+.ar-logo { width: 16px; height: 16px; flex-shrink: 0; border-radius: 2px; object-fit: contain; filter: grayscale(1); opacity: .85; }
 
 .ar-section { padding-top: 56px; }
 .ar-section h2 { margin: 0 0 18px; font-family: var(--font-serif); font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--ar-ink); }
@@ -938,6 +938,10 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
 .ar-booktabs b { font-weight: 600; }
 .ar-subgroup tr:first-child th { padding: 14px 0 6px; border-top: 1px solid var(--ar-rule-strong); color: var(--ar-ink-2); font-size: 11px; font-weight: 600; text-align: left; letter-spacing: .02em; }
 .ar-results { min-width: 820px; }
+/* Seven numeric columns sit 3px past a 960px figure at the default 12px cell padding. */
+.ar-results th, .ar-results td { padding-inline: 11px; }
+.ar-results th:first-child, .ar-results td:first-child { padding-left: 0; }
+.ar-results th:last-child, .ar-results td:last-child { padding-right: 0; }
 .ar-platforms { min-width: 640px; }
 .ar-plat { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 500; }
 
@@ -1116,3 +1120,218 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
 .copy-label { display: inline-grid; justify-items: start; }
 .copy-label > span { grid-area: 1 / 1; opacity: 0; transition: opacity .12s ease; }
 .copy-label > span[data-active="true"] { opacity: 1; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Museum light ⇄ Obsidian Research. Every token is hand-tuned per mode; no
+   filter hacks on the page canvas, so figures keep their exact geometry.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ar-plate: #FFFFFF;
+  --fn-band: #EDF1F6;
+  --fn-band-on: #DDE9FD;
+  --fn-util-track: #E9EDF3;
+  --fn-util-bar: #94A3B8;
+  --fn-util-bar-on: #1D4ED8;
+  --sp-mid: #475569;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ar-paper: #0B0D11;
+  --ar-ink: #E8EAF0;
+  --ar-ink-2: #94A3B8;
+  --ar-abstract: #C6CEDC;
+  --ar-rule: rgba(255, 255, 255, 0.10);
+  --ar-rule-strong: rgba(255, 255, 255, 0.62);
+  --ar-link: #60A5FA;
+  --ar-fail: #F87171;
+  --ar-ok: #34D399;
+  --ar-mark: rgba(248, 113, 113, 0.14);
+  --ar-code-bg: #12151C;
+  --ar-c-base: #94A3B8;
+  --ar-c-r1: #CBD5E1;
+  --ar-c-r2: #60A5FA;
+  --ar-c-e2e: #34D399;
+  --ar-wash: rgba(96, 165, 250, 0.07);
+  --ar-hl: rgba(96, 165, 250, 0.14);
+  --ar-row-hover: rgba(255, 255, 255, 0.035);
+  --ar-plate: #12151C;
+  --fn-band: rgba(255, 255, 255, 0.075);
+  --fn-band-on: rgba(96, 165, 250, 0.16);
+  --fn-util-track: rgba(255, 255, 255, 0.07);
+  --fn-util-bar: #64748B;
+  --fn-util-bar-on: #60A5FA;
+  --sp-mid: #94A3B8;
+  /* Shared surfaces: /details and the shared primitives ride the same tokens. */
+  --background: #0B0D11;
+  --paper: #0B0D11;
+  --foreground: #E8EAF0;
+  --card: #12151C;
+  --stone: #141821;
+  --border: rgba(255, 255, 255, 0.10);
+  --muted-foreground: #94A3B8;
+  --subtle: #7E8A9C;
+  --obsidian: #12151C;
+  --obsidian-raised: #171B23;
+  --obsidian-border: rgba(255, 255, 255, 0.10);
+  --on-dark: #E8EAF0;
+  --dark-muted: #94A3B8;
+  --primary: #60A5FA;
+  --on-primary: #07090D;
+  --primary-tint: rgba(96, 165, 250, 0.12);
+  --safe: #34D399;
+  --safe-tint: rgba(52, 211, 153, 0.12);
+  --attack: #F87171;
+  --attack-tint: rgba(248, 113, 113, 0.12);
+  --runtime: #60A5FA;
+  --runtime-tint: rgba(96, 165, 250, 0.12);
+  --r1: #FBBF24;
+  --r1-tint: rgba(251, 191, 36, 0.12);
+  --ideal-wash: rgba(52, 211, 153, 0.10);
+  --plate: #12151C;
+  --metric-ink: #E8EAF0;
+  --editorial-muted: #94A3B8;
+}
+
+body, .ar, .ar-bar, .ledger-shell, .ledger-hero {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+/* Header theme control: 26px, hairline frame, glyph chosen by <html data-theme>. */
+.ar-theme { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-left: 2px; padding: 0; border: 1px solid var(--ar-rule); border-radius: 2px; background: transparent; color: var(--ar-ink-2); cursor: pointer; transition: color .16s ease, border-color .16s ease, background-color .16s ease; }
+.ar-theme:hover { border-color: var(--ar-rule-strong); background: var(--ar-wash); color: var(--ar-ink); }
+.ar-theme svg { width: 14px; height: 14px; }
+.ar-theme .ar-theme-sun { display: none; }
+:root[data-theme="dark"] .ar-theme .ar-theme-sun { display: block; }
+:root[data-theme="dark"] .ar-theme .ar-theme-moon { display: none; }
+
+/* Dark-mode-safe partner marks: dark-source artwork inverts to a light mark. */
+:root[data-theme="dark"] .ar-logo { opacity: .92; }
+:root[data-theme="dark"] .ar-logo[data-tone="invert"] { filter: grayscale(1) invert(1) brightness(1.08); }
+
+/* ───────── Figure 2 caption: 300-DPI download ───────── */
+.ar-download { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; color: var(--ar-link); font-weight: 500; white-space: nowrap; }
+.ar-download svg { width: 12px; height: 12px; }
+.ar-download span { color: var(--ar-ink-2); font-family: var(--font-mono); font-size: 10.5px; font-weight: 400; }
+
+/* ───────── Spectrum: six-model OOD baselines ───────── */
+.sp { margin: 0 0 16px; padding: 14px 16px 6px; border: 1px solid var(--ar-rule); border-radius: 3px; background: var(--ar-plate); }
+.sp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 8px; }
+.sp-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-pill { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 1px solid var(--ar-rule); border-radius: 2px; background: transparent; color: var(--ar-ink-2); cursor: pointer; font-size: 11px; font-weight: 500; letter-spacing: .01em; transition: color .16s ease, border-color .16s ease, background-color .16s ease; }
+.sp-pill svg { width: 11px; height: 11px; }
+.sp-pill:hover { border-color: var(--ar-rule-strong); color: var(--ar-ink); }
+.sp-pill.is-active { border-color: var(--ar-ink); background: var(--ar-ink); color: var(--ar-paper); }
+.sp-meta { color: var(--ar-ink-2); font: 10.5px var(--font-mono); }
+.sp-plot { display: block; width: 100%; height: auto; min-width: 640px; font-family: var(--font-sans); }
+.sp-grid { stroke: var(--ar-rule); stroke-width: 1; }
+.sp-axis { stroke: var(--ar-rule-strong); stroke-width: 1; }
+.sp-hit { fill: transparent; }
+.sp-row { cursor: default; transition: opacity .18s ease; }
+.sp-row.is-dim { opacity: .26; }
+.sp-row.is-active .sp-hit { fill: var(--ar-wash); }
+.sp-row:focus { outline: none; }
+.sp-row:focus-visible .sp-hit { fill: var(--ar-hl); }
+.sp-name { fill: var(--ar-ink); font-size: 12.5px; font-weight: 600; }
+.sp-condition { fill: var(--ar-ink-2); font-size: 10px; }
+.sp-value { fill: var(--ar-ink); font: 500 12px var(--font-mono); }
+.sp-count { fill: var(--ar-ink-2); font: 10.5px var(--font-mono); }
+.sp-tick { fill: var(--ar-ink-2); font: 10px var(--font-mono); }
+.sp-bar { transform: scaleX(0); transform-origin: var(--x0, 0) 50%; transition: transform .72s var(--ar-ease) var(--d, 0ms), fill .18s ease; }
+.sp-plot.is-drawn .sp-bar { transform: scaleX(1); }
+.sp-bar.is-danger { fill: var(--ar-fail); }
+.sp-bar.is-mid { fill: var(--sp-mid); }
+.sp-bar.is-clear { fill: var(--ar-ok); }
+.sp-row.is-active .sp-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sp-readout { display: grid; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ar-rule); color: var(--ar-ink-2); font-size: 12px; line-height: 1.6; }
+.sp-readout > p { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .14s ease; }
+.sp-readout > p.is-active { opacity: 1; visibility: visible; }
+.sp-readout b { color: var(--ar-ink); font-weight: 600; }
+
+/* ───────── Funnel & Provenance Lab ───────── */
+.fn-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ar-rule-strong); border-bottom: 1px solid var(--ar-rule); }
+.fn-stage { display: grid; gap: 2px; padding: 9px 12px 10px; border: 0; border-left: 1px solid var(--ar-rule); background: transparent; color: var(--ar-ink-2); cursor: pointer; text-align: left; transition: background-color .16s ease, color .16s ease; }
+.fn-stage:first-child { border-left: 0; padding-left: 0; }
+.fn-stage:hover { background: var(--ar-wash); }
+.fn-stage.is-active { background: var(--ar-hl); }
+.fn-stage:focus-visible { outline: 2px solid var(--ar-link); outline-offset: -2px; }
+.fn-stage-num { color: var(--ar-ink-2); font: 9.5px var(--font-mono); letter-spacing: .06em; }
+.fn-stage-name { color: var(--ar-ink); font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.fn-stage-asr { color: var(--ar-ink-2); font: 500 16px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.fn-stage.is-active .fn-stage-asr { color: var(--ar-ink); }
+.fn-stage.is-active .fn-stage-num { color: var(--ar-link); }
+.fn-stage-count { color: var(--ar-ink-2); font: 10px var(--font-mono); }
+.fn-canvas { margin-top: 12px; padding: 10px 12px 7px; border: 1px solid var(--ar-rule); border-radius: 3px; background: var(--ar-plate); }
+.fn-plot { display: block; width: 100%; height: auto; min-width: 660px; font-family: var(--font-sans); }
+.fn-dots { display: block; width: 100%; height: auto; min-width: 660px; margin-top: 4px; }
+.fn-hair { stroke: var(--ar-rule); stroke-width: 1; }
+.fn-divider { stroke: var(--ar-rule); stroke-width: 1; stroke-dasharray: 2 5; }
+.fn-band { fill: var(--fn-band); transform: scaleY(.03); transform-origin: 0 var(--fn-cy, 108px); transition: transform .8s var(--ar-ease) var(--d, 0ms), fill .25s ease; }
+.fn-plot.is-drawn .fn-band { transform: scaleY(1); }
+.fn-band.is-active { fill: var(--fn-band-on); }
+.fn-count { fill: var(--ar-ink); font: 500 12.5px var(--font-mono); font-variant-numeric: tabular-nums; }
+.fn-count.is-active { fill: var(--ar-link); }
+.fn-register { fill: var(--ar-ink-2); font: 10px var(--font-mono); }
+.fn-util-track { fill: var(--fn-util-track); }
+.fn-util-bar { fill: var(--fn-util-bar); transform: scaleX(0); transform-origin: var(--ox, 0) 0; transition: transform .8s var(--ar-ease) var(--d, 0ms), fill .25s ease; }
+.fn-plot.is-drawn .fn-util-bar { transform: scaleX(1); }
+.fn-util-bar.is-active { fill: var(--fn-util-bar-on); }
+.fn-util-value { fill: var(--ar-ink-2); font: 10.5px var(--font-mono); font-variant-numeric: tabular-nums; }
+.fn-util-value.is-active { fill: var(--ar-ink); }
+.fn-dot { opacity: 0; transition: fill .28s ease, stroke .28s ease, opacity .5s var(--ar-ease) var(--d, 0ms); }
+.fn-dots.is-drawn .fn-dot { opacity: 1; }
+.fn-dot.is-hijacked { fill: var(--ar-fail); stroke: none; }
+.fn-dot.is-guarded { fill: none; stroke: var(--ar-link); stroke-width: 1.6; }
+.fn-dot.is-idle { fill: none; stroke: var(--ar-rule-strong); stroke-width: 1; stroke-opacity: .45; }
+.fn-legend { display: flex; flex-wrap: wrap; gap: 5px 18px; margin: 8px 0 0; padding: 0; color: var(--ar-ink-2); font: 10.5px var(--font-mono); list-style: none; }
+.fn-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.fn-legend i { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; }
+.fn-legend i.is-hijacked { background: var(--ar-fail); }
+.fn-legend i.is-guarded { border: 1.4px solid var(--ar-link); }
+.fn-legend i.is-idle { border: 1px solid var(--ar-rule-strong); opacity: .5; }
+.fn-readout { min-height: 2.9em; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--ar-rule); color: var(--ar-ink-2); font-size: 12.5px; line-height: 1.6; }
+.fn-readout b { color: var(--ar-ink); font-weight: 600; }
+.fn-ledger { display: grid; gap: 6px; min-height: 92px; margin: 8px 0 0; }
+.fn-ledger > div { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; }
+.fn-ledger dt { padding-top: 3px; color: var(--ar-ink-2); font: 9px var(--font-mono); letter-spacing: .06em; }
+.fn-ledger dd { min-width: 0; margin: 0; }
+.fn-ledger code { display: block; color: var(--ar-ink); font-size: 10.5px; overflow-wrap: anywhere; }
+.fn-ledger span { display: block; margin-top: 2px; color: var(--ar-ink-2); font: 10px/1.6 var(--font-mono); }
+.fn-footnote { margin-top: 8px; color: var(--ar-ink-2); font: 10px/1.7 var(--font-mono); }
+
+/* ───────── Floating section minimap (desktop gutter only) ───────── */
+.ar-minimap { display: none; }
+@media (min-width: 1360px) {
+  .ar-minimap { position: fixed; z-index: 20; top: 50vh; left: calc(50% - 660px); display: block; width: 124px; transform: translateY(-50%); }
+  .ar-minimap-title { display: block; margin-bottom: 8px; color: var(--ar-ink-2); text-align: right; font: 9px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .ar-minimap ol { display: grid; margin: 0; padding: 0; border-right: 1px solid var(--ar-rule); list-style: none; }
+  .ar-minimap a { position: relative; display: flex; align-items: baseline; justify-content: flex-end; gap: 7px; padding: 4px 10px 4px 0; color: var(--ar-ink-2); font-size: 11px; line-height: 1.35; transition: color .16s ease; }
+  .ar-minimap a:hover { color: var(--ar-ink); }
+  .ar-minimap a[aria-current="location"] { color: var(--ar-ink); font-weight: 600; }
+  .ar-minimap a[aria-current="location"]::after { content: ''; position: absolute; top: 50%; right: -1.5px; width: 3px; height: 13px; background: var(--ar-link); transform: translateY(-50%); }
+  .ar-minimap-num { color: var(--ar-ink-2); font: 9px var(--font-mono); letter-spacing: .04em; }
+  .ar-minimap a[aria-current="location"] .ar-minimap-num { color: var(--ar-link); }
+}
+.ar-section, #abstract { scroll-margin-top: 64px; }
+
+@media (max-width: 620px) {
+  .sp { padding: 12px 10px 4px; }
+  .sp-pill { height: 24px; padding: 0 8px; font-size: 10px; }
+  .sp-readout, .fn-readout { font-size: 11.5px; }
+  .fn-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fn-stage { padding: 8px 10px 9px; border-left: 1px solid var(--ar-rule); }
+  .fn-stage:nth-child(odd) { border-left: 0; }
+  .fn-stage:nth-child(n+3) { border-top: 1px solid var(--ar-rule); }
+  .fn-canvas { padding: 8px 8px 6px; }
+  .fn-ledger { min-height: 132px; }
+  .ar-download { display: flex; margin: 6px 0 0; }
+}
+
+@media print {
+  .ar-minimap, .ar-theme { display: none; }
+}
+
+/* Ledger hero keeps its own dark plate in both themes. */
+.ledger-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ledger-hero .ar-theme { border-color: var(--obsidian-border); color: var(--dark-muted); }
+.ledger-hero .ar-theme:hover { border-color: rgba(255, 255, 255, .32); background: rgba(255, 255, 255, .07); color: var(--on-dark); }

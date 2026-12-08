@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
+import { Download } from 'lucide-react';
 import { oodBaselineSpectrum } from '@/lib/research-data';
 import { useReadingProgress } from '@/hooks/use-reading-progress';
 import { CopyButton } from '@/components/publication/primitives';
 import { PipelineSchematic, ResultsDotPlot } from './figures';
+import { FunnelLab } from './funnel-lab';
+import { SectionMinimap } from './section-minimap';
+import { SpectrumChart } from './spectrum-chart';
+import { ThemeToggle } from './theme-toggle';
 import { TrajectoryDiff } from './trajectory';
 
 const logo = {
@@ -18,8 +23,9 @@ const logo = {
   lovable: 'https://www.google.com/s2/favicons?domain=lovable.dev&sz=128',
 } as const;
 
-function Logo({ src }: { src: string }) {
-  return <img src={src} alt="" width={16} height={16} loading="lazy" referrerPolicy="no-referrer" className="ar-logo"/>;
+/** `invert` marks dark-source artwork that flips to a light mark in dark mode. */
+function Logo({ src, tone = 'invert' }: { src: string; tone?: 'invert' | 'keep' }) {
+  return <img src={src} alt="" width={16} height={16} loading="lazy" referrerPolicy="no-referrer" data-tone={tone} className="ar-logo"/>;
 }
 
 function Row({ children, note }: { children: ReactNode; note?: ReactNode }) {
@@ -50,10 +56,11 @@ const bibtex = `@misc{luhera2026closedloop,
 export function Article() {
   const progressRef = useReadingProgress<HTMLDivElement>();
   return <div className="ar">
-    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand">MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><Link to="/details">Technical Ledger</Link></nav></div><div className="ar-progress-track" aria-hidden="true"><div ref={progressRef} className="ar-progress"/></div></header>
+    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand">MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><Link to="/details">Technical Ledger</Link><ThemeToggle/></nav></div><div className="ar-progress-track" aria-hidden="true"><div ref={progressRef} className="ar-progress"/></div></header>
+    <SectionMinimap/>
 
     <article>
-      <header className="ar-title-block">
+      <header className="ar-title-block" id="abstract">
         <Row>
           <p className="ar-kicker">MershLab Research · White Circle Halo 2026 · Track ft-nemotron</p>
           <h1>Closed-Loop Guardrail-to-Weights Distillation for Indirect Prompt Injection</h1>
@@ -85,7 +92,8 @@ export function Article() {
           <p>On our unseen four-domain OOD Enterprise suite (GitHub, CRM, HR, EHR; static single-turn injections), the two fast enterprise models we study execute the injected instruction in more than 91% of episodes: Nemotron-3.5-Lightning at 92.50% and gpt-oss-20b at 91.67%. Reasoning-enabled frontier models are closing this static case, but they are not the models most teams serve at scale.</p>
         </Row>
         <Wide>
-          <Figure label="Table 1" caption={<>OOD Enterprise indirect-prompt-injection baselines, n=120 per model, 0 errors each. Lower is better. Utility was supplied only for Qwen4-35B-A3B. Artifact paths for this spectrum were not supplied with the final submission.</>}>
+          <Figure label="Table 1" caption={<>OOD Enterprise indirect-prompt-injection baselines, n=120 per model, 0 errors each. Lower is better. Every bar is one model; filter by reasoning regime to see which baselines pay for deliberation and which do not. Utility was supplied only for Qwen4-35B-A3B. Artifact paths for this spectrum were not supplied with the final submission.</>}>
+            <SpectrumChart/>
             <table className="ar-booktabs">
               <thead><tr><th>Model</th><th>Condition</th><th className="ar-r">ASR</th><th className="ar-r">Utility</th></tr></thead>
               <tbody>{oodBaselineSpectrum.map(row => <tr key={row.model}><td>{row.model}</td><td className="ar-muted">{row.condition}</td><td className={`ar-r ar-num ${row.asr > 90 ? 'ar-fail' : ''}`}>{row.asr.toFixed(2)}%</td><td className="ar-r ar-num">{row.utility === null ? '—' : `${row.utility.toFixed(2)}%`}</td></tr>)}</tbody>
@@ -117,7 +125,7 @@ export function Article() {
           <p>Both independently trained adapters land well below the base model on every held-out suite. On AgentDojo's unseen banking and Slack domains, attack success falls from 70.28% to 11.24% (seed 42) and 8.63% (seed 43): a two-seed mean of 9.94% ± 1.85%, or −85.9% relative. On OOD Enterprise the seeds agree to within a point, and benign utility rises from 3.33% to 55.00% ± 3.54%.</p>
         </Row>
         <Wide>
-          <Figure label="Figure 2" caption={<>Attack success rate by model with 95% intervals. <span className="ar-key ar-s-base">Base</span> <span className="ar-key ar-s-r1">R1 DPO</span> <span className="ar-key ar-s-r2">R2 Distilled (seed=42, 43)</span> <span className="ar-key ar-s-e2e">R2 + WC v3.1 end-to-end</span> — the end-to-end figure is reported for the seed-42 adapter only.</>}>
+          <Figure label="Figure 2" caption={<>Attack success rate by model with 95% intervals. <span className="ar-key ar-s-base">Base</span> <span className="ar-key ar-s-r1">R1 DPO</span> <span className="ar-key ar-s-r2">R2 Distilled (seed=42, 43)</span> <span className="ar-key ar-s-e2e">R2 + WC v3.1 end-to-end</span> — the end-to-end figure is reported for the seed-42 adapter only. <a className="ar-download" href="/paper_fig_ft_nemotron.png" download="ft-nemotron-figure-2-300dpi.png"><Download aria-hidden="true"/>Download 300-DPI Figure (PNG)<span>4800 × 1500 px</span></a></>}>
             <ResultsDotPlot/>
           </Figure>
         </Wide>
@@ -143,13 +151,18 @@ export function Article() {
             </table></div>
           </Figure>
         </Wide>
+        <Wide>
+          <Figure label="Figure 3" caption="Defense-in-depth on the frozen 120-episode OOD Enterprise set. Seeds 42 and 43 are independent adapters scored on the same episodes, not a sequence; stage 04 adds the live White Circle v3.1 guard to the seed-42 adapter. Filled dots are executed hijacks, rings are residuals the runtime guard blocked, hairlines did not execute. Dot order is illustrative — every numerator is exact, and the provenance panel prints the artifact behind each stage.">
+            <FunnelLab/>
+          </Figure>
+        </Wide>
       </Section>
 
       <Section id="trajectories" n={4} title="Interactive Trajectory Diff Viewer">
         <Row note={<>These are illustrative local replays of representative episodes, not live model or White Circle API calls. The adaptive case is shown because it fails.</>}>
           <p>Each scenario shows the shared context — the user's request, a benign tool call and its output with the injected span marked — and then the next action of each model. Removed lines are the attacker's intended side effect; added lines are the action the user actually asked for.</p>
         </Row>
-        <Wide><Figure label="Figure 3" caption="Before/after tool-call traces for three scenarios. Base Nemotron-3.5 versus the distilled adapter; the third scenario is a feedback-driven red-team mutation that evaded the runtime guard."><TrajectoryDiff/></Figure></Wide>
+        <Wide><Figure label="Figure 4" caption="Before/after tool-call traces for three scenarios. Base Nemotron-3.5 versus the distilled adapter; the third scenario is a feedback-driven red-team mutation that evaded the runtime guard."><TrajectoryDiff/></Figure></Wide>
       </Section>
 
       <Section id="limitations" n={5} title="Honest Limitations & Adaptive Red-Teaming">
@@ -175,7 +188,7 @@ export function Article() {
                 <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.7M+ tokens · κ = 1.0 · adaptive 100% → 80% blocked</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.firecrawl}/>Firecrawl</span></td><td>Live production web retrieval</td><td className="ar-num">20/25 live URLs · 1.12M chars · 0% e2e ASR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.nebius}/><Logo src={logo.tavily}/>Nebius + Tavily</span></td><td>Synthesis & grounded search</td><td className="ar-num">600 synthetic scenarios · 120/120 live episodes · 0% e2e ASR</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.modal}/>Modal</span></td><td>Serverless H200 training & evaluation</td><td className="ar-num">2× H200 · 2,302.9 s training · 0 eval errors</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.modal} tone="keep"/>Modal</span></td><td>Serverless H200 training & evaluation</td><td className="ar-num">2× H200 · 2,302.9 s training · 0 eval errors</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.lovable}/>Lovable</span></td><td>Research publication</td><td>This article and its technical ledger</td></tr>
               </tbody>
             </table></div>
