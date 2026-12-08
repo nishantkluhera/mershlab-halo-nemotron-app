@@ -64,7 +64,7 @@ export function Article() {
             <div>
               <dt>Author</dt>
               <dd>
-                Nishant Luhera
+                Nishant Luhera <span className="ar-muted">(Team lead: @nishantkluhera)</span>
                 <div className="ar-muted" style={{ marginTop: 2, fontSize: 11.5 }}>
                   <a href="https://github.com/nishantkluhera" target="_blank" rel="noreferrer">GitHub</a> ·{' '}
                   <a href="https://huggingface.co/nishantluhera" target="_blank" rel="noreferrer">Hugging Face</a> ·{' '}
@@ -160,9 +160,10 @@ export function Article() {
         </Row>
       </Section>
 
-      <Section id="platforms" n={6} title="Platforms, Reproducibility & Citation">
+      <Section id="platforms" n={6} title="Platforms used, Reproducibility & Citation">
         <Row note={<>Listed for attribution only. Use of a platform does not imply partner endorsement of this work.</>}>
-          <p>The submission spans seven Halo platform tracks. Each row lists what that platform did in this work. A drop-in runtime layer, <code>ProvenanceGuardMiddleware</code> in <code>mershlab/guard_sdk.py</code>, wraps any tool-calling agent with the same White Circle check; the source repository remains private under competition rules.</p>
+          <h3 className="ar-h3">Platforms used</h3>
+          <p>The submission spans seven Halo platform tracks. Each row lists what ran on that platform, how much, and why. A drop-in runtime layer, <code>ProvenanceGuardMiddleware</code> in <code>mershlab/guard_sdk.py</code>, wraps any tool-calling agent with the same White Circle check.</p>
         </Row>
         <Wide>
           <Figure label="Table 3" caption="Platform tracks and their role in the submission. Logos are loaded from each platform's own site.">
@@ -181,6 +182,8 @@ export function Article() {
           </Figure>
         </Wide>
         <Row note={<>Requires the vendored agentdojo==0.1.35 evaluation harness and a vLLM server; see the <Link to="/details" hash="hyperparameters">ledger</Link> for serving flags.</>}>
+          <h3 className="ar-h3">Third-party materials</h3>
+          <p>Built on <code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code> (NVIDIA Open Model License), White Circle Halo 1.3.0 (Halo License; Apache-2.0 for standalone scripts), ETH Zurich AgentDojo v1.2 (<code>agentdojo==0.1.35</code>, MIT), InjecAgent (MIT), and vLLM 0.32.0 (Apache-2.0).</p>
           <h3 className="ar-h3">Reproduce</h3>
           <div className="ar-code"><pre><code>{reproduce}</code></pre><CopyButton text={reproduce} label="Copy reproduction command"/></div>
           <h3 className="ar-h3">Citation</h3>
