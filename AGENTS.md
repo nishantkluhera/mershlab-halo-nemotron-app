@@ -31,5 +31,5 @@ use the editor.
 
 ## Research dashboard architecture
 - Keep submitted telemetry and illustrative scenarios in `src/lib/research-data.ts`, independent of rendering, so comparisons share exact values and can be tested.
-- Implement the five research views as client-state tabs on the index route; this is one explicitly requested interactive dashboard, not separate marketing pages.
+- Implement the publication as anchored scrollytelling chapters on `/` with a companion `/details` technical ledger; use TanStack Router and preserve direct links to both routes.
 - Treat the trajectory viewer as an illustrative local replay, never as a live White Circle API verdict; no external service is called by this dashboard.

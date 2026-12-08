@@ -10,3 +10,6 @@
 - [x] Add the interactive OOD security–utility Pareto chart and supplied Round 2 figure.
 - [x] Add the closed-loop distillation pipeline, flagship reproduction commands, adapter link, and limitations.
 - [x] Update exact-value tests and verify laptop and 390px mobile layouts.
+- [x] Rebuild `/` as a nine-stop scrollytelling publication with floating navigation, provenance popovers, simulators, charts, explorer, receipt, and partner bento.
+- [x] Add the `/details` technical ledger with eight anchored sections and exact submitted telemetry.
+- [x] Update exact-value and interaction tests; verify both routes, responsive layouts, and zero console/build errors (37 tests passing).

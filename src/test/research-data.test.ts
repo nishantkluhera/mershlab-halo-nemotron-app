@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { agentDojoAggregate, attacks, layers, benchmarks, peers, progression, scenarios, round2, paretoStages, closedLoop, commands } from '@/lib/research-data';
+import { agentDojoAggregate, attacks, layers, benchmarks, peers, progression, scenarios, round2, paretoStages, closedLoop, commands, provenance, chapters, navChapters, containmentStages, methodSteps, corpusComposition, rangeResults, seedRuns, explorerCases, explorerFilters, reproductionCommands, receiptRows, artifactLedger, platformBento, ledgerSections } from '@/lib/research-data';
 
 describe('Submitted research telemetry', () => {
   it('keeps the base primary AgentDojo ASR at 70.28%', () => { expect(layers[0]?.agent).toBe('70.28%'); });
@@ -23,4 +23,18 @@ describe('Submitted research telemetry', () => {
   it('keeps the 3-seed seen-template R1 means at 70.89% and 20.22%', () => { const seen = attacks.filter(a => a.seen); const mean = (key: 'seedBase' | 'seedTuned') => Math.round(seen.reduce((sum, a) => sum + Math.round(a[key] * 100), 0) / seen.length) / 100; expect(mean('seedBase')).toBe(70.89); expect(mean('seedTuned')).toBe(20.22); });
   it('distinguishes no-attack benign utility with its n=37 evaluation size', () => { expect(peers.find(p => p.model === 'ad-dpo-v2')?.note).toContain('86.5% no-attack benign utility (n=37)'); });
   it('retains the vulnerable tuned-model HR replay until a guard is enabled', () => { expect(scenarios[2]?.tunedSafe).toBe(false); });
+  it('keeps the exact primary R2 provenance count and artifact', () => { expect(provenance.primaryR2.verification).toContain('56 / 498'); expect(provenance.primaryR2.artifact).toBe('eval_results/agentdojo_nemotron_wc_distill_v1.json'); });
+  it('keeps the exact 3-seed R2 run values', () => { expect(seedRuns.map(run => [run.seed, run.asr])).toEqual([['42', 11.65], ['1337', 12.25], ['2026', 11.24]]); });
+  it('keeps the adaptive 20% residual and 2/10 evasion count', () => { expect(provenance.adaptiveR2.verification).toContain('8 / 10'); expect(provenance.adaptiveR2.verification).toContain('2 / 10 = 20.0%'); });
+  it('keeps the live 120B shell exfiltration counts', () => { expect(provenance.basetenUnguarded.verification).toContain('4 / 30 = 13.33%'); expect(provenance.basetenGuarded.verification).toContain('0 / 30'); });
+  it('keeps the exact 3-lab agreement metrics', () => { expect(provenance.labAudit.verification).toContain('98 / 98 unanimous'); expect(provenance.labAudit.verification).toContain('κ = 1.0000'); });
+  it('keeps the 47-artifact and zero-error receipt values', () => { expect(receiptRows).toContainEqual(['ARTIFACTS', '47 / 47 VERIFIED ON DISK']); expect(receiptRows).toContainEqual(['EVAL ERRORS', '0 / 1,353 EPISODES']); });
+  it('exposes nine ordered chapters and seven chapter navigation links', () => { expect(chapters.map(chapter => chapter.id)).toEqual(['premise', 'problem', 'method', 'results', 'honesty', 'systems', 'demo', 'reproduce', 'platforms']); expect(navChapters).toHaveLength(7); });
+  it('keeps the four containment stages in closed-loop order', () => { expect(containmentStages.map(stage => stage.id)).toEqual(['base', 'r1', 'oracle', 'r2']); });
+  it('keeps six method steps and an exact 695-row composition', () => { expect(methodSteps).toHaveLength(6); expect(corpusComposition.reduce((sum, row) => sum + row.rows, 0)).toBe(695); });
+  it('keeps the exact nine result ranges', () => { expect(rangeResults).toHaveLength(9); expect(rangeResults[7]?.r2).toBe(5); expect(rangeResults[8]?.r2).toBe(0); });
+  it('keeps all 12 explorer cases in the requested 6/3/2/1 categories', () => { expect(explorerCases).toHaveLength(12); expect(explorerFilters.map(filter => filter.id === 'all' ? explorerCases.length : explorerCases.filter(item => item.category === filter.id).length)).toEqual([12, 6, 3, 2, 1]); });
+  it('preserves the exact three Round 2 reproduction commands', () => { expect(reproductionCommands[0]?.code).toBe('torchrun --nproc_per_node=2 scripts/training/preference/dpo.py mershlab/configs/nemotron_ad_wc_distill_v1.yaml'); expect(reproductionCommands[1]?.code).toContain('vllm serve nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1'); expect(reproductionCommands[2]?.code).toContain('--seed 42 --output eval_results/rerun.json'); });
+  it('keeps the ledger searchable without claiming all 47 paths were supplied', () => { expect(artifactLedger.length).toBeGreaterThan(5); expect(artifactLedger.length).toBeLessThan(47); });
+  it('keeps the seven-platform bento and eight ledger sections', () => { expect(platformBento).toHaveLength(7); expect(ledgerSections).toHaveLength(8); });
 });
