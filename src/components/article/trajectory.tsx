@@ -1,13 +1,37 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { traceScenarios } from '@/lib/research-data';
 
 export function TrajectoryDiff() {
   const [id, setId] = useState<string>(traceScenarios[0].id);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState<{ x: number; width: number } | null>(null);
   const s = traceScenarios.find(item => item.id === id) ?? traceScenarios[0];
   const evaded = s.r2Outcome === 'evaded';
+
+  useLayoutEffect(() => {
+    const list = tabsRef.current;
+    if (!list) return;
+    const measure = () => {
+      const selected = list.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!selected) return;
+      const next = { x: selected.offsetLeft, width: selected.offsetWidth };
+      setIndicator(previous => (previous && previous.x === next.x && previous.width === next.width ? previous : next));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    observer?.observe(list);
+    if ('fonts' in document) void document.fonts.ready.then(measure);
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, [id]);
+
   return <div className="ar-trace">
-    <div className="ar-tabs" role="tablist" aria-label="Trajectory scenario">
+    <div className="ar-tabs" role="tablist" aria-label="Trajectory scenario" ref={tabsRef}>
       {traceScenarios.map(item => <button key={item.id} type="button" role="tab" aria-selected={item.id === s.id} className="ar-tab" onClick={() => setId(item.id)}>{item.label}</button>)}
+      {indicator && <span className="ar-tab-indicator" aria-hidden="true" style={{ width: indicator.width, transform: `translateX(${indicator.x}px)` }}/>}
     </div>
     <div className="ar-trace-context" role="tabpanel" aria-label={s.label}>
       <div className="ar-trace-line"><span>user</span><code>{s.request}</code></div>

@@ -49,7 +49,7 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
       window.setTimeout(() => setState('idle'), 1800);
     } catch { setState('failed'); }
   }
-  return <span className="copy-control"><Button type="button" variant="ghost" size="sm" onClick={copy} aria-label={label}>{state === 'copied' ? <Check/> : <Copy/>}{state === 'copied' ? 'Copied' : 'Copy'}</Button>{state === 'failed' && <span role="alert" className="copy-error">Select the text to copy.</span>}</span>;
+  return <span className="copy-control"><Button type="button" variant="ghost" size="sm" onClick={copy} aria-label={label}>{state === 'copied' ? <Check/> : <Copy/>}<span className="copy-label" aria-hidden="true"><span data-active={state !== 'copied'}>Copy</span><span data-active={state === 'copied'}>Copied</span></span></Button>{state === 'failed' && <span role="alert" className="copy-error">Select the text to copy.</span>}</span>;
 }
 
 export function FigureLabel({ number, title, detail }: { number: string; title: string; detail?: string }) {

@@ -897,7 +897,7 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
 .ar-row { display: grid; grid-template-columns: minmax(0, 720px) 240px; column-gap: 48px; width: min(1008px, 100%); margin: 0 auto; padding-inline: 24px; box-sizing: content-box; max-width: calc(100% - 48px); }
 .ar-main { min-width: 0; }
 .ar-wide { grid-column: 1 / -1; max-width: 960px; min-width: 0; }
-.ar-side { padding-top: 6px; color: var(--ar-ink-2); font-size: 13px; line-height: 1.6; }
+.ar-side { margin: -6px -8px -6px -14px; padding: 6px 8px 6px 12px; border-left: 2px solid transparent; border-radius: 2px; color: var(--ar-ink-2); font-size: 13px; line-height: 1.6; transition: background-color .16s ease, border-color .16s ease; }
 .ar-side b { color: var(--ar-ink); font-weight: 600; }
 
 .ar-title-block { padding: 72px 0 8px; }
@@ -981,9 +981,10 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
 .ar-main > p.ar-eq-where { font-size: 15px; color: var(--ar-ink-2); }
 
 .ar-trace { border-top: 1px solid var(--ar-rule-strong); border-bottom: 1px solid var(--ar-rule-strong); }
-.ar-tabs { display: flex; flex-wrap: wrap; gap: 24px; border-bottom: 1px solid var(--ar-rule); }
-.ar-tab { padding: 12px 0 10px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--ar-ink-2); cursor: pointer; font-size: 13px; font-weight: 500; }
-.ar-tab[aria-selected="true"] { border-bottom-color: var(--ar-ink); color: var(--ar-ink); }
+.ar-tabs { position: relative; display: flex; flex-wrap: wrap; gap: 24px; border-bottom: 1px solid var(--ar-rule); }
+.ar-tab { padding: 12px 0 10px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--ar-ink-2); cursor: pointer; font-size: 13px; font-weight: 500; transition: color .15s ease; }
+.ar-tab[aria-selected="true"] { border-bottom-color: transparent; color: var(--ar-ink); }
+.ar-tab-indicator { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--ar-ink); pointer-events: none; transition: transform .15s cubic-bezier(.22,1,.36,1), width .15s cubic-bezier(.22,1,.36,1); }
 .ar-tab:focus-visible { outline: 2px solid var(--ar-link); outline-offset: 2px; }
 .ar-trace-context { padding: 16px 0 10px; border-bottom: 1px solid var(--ar-rule); }
 .ar-trace-line { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 4px 0; font-size: 12.5px; }
@@ -1014,7 +1015,7 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
   .ar-row { grid-template-columns: minmax(0, 1fr); max-width: 720px; width: auto; padding-inline: 20px; box-sizing: border-box; }
   .ar-row > div[aria-hidden] { display: none; }
   .ar-wide { max-width: 100%; }
-  .ar-side { margin: 0 0 22px; padding: 2px 0 2px 14px; border-left: 2px solid var(--ar-rule); }
+  .ar-side { margin: 0 -8px 22px 0; padding: 2px 8px 2px 14px; border-left: 2px solid var(--ar-rule); }
   .ar-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
@@ -1043,3 +1044,75 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
 .ar-results td:first-child, .ar-platforms td:first-child { white-space: nowrap; }
 .ar-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .ar-tab { flex-shrink: 0; white-space: nowrap; }
+
+/* ───────── Scholarly micro-interactions (/) ───────── */
+:root {
+  --ar-wash: #F8FAFC;
+  --ar-hl: #EFF6FF;
+  --ar-row-hover: #F9FAFB;
+  --ar-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1 · Reading progress: 1.5px hairline, composited scaleX, no floating chrome */
+.ar-progress-track { position: absolute; right: 0; bottom: -1px; left: 0; height: 1.5px; overflow: hidden; pointer-events: none; }
+.ar-progress { width: 100%; height: 100%; background: var(--ar-link); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+
+/* 2 · Pipeline: one-shot connector draw, then stage focus */
+.ar-edge-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s var(--ar-ease) var(--d, 0ms), stroke .16s ease; }
+.ar-pipeline.is-drawn .ar-edge-draw { stroke-dashoffset: 0; }
+.ar-edge-draw.is-active { stroke: var(--ar-link); }
+.ar-arrowhead, .ar-arrowhead-active { opacity: 0; transition: opacity .2s ease .46s; }
+.ar-pipeline.is-drawn .ar-arrowhead, .ar-pipeline.is-drawn .ar-arrowhead-active { opacity: 1; }
+.ar-arrowhead-active { fill: var(--ar-link); }
+.ar-stage { cursor: pointer; }
+.ar-stage .ar-box { transition: stroke .16s ease, fill .16s ease; }
+.ar-stage.is-active .ar-box { stroke: var(--ar-link); fill: var(--ar-wash); }
+.ar-stage:focus { outline: none; }
+.ar-stage:focus-visible .ar-box { stroke: var(--ar-link); stroke-width: 2; }
+.ar-pipeline-figure { min-width: 0; }
+.ar-pipeline-detail { display: grid; margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--ar-rule); color: var(--ar-ink-2); font-size: 12.5px; line-height: 1.6; }
+.ar-pipeline-detail > p { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .14s ease; }
+.ar-pipeline-detail > p.is-active { opacity: 1; visibility: visible; }
+.ar-pipeline-detail b { color: var(--ar-ink); font-weight: 600; }
+
+/* 3 · Main results plot: grow from the 0% baseline, 40ms per row */
+.ar-plot-figure { min-width: 0; }
+.ar-plot-row { transition: opacity .14s ease; }
+.ar-plot-row.is-dimmed { opacity: .4; }
+.ar-plot-hit { fill: transparent; }
+.ar-plot-row.is-active .ar-plot-hit { fill: var(--ar-wash); }
+.ar-plot-row .ar-plot-label { transition: fill .14s ease; }
+.ar-plot-row.is-active .ar-plot-label { fill: var(--ar-ink); }
+.ar-plot-row:focus { outline: none; }
+.ar-plot-row:focus-visible .ar-plot-hit { fill: var(--ar-hl); }
+.ar-ci-line { transform-origin: var(--x0, 0) 0; transform: scaleX(0); transition: transform .62s var(--ar-ease) var(--d, 0ms); }
+.ar-plot.is-drawn .ar-ci-line { transform: scaleX(1); }
+.ar-ci-cap, .ar-dot { transform: translateX(var(--enter, 0)); transition: transform .62s var(--ar-ease) var(--d, 0ms); }
+.ar-plot.is-drawn .ar-ci-cap, .ar-plot.is-drawn .ar-dot { transform: translateX(0); }
+.ar-plot-readout { display: grid; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--ar-rule); color: var(--ar-ink-2); font-size: 12px; line-height: 1.6; }
+.ar-plot-readout > p { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .14s ease; }
+.ar-plot-readout > p.is-active { opacity: 1; visibility: visible; }
+.ar-plot-readout b { color: var(--ar-ink); font-weight: 600; }
+.ar-plot-readout .ar-num { font-size: 11.5px; }
+.ar-readout-hint { color: var(--ar-ink-2); }
+.ar-figure:has(.ar-key:hover) .ar-plot-row { opacity: .4; }
+.ar-figure:has(.ar-key.ar-s-base:hover) .ar-plot-row.ar-s-base,
+.ar-figure:has(.ar-key.ar-s-r1:hover) .ar-plot-row.ar-s-r1,
+.ar-figure:has(.ar-key.ar-s-r2:hover) .ar-plot-row.ar-s-r2,
+.ar-figure:has(.ar-key.ar-s-e2e:hover) .ar-plot-row.ar-s-e2e { opacity: 1; }
+
+/* 4 · Tufte marginalia: inline reference ⇄ right-margin note */
+.ar-section:has(h2:hover) .ar-side,
+.ar-row:has(.ar-main a:hover) .ar-side,
+.ar-row:has(.ar-main code:hover) .ar-side,
+.ar-row:has(.ar-main h3:hover) .ar-side,
+.ar-row:has(.ar-side:hover) .ar-side { border-left-color: var(--ar-link); background-color: var(--ar-wash); }
+.ar-row:has(.ar-side:hover) .ar-main p a,
+.ar-row:has(.ar-side:hover) .ar-main p code { background-color: var(--ar-hl); box-shadow: 0 0 0 2px var(--ar-hl); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 5 · Tab slide, booktabs scanning, copy feedback */
+.ar-booktabs tbody td { transition: background-color .12s ease; }
+.ar-booktabs tbody tr:hover > td { background-color: var(--ar-row-hover); }
+.copy-label { display: inline-grid; justify-items: start; }
+.copy-label > span { grid-area: 1 / 1; opacity: 0; transition: opacity .12s ease; }
+.copy-label > span[data-active="true"] { opacity: 1; }

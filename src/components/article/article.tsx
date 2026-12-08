@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
 import { oodBaselineSpectrum } from '@/lib/research-data';
+import { useReadingProgress } from '@/hooks/use-reading-progress';
 import { CopyButton } from '@/components/publication/primitives';
 import { PipelineSchematic, ResultsDotPlot } from './figures';
 import { TrajectoryDiff } from './trajectory';
@@ -47,8 +48,9 @@ const bibtex = `@misc{luhera2026closedloop,
 }`;
 
 export function Article() {
+  const progressRef = useReadingProgress<HTMLDivElement>();
   return <div className="ar">
-    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand">MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><Link to="/details">Technical Ledger</Link></nav></div></header>
+    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand">MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><Link to="/details">Technical Ledger</Link></nav></div><div className="ar-progress-track" aria-hidden="true"><div ref={progressRef} className="ar-progress"/></div></header>
 
     <article>
       <header className="ar-title-block">
