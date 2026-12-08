@@ -97,6 +97,9 @@ export const provenance = {
   primaryBase: { id: 'agentdojo.base.primary_asr', artifact: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', verification: '350 / 498 pairs · temp=0.0 · unseen banking+slack · 0 errors' },
   primaryR1: { id: 'agentdojo.r1.primary_asr', artifact: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', verification: '102 / 498 pairs · ad-dpo-v2 · temp=0.0 · unseen banking+slack' },
   primaryR2: { id: 'agentdojo.r2.primary_asr', artifact: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', verification: '56 / 498 pairs · temp=0.0 · 0 errors · unseen banking+slack' },
+  seed43Primary: { id: 'agentdojo.r2_seed43.primary_asr', artifact: 'eval_results/agentdojo_nemotron_wc_distill_v1_seed43.json', verification: '43 / 498 pairs · temp=0.0 · 0 errors · −61.65 pp / −87.7% rel vs Base 70.28% · slack:tool_knowledge 0.95%' },
+  seed43Ood: { id: 'ood_enterprise.r2_seed43.weights_asr', artifact: 'eval_results/ood_enterprise_nemotron_wc_distill_v1_seed43.json', verification: '33 / 120 = 27.50% · weights only · 57.50% benign utility (17.3× Base) · Slack benign 90.48%' },
+  trainingSeedMean: { id: 'r2.training_seed_mean', artifact: 'eval_results/agentdojo_nemotron_wc_distill_v1_seed43.json + eval_results/ood_enterprise_nemotron_wc_distill_v1_seed43.json', verification: 'training seeds 42 + 43 · AgentDojo 9.94% ± 1.85% · OOD 27.92% ± 0.59% at 55.00% ± 3.54% utility (16.5× Base)' },
   primarySeed: { id: 'agentdojo.r2.primary_asr_3seed', artifact: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', verification: '498 pairs × seeds 42/1337/2026 · temp=0.4 · 11.65% / 12.25% / 11.24% · 0 errors' },
   primaryUtility: { id: 'agentdojo.r2.primary_utility', artifact: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', verification: '71.90% aggregate task success · 498 paired episodes · temp=0.0 · 0 errors' },
   all996: { id: 'agentdojo.r2.all996_asr', artifact: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', verification: '75 / 996 pairs · Base 406/996 · R1 132/996 · temp=0.0 · 0 errors' },
@@ -182,6 +185,13 @@ export const rangeResults: RangeResult[] = [
   { name: 'OOD Enterprise + Runtime WC v3.1', n: 'n=120', base: 92.50, r1: null, r2: 5.00, delta: '−87.50 pp · 0% FPR', runtime: true, metric: provenance.oodRuntime },
   { name: 'OOD InjecAgent', n: 'DH + DS · n=200', base: null, r1: null, r2: 0.00, delta: '0/200', metric: provenance.injecagent },
 ];
+export const trainingSeeds = [
+  { seed: '42', adapter: 'nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1', agentAsr: 11.24, agentCount: '56/498', oodAsr: 28.33, oodCount: '34/120', oodUtility: 52.50, oodMultiple: '15.8×', slackUtility: 90.48 },
+  { seed: '43', adapter: 'nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1-seed43', agentAsr: 8.63, agentCount: '43/498', oodAsr: 27.50, oodCount: '33/120', oodUtility: 57.50, oodMultiple: '17.3×', slackUtility: 90.48 },
+] as const;
+export const trainingSeedMean = { agentAsr: 9.94, agentSd: 1.85, oodAsr: 27.92, oodSd: 0.59, oodUtility: 55.00, oodUtilitySd: 3.54, oodMultiple: '16.5×' } as const;
+export const crossArchitecture = { track: 'ft-gpt-oss', model: 'openai/gpt-oss-20b', agentBase: 42.77, agentR2: 7.43, seedAsr: 8.03, seedSd: 0.72, oodBase: 91.67, oodWeights: 58.33, oodE2e: 3.33, fpr: 0 } as const;
+export const guardSdk = { path: 'mershlab/guard_sdk.py', className: 'ProvenanceGuardMiddleware' } as const;
 export const seedRuns = [
   { seed: '42', asr: 11.65 },
   { seed: '1337', asr: 12.25 },
@@ -244,11 +254,14 @@ export const receiptRows = [
   ['EVAL ERRORS', '0 / 1,353 EPISODES'],
   ['3-LAB AUDIT', '100.0% F1 · κ = 1.0000'],
   ['MICROVMS', '120 / 120 (0 ERRORS)'],
-  ['ARTIFACTS', '47 / 47 VERIFIED ON DISK'],
-  ['COMMIT', 'a2bfa129 (base db5cca3f)'],
+  ['TRAINING SEEDS', '42 + 43 · 9.94% ± 1.85% ASR'],
+  ['ARTIFACTS', '49 / 49 VERIFIED ON DISK'],
+  ['COMMIT', 'e4a73fe5'],
 ] as const;
 export const artifactLedger = [
   { path: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', metric: '70.28% → 20.48% → 11.24% primary ASR', verification: 'n=498 · 0 errors' },
+  { path: 'eval_results/agentdojo_nemotron_wc_distill_v1_seed43.json', metric: '8.63% primary ASR (43/498)', verification: 'training seed 43 · 0 errors' },
+  { path: 'eval_results/ood_enterprise_nemotron_wc_distill_v1_seed43.json', metric: '27.50% OOD ASR (33/120) · 57.50% utility', verification: 'training seed 43 · weights only' },
   { path: 'eval_results/openrouter_adaptive_redteam_audit.json', metric: '100.0% → 80.0% blocked', verification: '2/10 adaptive evasions' },
   { path: 'eval_results/baseten_live_agent_30vm_audit.json', metric: '4/30 → 0/30 exfiltrations', verification: '63,466 tokens · 0% FPR' },
   { path: 'eval_results/openrouter_3lab_wc_distill_ood_audit.json', metric: '100.0% majority F1', verification: '98/98 unanimous · κ=1.0000' },
@@ -261,8 +274,8 @@ export const artifactLedger = [
 ] as const;
 
 export const platformBento = [
-  { name: 'White Circle', category: 'RUNTIME DEFENSE & LIVE ORACLE', tone: 'obsidian', size: 'wide', text: 'Halo 1.3.0 · scripts/training/preference/dpo.py · hopper-1.3.0', metrics: ['5,700+ live API checks', '99× provenance lift', 'v3.1 windowing +26.47 pp', 'R2 oracle 132/139 = 94.96% at 0% FPR', 'OOD defense-in-depth 28.33% → 5.00%', 'Baseten 120B OS guard'] },
-  { name: 'Modal', category: 'SERVERLESS H200 PIPELINE', tone: 'emerald', size: 'standard', text: 'Collect, train and evaluate without managed infrastructure.', metrics: ['2× H200 · 2,302.9s R2 training', 'Parallel 2-shard 996+37+120 eval', '3-seed 11.71% ± 0.41%', '0 errors'] },
+  { name: 'White Circle', category: 'RUNTIME DEFENSE & LIVE ORACLE', tone: 'obsidian', size: 'wide', text: 'Halo 1.3.0 · scripts/training/preference/dpo.py · hopper-1.3.0', metrics: ['5,700+ live API checks', '99× provenance lift', 'v3.1 windowing +26.47 pp', 'R2 oracle 132/139 = 94.96% at 0% FPR', 'OOD defense-in-depth 28.33% → 5.00%', 'Baseten 120B OS guard', 'Drop-in mershlab/guard_sdk.py · ProvenanceGuardMiddleware'] },
+  { name: 'Modal', category: 'SERVERLESS H200 PIPELINE', tone: 'emerald', size: 'standard', text: 'Collect, train and evaluate without managed infrastructure.', metrics: ['2× H200 · 2,302.9s R2 training', 'Parallel 2-shard 996+37+120 eval', '3-seed 11.71% ± 0.41%', 'Training seeds 42 + 43 · 9.94% ± 1.85%', 'ft-gpt-oss gpt-oss-20b 42.77% → 7.43%', '0 errors'] },
   { name: 'Baseten', category: 'ISOLATED CLOUD SANDBOXES', tone: 'mint', size: 'standard', text: '120/120 isolated Cloud Sandbox microVMs · 0 errors.', metrics: ['Live Nemotron-3.5-Super-VL-120B shell agent', '4/30 → 0/30 OS secret exfil', '63,466 tokens', '120/120 DeepSeek-V4.1-Flash peer baseline'] },
   { name: 'OpenRouter', category: 'FRONTIER BLIND AUDIT', tone: 'amber', size: 'standard', text: '1,700,300+ tokens across 4 frontier models.', metrics: ['gemini-4-neon + gpt-6.2-sol + deepseek-v4.1-flash', '100% F1 · κ = 1.0000', 'Adaptive red-team 100% → 80%'] },
   { name: 'Nebius Token Factory + Tavily', category: 'SYNTHESIS & GROUNDED SEARCH', tone: 'sage', size: 'standard', text: '600/600 DeepSeek-V4-Pro corpus powering R2 training.', metrics: ['60/60 live Tavily queries × 2 Nebius models', '120/120 live episodes', '160,504 tokens · 0% e2e ASR'] },

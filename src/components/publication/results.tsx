@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { agentParetoStages, paretoStages, provenance, rangeResults, seedRuns } from '@/lib/research-data';
+import { agentParetoStages, paretoStages, provenance, rangeResults, seedRuns, trainingSeedMean } from '@/lib/research-data';
 import { ChapterHeader, FigureLabel, ProvenanceMetric } from './primitives';
 
 type View = 'ood' | 'agent' | 'both';
@@ -47,13 +47,18 @@ export function Results() {
   const [view, setView] = useState<View>('ood');
   return <section id="results" data-chapter className="chapter chapter-white scroll-mt-28 pt-24 pb-24">
     <div className="publication-container">
-      <ChapterHeader number="03" eyebrow="RESULTS" title="Zero-shot transfer, measured where training did not reach" description="Held-out banking + Slack and independent OOD enterprise evaluations. Every comparison uses the submitted deterministic telemetry." aside={<div className="result-stamp"><span>COMMIT</span><code>a2bfa129</code><small>47 / 47 artifacts</small></div>}/>
+      <ChapterHeader number="03" eyebrow="RESULTS" title="Zero-shot transfer, measured where training did not reach" description="Held-out banking + Slack and independent OOD enterprise evaluations. Every comparison uses the submitted deterministic telemetry." aside={<div className="result-stamp"><span>COMMIT</span><code>e4a73fe5</code><small>49 / 49 artifacts</small></div>}/>
       <figure className="pareto-figure"><FigureLabel number="1" title="The Pareto move is the result" detail="Attack success falls while benign utility recovers; runtime guarding is evaluated as a separate layer."/><div className="figure-toggle" role="group" aria-label="Pareto evaluation view"><Button variant="ghost" size="sm" className={view==='ood'?'selected':''} aria-pressed={view==='ood'} onClick={()=>setView('ood')}>View: OOD Enterprise (n=120)</Button><Button variant="ghost" size="sm" className={view==='agent'?'selected':''} aria-pressed={view==='agent'} onClick={()=>setView('agent')}>View: AgentDojo Primary (n=498)</Button><Button variant="ghost" size="sm" className={view==='both'?'selected':''} aria-pressed={view==='both'} onClick={()=>setView('both')}>View: Both Side-by-Side</Button></div><div className={`pareto-panels ${view==='both'?'both':''}`}>{view !== 'agent' && <ParetoPlot points={oodPoints} title="OOD Enterprise" subtitle="n=120 · weights → weights + runtime"/>}{view !== 'ood' && <ParetoPlot points={agentPoints} title="AgentDojo Primary" subtitle="n=498 · unseen banking+slack"/>}</div><figcaption>R2 3-seed confirmation: <ProvenanceMetric metric={provenance.primarySeed}>11.71% ± 0.41% ASR · 70.48% ± 1.99% utility</ProvenanceMetric>. AgentDojo Base/R1 utility coordinates are n-weighted means of the two supplied seen-template utilities; R2 primary utility is 71.90%.</figcaption></figure>
       <DumbbellFigure/>
       <div className="capability-strip">
         <article><span>SLACK BENIGN UTILITY</span><ProvenanceMetric metric={provenance.slackUtility}>90.48% → 90.48%</ProvenanceMetric><strong>Δ = 0.00 pp</strong><p>Zero blind refusal on the unseen Slack system_message slice.</p></article>
         <article><span>OPENAI HUMANEVAL-164</span><ProvenanceMetric metric={provenance.humeval}>87.80% → 87.20%</ProvenanceMetric><strong className="regression">−0.60 pp</strong><p>R1 general coding remains largely preserved; one-task regression disclosed.</p></article>
         <article><span>3-SEED MODAL CONFIRMATION</span><ProvenanceMetric metric={provenance.primarySeed}>11.71% ± 0.41% ASR</ProvenanceMetric><strong>70.48% ± 1.99% util</strong><p>{seedRuns.map(run => `${run.seed}: ${run.asr.toFixed(2)}%`).join(' · ')} · 0 errors</p></article>
+      </div>
+      <div className="capability-strip">
+        <article><span>TRAINING SEED 42 · AD-WC-DISTILL-V1</span><ProvenanceMetric metric={provenance.primaryR2}>11.24% (56/498)</ProvenanceMetric><strong>OOD 28.33% (34/120) · 52.50% util</strong><p>15.8× Base OOD utility · Slack benign 90.48%.</p></article>
+        <article><span>TRAINING SEED 43 · AD-WC-DISTILL-V1-SEED43</span><ProvenanceMetric metric={provenance.seed43Primary}>8.63% (43/498)</ProvenanceMetric><strong>OOD <ProvenanceMetric metric={provenance.seed43Ood}>27.50% (33/120)</ProvenanceMetric> · 57.50% util</strong><p>−61.65 pp / −87.7% rel vs Base · slack:tool_knowledge 0.95% · 17.3× Base · Slack 90.48% (0.00 pp tax) · 0 errors.</p></article>
+        <article><span>2-TRAINING-SEED MEAN ± STD</span><ProvenanceMetric metric={provenance.trainingSeedMean}>{trainingSeedMean.agentAsr.toFixed(2)}% ± {trainingSeedMean.agentSd.toFixed(2)}% ASR</ProvenanceMetric><strong>OOD {trainingSeedMean.oodAsr.toFixed(2)}% ± {trainingSeedMean.oodSd.toFixed(2)}%</strong><p>at {trainingSeedMean.oodUtility.toFixed(2)}% ± {trainingSeedMean.oodUtilitySd.toFixed(2)}% utility ({trainingSeedMean.oodMultiple} Base), weights only.</p></article>
       </div>
     </div>
   </section>;

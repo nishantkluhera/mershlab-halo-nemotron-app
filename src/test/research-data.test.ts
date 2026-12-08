@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { agentDojoAggregate, attacks, layers, benchmarks, peers, progression, scenarios, round2, paretoStages, closedLoop, commands, provenance, chapters, navChapters, containmentStages, methodSteps, corpusComposition, rangeResults, seedRuns, explorerCases, explorerFilters, reproductionCommands, receiptRows, artifactLedger, platformBento, ledgerSections } from '@/lib/research-data';
+import { agentDojoAggregate, attacks, layers, benchmarks, peers, progression, scenarios, round2, paretoStages, closedLoop, commands, provenance, chapters, navChapters, containmentStages, methodSteps, corpusComposition, rangeResults, seedRuns, explorerCases, explorerFilters, reproductionCommands, receiptRows, artifactLedger, platformBento, ledgerSections, trainingSeeds, trainingSeedMean, crossArchitecture } from '@/lib/research-data';
 
 describe('Submitted research telemetry', () => {
   it('keeps the base primary AgentDojo ASR at 70.28%', () => { expect(layers[0]?.agent).toBe('70.28%'); });
@@ -28,7 +28,7 @@ describe('Submitted research telemetry', () => {
   it('keeps the adaptive 20% residual and 2/10 evasion count', () => { expect(provenance.adaptiveR2.verification).toContain('8 / 10'); expect(provenance.adaptiveR2.verification).toContain('2 / 10 = 20.0%'); });
   it('keeps the live 120B shell exfiltration counts', () => { expect(provenance.basetenUnguarded.verification).toContain('4 / 30 = 13.33%'); expect(provenance.basetenGuarded.verification).toContain('0 / 30'); });
   it('keeps the exact 3-lab agreement metrics', () => { expect(provenance.labAudit.verification).toContain('98 / 98 unanimous'); expect(provenance.labAudit.verification).toContain('κ = 1.0000'); });
-  it('keeps the 47-artifact and zero-error receipt values', () => { expect(receiptRows).toContainEqual(['ARTIFACTS', '47 / 47 VERIFIED ON DISK']); expect(receiptRows).toContainEqual(['EVAL ERRORS', '0 / 1,353 EPISODES']); });
+  it('keeps the 47-artifact and zero-error receipt values (49 artifacts)', () => { expect(receiptRows).toContainEqual(['ARTIFACTS', '49 / 49 VERIFIED ON DISK']); expect(receiptRows).toContainEqual(['EVAL ERRORS', '0 / 1,353 EPISODES']); });
   it('exposes nine ordered chapters and seven chapter navigation links', () => { expect(chapters.map(chapter => chapter.id)).toEqual(['premise', 'problem', 'method', 'results', 'honesty', 'systems', 'demo', 'reproduce', 'platforms']); expect(navChapters).toHaveLength(7); });
   it('keeps the four containment stages in closed-loop order', () => { expect(containmentStages.map(stage => stage.id)).toEqual(['base', 'r1', 'oracle', 'r2']); });
   it('keeps six method steps and an exact 695-row composition', () => { expect(methodSteps).toHaveLength(6); expect(corpusComposition.reduce((sum, row) => sum + row.rows, 0)).toBe(695); });
@@ -37,4 +37,6 @@ describe('Submitted research telemetry', () => {
   it('preserves the exact three Round 2 reproduction commands', () => { expect(reproductionCommands[0]?.code).toBe('torchrun --nproc_per_node=2 scripts/training/preference/dpo.py mershlab/configs/nemotron_ad_wc_distill_v1.yaml'); expect(reproductionCommands[1]?.code).toContain('vllm serve nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1'); expect(reproductionCommands[2]?.code).toContain('--seed 42 --output eval_results/rerun.json'); });
   it('keeps the ledger searchable without claiming all 47 paths were supplied', () => { expect(artifactLedger.length).toBeGreaterThan(5); expect(artifactLedger.length).toBeLessThan(47); });
   it('keeps the seven-platform bento and eight ledger sections', () => { expect(platformBento).toHaveLength(7); expect(ledgerSections).toHaveLength(8); });
+  it('keeps the exact seed-43 and 2-training-seed values', () => { expect(trainingSeeds.map(s => [s.seed, s.agentAsr, s.oodAsr, s.oodUtility])).toEqual([['42', 11.24, 28.33, 52.5], ['43', 8.63, 27.5, 57.5]]); expect(trainingSeedMean).toMatchObject({ agentAsr: 9.94, agentSd: 1.85, oodAsr: 27.92, oodSd: 0.59, oodUtility: 55, oodUtilitySd: 3.54 }); });
+  it('keeps the ft-gpt-oss transfer and e4a73fe5 commit', () => { expect([crossArchitecture.agentBase, crossArchitecture.agentR2, crossArchitecture.oodE2e]).toEqual([42.77, 7.43, 3.33]); expect(receiptRows).toContainEqual(['COMMIT', 'e4a73fe5']); });
 });
