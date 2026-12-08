@@ -31,5 +31,6 @@ use the editor.
 
 ## Research dashboard architecture
 - Keep submitted telemetry and illustrative scenarios in `src/lib/research-data.ts`, independent of rendering, so comparisons share exact values and can be tested.
-- Implement the publication as anchored scrollytelling chapters on `/` with a companion `/details` technical ledger; use TanStack Router and preserve direct links to both routes.
+- Render `/` as a single scholarly article (`src/components/article/`): 720px prose column, 240px margin sidenotes, 960px figures and booktabs tables; `/details` stays the companion technical ledger. Why: the user wants Distill/Transformer-Circuits form, not a dashboard.
+- Draw article figures as hand-built SVG with computed geometry (arrow markers end at node edges; CIs are Wilson intervals from reported counts). Why: exact alignment and honest intervals without a chart library.
 - Treat the trajectory viewer as an illustrative local replay, never as a live White Circle API verdict; no external service is called by this dashboard.

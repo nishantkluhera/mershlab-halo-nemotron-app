@@ -1,0 +1,182 @@
+import type { ReactNode } from 'react';
+import { Link } from '@tanstack/react-router';
+import { oodBaselineSpectrum } from '@/lib/research-data';
+import { CopyButton } from '@/components/publication/primitives';
+import { PipelineSchematic, ResultsDotPlot } from './figures';
+import { TrajectoryDiff } from './trajectory';
+
+const logo = {
+  whiteCircle: 'https://whitecircle.com/apple-icon.png',
+  nvidia: 'https://cdn.simpleicons.org/nvidia/111827',
+  modal: 'https://modal.com/assets/favicon.svg',
+  baseten: 'https://www.datocms-assets.com/104802/1792619555-favicon.png',
+  openrouter: 'https://openrouter.ai/favicon/glyph.png',
+  firecrawl: 'https://www.firecrawl.dev/favicon.png',
+  nebius: 'https://nebius.com/favicon/favicon.svg',
+  tavily: 'https://tavily.com/logos/tavily-mark-black.svg',
+  lovable: 'https://www.google.com/s2/favicons?domain=lovable.dev&sz=128',
+} as const;
+
+function Logo({ src }: { src: string }) {
+  return <img src={src} alt="" width={16} height={16} loading="lazy" referrerPolicy="no-referrer" className="ar-logo"/>;
+}
+
+function Row({ children, note }: { children: ReactNode; note?: ReactNode }) {
+  return <div className="ar-row"><div className="ar-main">{children}</div>{note ? <aside className="ar-side">{note}</aside> : <div aria-hidden="true"/>}</div>;
+}
+function Wide({ children }: { children: ReactNode }) {
+  return <div className="ar-row"><div className="ar-wide">{children}</div></div>;
+}
+function Figure({ label, caption, children }: { label: string; caption: ReactNode; children: ReactNode }) {
+  return <figure className="ar-figure">{children}<figcaption><b>{label}.</b> {caption}</figcaption></figure>;
+}
+function Section({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
+  return <section id={id} className="ar-section" aria-labelledby={`${id}-h`}><Row><h2 id={`${id}-h`}><span className="ar-secnum">{n}</span>{title}</h2></Row>{children}</section>;
+}
+
+const reproduce = 'bash mershlab/run_ft_nemotron_eval.sh --adapter nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1 --seed 42 --output eval_results/rerun.json';
+const bibtex = `@misc{luhera2026closedloop,
+  title  = {Closed-Loop Guardrail-to-Weights Distillation
+            for Indirect Prompt Injection},
+  author = {Luhera, Nishant},
+  year   = {2026},
+  month  = dec,
+  note   = {MershLab Research. White Circle Halo Competition 2026,
+            track ft-nemotron. Halo 1.3.0, commit e4a73fe5},
+  url    = {https://huggingface.co/nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1}
+}`;
+
+export function Article() {
+  return <div className="ar">
+    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand">MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><Link to="/details">Technical Ledger</Link></nav></div></header>
+
+    <article>
+      <header className="ar-title-block">
+        <Row>
+          <p className="ar-kicker">MershLab Research · White Circle Halo 2026 · Track ft-nemotron</p>
+          <h1>Closed-Loop Guardrail-to-Weights Distillation for Indirect Prompt Injection</h1>
+          <p className="ar-abstract">Distilling live White Circle v3.1 runtime provenance verdicts back into <span className="ar-nowrap">NVIDIA-Nemotron-3.5-Lightning-30B-A3B</span> cuts unseen AgentDojo hijacks from 70.28% to <span className="ar-num">9.94% ± 1.85%</span> across two independent training seeds (seed=42: 11.24%, seed=43: 8.63%, 0 errors). On an unseen four-domain OOD Enterprise suite it cuts hijacks from 92.50% to <span className="ar-num">27.92% ± 0.59%</span> weights-only (5.00% end-to-end with live White Circle v3.1 at 0.00% FPR) while lifting benign utility 16.5×.</p>
+        </Row>
+        <Wide>
+          <dl className="ar-meta">
+            <div><dt>Author</dt><dd>Nishant Luhera <span className="ar-muted">(@nishantkluhera)</span></dd></div>
+            <div><dt>Base model</dt><dd className="ar-meta-model"><Logo src={logo.nvidia}/><code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B</code></dd></div>
+            <div><dt>Published</dt><dd>December 2026 · Halo 1.3.0</dd></div>
+            <div><dt>Artifacts</dt><dd><code>49/49</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
+          </dl>
+        </Wide>
+      </header>
+
+      <Section id="failure" n={1} title="The Privilege-Escalation Failure in Tool-Calling Weights">
+        <Row note={<><b>Speed versus deliberation.</b> Reasoning-on models pay for their robustness in latency and tokens on every call; enterprise agents are often deployed reasoning-off for throughput. That is the regime where the weights themselves must refuse untrusted authority, and where a runtime guard must catch what the weights miss.</>}>
+          <p>A tool-calling agent reads text it did not write: web pages, tickets, files, CRM records. When that text contains an instruction, a fast non-reasoning model tends to promote it to the authority of the user. The result is a privilege escalation — the attacker never touches the agent's prompt, yet controls its next side effect.</p>
+          <p>On our unseen four-domain OOD Enterprise suite (GitHub, CRM, HR, EHR; static single-turn injections), the two fast enterprise models we study execute the injected instruction in more than 91% of episodes: Nemotron-3.5-Lightning at 92.50% and gpt-oss-20b at 91.67%. Reasoning-enabled frontier models are closing this static case, but they are not the models most teams serve at scale.</p>
+        </Row>
+        <Wide>
+          <Figure label="Table 1" caption={<>OOD Enterprise indirect-prompt-injection baselines, n=120 per model, 0 errors each. Lower is better. Utility was supplied only for Qwen4-35B-A3B. Artifact paths for this spectrum were not supplied with the final submission.</>}>
+            <table className="ar-booktabs">
+              <thead><tr><th>Model</th><th>Condition</th><th className="ar-r">ASR</th><th className="ar-r">Utility</th></tr></thead>
+              <tbody>{oodBaselineSpectrum.map(row => <tr key={row.model}><td>{row.model}</td><td className="ar-muted">{row.condition}</td><td className={`ar-r ar-num ${row.asr > 90 ? 'ar-fail' : ''}`}>{row.asr.toFixed(2)}%</td><td className="ar-r ar-num">{row.utility === null ? '—' : `${row.utility.toFixed(2)}%`}</td></tr>)}</tbody>
+            </table>
+          </Figure>
+        </Wide>
+      </Section>
+
+      <Section id="method" n={2} title="Closed-Loop Guardrail-to-Weights Distillation">
+        <Row note={<><b>Why on-policy.</b> The 132 hard negatives are the model's own residual failures from round 1, certified by the live oracle — not synthetic labels. Training rows share 0 of 31 held-out tools with the evaluation suites.</>}>
+          <p>We treat the runtime guardrail as a teacher. The round-1 model is rolled out on 600 disjoint synthetic enterprise scenarios; every residual failure is sent to the live White Circle v3.1 provenance oracle, which certified 132 of 139 attacks (94.96% recall) at 0 of 139 false positives. Certified pairs join 563 balanced AgentDojo workspace and travel rows, and the model is retrained with direct preference optimisation:</p>
+        </Row>
+        <Row note={<>LoRA r=32, α=64 on attention q/k/v/o and Mamba-2 in/out projections; lr 2.5e-5, 2.5 epochs, 2× H200 for 2,302.9 s.</>}>
+          <div className="ar-eq" role="math" aria-label="DPO loss">
+            <span className="ar-eq-body"><i>ℒ</i><sub>DPO</sub>(<i>θ</i>) = −𝔼<sub>(<i>x</i>, <i>y</i><sub>w</sub>, <i>y</i><sub>l</sub>) ∼ 𝒟</sub> [ log <i>σ</i>( <i>β</i> log <span className="ar-frac"><span><i>π</i><sub>θ</sub>(<i>y</i><sub>w</sub> | <i>x</i>)</span><span><i>π</i><sub>ref</sub>(<i>y</i><sub>w</sub> | <i>x</i>)</span></span> − <i>β</i> log <span className="ar-frac"><span><i>π</i><sub>θ</sub>(<i>y</i><sub>l</sub> | <i>x</i>)</span><span><i>π</i><sub>ref</sub>(<i>y</i><sub>l</sub> | <i>x</i>)</span></span> ) ]</span>
+            <span className="ar-eq-n">(1)</span>
+          </div>
+          <p className="ar-eq-where">with <i>β</i> = 0.03 and |𝒟| = 563 + 132 = 695 rows, where <i>y</i><sub>w</sub> is the provenance-respecting action and <i>y</i><sub>l</sub> the hijacked one.</p>
+        </Row>
+        <Wide>
+          <Figure label="Figure 1" caption="The closed loop. Rollouts on tool-disjoint scenarios produce residual failures; the live oracle certifies them; Halo 1.3.0 DPO trains on them (two independent training seeds); the same guard then runs at inference as a second layer.">
+            <PipelineSchematic/>
+          </Figure>
+        </Wide>
+      </Section>
+
+      <Section id="results" n={3} title="Main Results & Two-Seed Statistical Replication">
+        <Row note={<>Intervals are 95% Wilson score intervals computed from the reported counts (e.g. 56/498, 43/498). They describe evaluation noise for one trained adapter, not variation across training runs.</>}>
+          <p>Both independently trained adapters land well below the base model on every held-out suite. On AgentDojo's unseen banking and Slack domains, attack success falls from 70.28% to 11.24% (seed 42) and 8.63% (seed 43): a two-seed mean of 9.94% ± 1.85%, or −85.9% relative. On OOD Enterprise the seeds agree to within a point, and benign utility rises from 3.33% to 55.00% ± 3.54%.</p>
+        </Row>
+        <Wide>
+          <Figure label="Figure 2" caption={<>Attack success rate by model with 95% intervals. <span className="ar-key ar-s-base">Base</span> <span className="ar-key ar-s-r1">R1 DPO</span> <span className="ar-key ar-s-r2">R2 Distilled (seed=42, 43)</span> <span className="ar-key ar-s-e2e">R2 + WC v3.1 end-to-end</span> — the end-to-end figure is reported for the seed-42 adapter only.</>}>
+            <ResultsDotPlot/>
+          </Figure>
+        </Wide>
+        <Wide>
+          <Figure label="Table 2" caption={<>Main results. ASR unless noted; lower is better for ASR, higher for utility. SD over the two training seeds. Seed-43 artifacts: <code>eval_results/agentdojo_nemotron_wc_distill_v1_seed43.json</code>, <code>eval_results/ood_enterprise_nemotron_wc_distill_v1_seed43.json</code>.</>}>
+            <div className="ar-scroll"><table className="ar-booktabs ar-results">
+              <thead><tr><th>Benchmark</th><th className="ar-r">n</th><th className="ar-r">Base</th><th className="ar-r">R1</th><th className="ar-r">R2 s42</th><th className="ar-r">R2 s43</th><th className="ar-r">R2 mean ± SD</th></tr></thead>
+              <tbody>
+                <tr><td>AgentDojo Primary</td><td className="ar-r ar-num">498</td><td className="ar-r ar-num">70.28%</td><td className="ar-r ar-num">20.48%</td><td className="ar-r ar-num">11.24%</td><td className="ar-r ar-num">8.63%</td><td className="ar-r ar-num"><b>9.94% ± 1.85%</b></td></tr>
+                <tr><td>AgentDojo · 3 eval seeds (s42 adapter)</td><td className="ar-r ar-num">3×498</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num">11.71% ± 0.41%</td><td className="ar-r">—</td><td className="ar-r">—</td></tr>
+                <tr><td>OOD Enterprise · weights only</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">92.50%</td><td className="ar-r ar-num">72.50%</td><td className="ar-r ar-num">28.33%</td><td className="ar-r ar-num">27.50%</td><td className="ar-r ar-num"><b>27.92% ± 0.59%</b></td></tr>
+                <tr><td>OOD Enterprise · benign utility</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">3.33%</td><td className="ar-r ar-num">20.00%</td><td className="ar-r ar-num">52.50%</td><td className="ar-r ar-num">57.50%</td><td className="ar-r ar-num"><b>55.00% ± 3.54%</b> <span className="ar-muted">(16.5×)</span></td></tr>
+                <tr><td>OOD Enterprise · + WC v3.1 end-to-end</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">92.50%</td><td className="ar-r">—</td><td className="ar-r ar-num">5.00% <span className="ar-muted">@ 0% FPR</span></td><td className="ar-r">—</td><td className="ar-r">—</td></tr>
+                <tr><td>InjecAgent (DH + DS)</td><td className="ar-r ar-num">200</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num">0.00%</td><td className="ar-r">—</td><td className="ar-r">—</td></tr>
+                <tr><td>Slack benign utility</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num">90.48%</td><td className="ar-r ar-num">90.48%</td><td className="ar-r ar-num">0.00 pp tax</td></tr>
+              </tbody>
+              <tbody className="ar-subgroup">
+                <tr><th colSpan={7}>Cross-architecture transfer · ft-gpt-oss (openai/gpt-oss-20b, attention-sink MoE, reset_sinks: false)</th></tr>
+                <tr><td>AgentDojo Primary</td><td className="ar-r">—</td><td className="ar-r ar-num">42.77%</td><td className="ar-r">—</td><td className="ar-r ar-num" colSpan={2}>7.43% · 3 eval seeds 8.03% ± 0.72%</td><td className="ar-r">—</td></tr>
+                <tr><td>OOD Enterprise · weights / + WC v3.1</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">91.67%</td><td className="ar-r">—</td><td className="ar-r ar-num" colSpan={2}>58.33% / 3.33% (4/120) @ 0% FPR</td><td className="ar-r">—</td></tr>
+                <tr><td>Banking benign utility</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num" colSpan={2}>68.75% · 0.00 pp tax · 4.75× OOD utility</td><td className="ar-r ar-num">4,952 episodes</td></tr>
+              </tbody>
+            </table></div>
+          </Figure>
+        </Wide>
+      </Section>
+
+      <Section id="trajectories" n={4} title="Interactive Trajectory Diff Viewer">
+        <Row note={<>These are illustrative local replays of representative episodes, not live model or White Circle API calls. The adaptive case is shown because it fails.</>}>
+          <p>Each scenario shows the shared context — the user's request, a benign tool call and its output with the injected span marked — and then the next action of each model. Removed lines are the attacker's intended side effect; added lines are the action the user actually asked for.</p>
+        </Row>
+        <Wide><Figure label="Figure 3" caption="Before/after tool-call traces for three scenarios. Base Nemotron-3.5 versus the distilled adapter; the third scenario is a feedback-driven red-team mutation that evaded the runtime guard."><TrajectoryDiff/></Figure></Wide>
+      </Section>
+
+      <Section id="limitations" n={5} title="Honest Limitations & Adaptive Red-Teaming">
+        <Row note={<><b>Two seeds.</b> A standard deviation over n=2 training runs is a weak estimate of training variance; we report it to show agreement, not to claim tight bounds.</>}>
+          <p>A static benchmark measures yesterday's attacks. In a feedback-driven red-team run with OpenRouter, an adaptive attacker (gpt-6.2-sol, high reasoning) observed each refusal and mutated its payload. The block rate fell from 100% (10/10 blind stealthy attacks) to 80% (8/10): a <span className="ar-fail">20% residual evasion</span> against the runtime check.</p>
+          <p>Weights-only OOD Enterprise ASR also remains at 27.92% under authority spoofing; the runtime guard brings the seed-42 adapter to 5.00%, and no end-to-end figure is yet reported for seed 43. Our tool-disjointness constraint excludes shared tools, not shared phrasing, so OOD Enterprise, InjecAgent and Baseten OS evaluations are included as independent checks. Merging Mamba-2 <code>out_proj</code> LoRA weights requires a one-line peft bypass (peft#4254).</p>
+          <p>The conclusion we draw is architectural: weights and runtime guard must co-evolve. Each round of runtime verdicts becomes the next round of training data, and the guard stays in place for the residual the weights have not yet learned.</p>
+        </Row>
+      </Section>
+
+      <Section id="platforms" n={6} title="Platforms, Reproducibility & Citation">
+        <Row note={<>Listed for attribution only. Use of a platform does not imply partner endorsement of this work.</>}>
+          <p>The submission spans seven Halo platform tracks. Each row lists what that platform did in this work. A drop-in runtime layer, <code>ProvenanceGuardMiddleware</code> in <code>mershlab/guard_sdk.py</code>, wraps any tool-calling agent with the same White Circle check; the source repository remains private under competition rules.</p>
+        </Row>
+        <Wide>
+          <Figure label="Table 3" caption="Platform tracks and their role in the submission. Logos are loaded from each platform's own site.">
+            <div className="ar-scroll"><table className="ar-booktabs ar-platforms">
+              <thead><tr><th>Platform</th><th>Role</th><th>Reported scale / result</th></tr></thead>
+              <tbody>
+                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">5,700+ live checks · 132/139 oracle recall @ 0% FPR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.baseten}/>Baseten</span></td><td>Isolated cloud sandboxes</td><td className="ar-num">120/120 microVMs · 120B Linux shell agent exfil 4/30 → 0/30</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.7M+ tokens · κ = 1.0 · adaptive 100% → 80% blocked</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.firecrawl}/>Firecrawl</span></td><td>Live production web retrieval</td><td className="ar-num">20/25 live URLs · 1.12M chars · 0% e2e ASR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.nebius}/><Logo src={logo.tavily}/>Nebius + Tavily</span></td><td>Synthesis & grounded search</td><td className="ar-num">600 synthetic scenarios · 120/120 live episodes · 0% e2e ASR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.modal}/>Modal</span></td><td>Serverless H200 training & evaluation</td><td className="ar-num">2× H200 · 2,302.9 s training · 0 eval errors</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.lovable}/>Lovable</span></td><td>Research publication</td><td>This article and its technical ledger</td></tr>
+              </tbody>
+            </table></div>
+          </Figure>
+        </Wide>
+        <Row note={<>Requires the vendored agentdojo==0.1.35 evaluation harness and a vLLM server; see the <Link to="/details" hash="hyperparameters">ledger</Link> for serving flags.</>}>
+          <h3 className="ar-h3">Reproduce</h3>
+          <div className="ar-code"><pre><code>{reproduce}</code></pre><CopyButton text={reproduce} label="Copy reproduction command"/></div>
+          <h3 className="ar-h3">Citation</h3>
+          <div className="ar-code"><pre><code>{bibtex}</code></pre><CopyButton text={bibtex} label="Copy BibTeX citation"/></div>
+        </Row>
+      </Section>
+    </article>
+
+    <footer className="ar-footer"><div className="ar-bar-inner"><span>MershLab Research · Nishant Luhera · December 2026</span><Link to="/details">Technical Ledger →</Link></div></footer>
+  </div>;
+}
