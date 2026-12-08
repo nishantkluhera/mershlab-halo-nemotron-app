@@ -53,5 +53,5 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
 }
 
 export function FigureLabel({ number, title, detail }: { number: string; title: string; detail?: string }) {
-  return <div className="figure-label"><span>FIG. {number}</span><div><h3>{title}</h3>{detail && <p>{detail}</p>}</div></div>;
+  return <div className="figure-label"><span>FIGURE {number}</span><div><h3>{title}</h3>{detail && <p>{detail}</p>}</div></div>;
 }

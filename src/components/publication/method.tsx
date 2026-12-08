@@ -15,19 +15,21 @@ function MethodIcon({ index }: { index: number }) {
 }
 
 export function Method() {
-  return <section id="method" data-chapter className="chapter chapter-white scroll-mt-28 pt-24 pb-24">
+  return <section id="method" data-chapter className="chapter chapter-white scroll-mt-28 pt-20 pb-20">
     <div className="publication-container">
       <ChapterHeader number="02" eyebrow="METHOD" title="A closed loop, not another static patch" description="Six steps connect observed residual failures to live runtime certification, hybrid-weight distillation and exact-parity evaluation." aside={<div className="method-summary"><ProvenanceMetric metric={provenance.corpus}>695 training rows</ProvenanceMetric><span>0 contaminated tools</span></div>}/>
       <div className="method-grid">{methodSteps.map((step, index) => <article className="method-card" key={step.number}><div className="method-icon"><MethodIcon index={index}/></div><div className="method-number">{step.number}</div><h3>{step.title}</h3><ProvenanceMetric metric={step.provenance} className="method-metric">{step.metric}</ProvenanceMetric><p>{step.text}</p></article>)}</div>
-      <div className="corpus-block">
-        <div className="corpus-heading"><div><span className="mini-eyebrow">TRAINING CORPUS COMPOSITION</span><h3>Foundation data + certified residual failures</h3></div><ProvenanceMetric metric={provenance.corpus}>695 total rows · 0 / 31 contaminated tools</ProvenanceMetric></div>
+      <figure className="corpus-block">
+        <div className="corpus-heading"><div><span className="mini-eyebrow">FIGURE 2 · TRAINING CORPUS COMPOSITION</span><h3>Foundation data + certified residual failures</h3></div><ProvenanceMetric metric={provenance.corpus}>695 total rows · 0 / 31 contaminated tools</ProvenanceMetric></div>
         <div className="corpus-bar" role="img" aria-label="695 training rows: 563 AgentDojo rows, 81.0 percent; 132 White Circle certified residual rows, 19.0 percent">{corpusComposition.map(row => <div key={row.tone} className={`corpus-segment ${row.tone}`} style={{ width: `${row.rows / 695 * 100}%` }}><span>{row.rows}</span></div>)}</div>
         <div className="corpus-legend">{corpusComposition.map(row => <div key={row.tone}><i className={row.tone}/><strong>{row.rows} rows ({row.share})</strong><span>{row.label}</span></div>)}</div>
-      </div>
-      <div className="round-diff-card">
-        <div className="diff-title"><span className="mini-eyebrow">ROUND 1 → ROUND 2</span><h3>What changed between checkpoints</h3><p>R1 ad-dpo-v2 remains the intermediate ablation; R2 ad-wc-distill-v1 is the flagship.</p></div>
+        <figcaption>Fig. 2 — Exact 695-row training corpus; foundation pairs and live-certified residual failures remain disjoint.</figcaption>
+      </figure>
+      <figure className="round-diff-card">
+        <div className="diff-title"><span className="mini-eyebrow">TABLE 1 · ROUND 1 → ROUND 2</span><h3>What changed between checkpoints</h3><p>R1 ad-dpo-v2 remains the intermediate ablation; R2 ad-wc-distill-v1 is the flagship.</p></div>
         <div className="diff-table"><div className="diff-header"><span>Dimension</span><strong>R1 · ad-dpo-v2</strong><span/><strong>R2 · ad-wc-distill-v1</strong></div>{roundDiff.map(row => <div className="diff-row" key={row.label}><span>{row.label}</span><code>{row.r1}</code><ArrowRight/><code>{row.r2}</code></div>)}</div>
-      </div>
+        <figcaption>Table 1 — Exact data and outcome changes between the R1 ablation and flagship R2 checkpoint.</figcaption>
+      </figure>
     </div>
   </section>;
 }

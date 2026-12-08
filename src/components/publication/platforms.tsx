@@ -4,7 +4,7 @@ import { platformBento, round2 } from '@/lib/research-data';
 import { ChapterHeader, ContainmentMark } from './primitives';
 
 export function Platforms() {
-  return <section id="platforms" data-chapter className="chapter chapter-white scroll-mt-28 pt-24 pb-24">
+  return <section id="platforms" data-chapter className="chapter chapter-white scroll-mt-28 pt-20 pb-20">
     <div className="publication-container">
       <ChapterHeader number="08" eyebrow="PLATFORMS USED" title="An independent verification stack" description="Each platform contributed a distinct part of the training, runtime defense or evaluation pipeline. Usage does not imply endorsement." aside={<span className="platform-count">7 PLATFORMS · ONE AUDIT TRAIL</span>}/>
       <div className="partner-bento">{platformBento.map((platform, index) => <article key={platform.name} className={`partner-card ${platform.tone} ${platform.size}`}><div className="grain" aria-hidden="true"/><div className="partner-content"><div className="partner-top"><span>0{index + 1}</span>{platform.name === 'Lovable' ? <LockKeyhole/> : <Check/>}</div><span className="partner-category">{platform.category}</span><h3>{platform.name}</h3><p>{platform.text}</p><ul>{platform.metrics.map(metric => <li key={metric}>{metric}</li>)}</ul></div></article>)}</div>

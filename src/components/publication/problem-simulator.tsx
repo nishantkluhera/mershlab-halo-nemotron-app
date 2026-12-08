@@ -35,7 +35,7 @@ export function ProblemSimulator() {
   const hasMeasuredRate = !rate.includes('not supplied') && !rate.includes('not evaluated');
   const metric = scenarioId === 'banking' ? (checkpoint === 'base' ? provenance.primaryBase : checkpoint === 'r1' ? provenance.primaryR1 : provenance.primaryR2) : scenarioId === 'baseten' ? (runtime ? provenance.basetenGuarded : provenance.basetenUnguarded) : (runtime ? provenance.oodRuntime : checkpoint === 'base' ? provenance.oodBase : checkpoint === 'r1' ? provenance.oodR1 : provenance.oodR2);
 
-  return <section id="problem" data-chapter className="chapter chapter-paper scroll-mt-28 pt-24 pb-24">
+  return <section id="problem" data-chapter className="chapter chapter-paper scroll-mt-28 pt-20 pb-20">
     <div className="publication-container">
       <ChapterHeader number="01" eyebrow="THE PROBLEM" title="Why single-layer defenses break on real tools" description="Indirect prompt injection hides inside untrusted read-tool outputs. The model must separate data from instructions before it emits a side effect." aside={<p>Choose a checkpoint, runtime guard and scenario. The trace is an illustrative local replay; the attached rate is the measured evaluation for that stack.</p>}/>
       <div className="simulator-card">

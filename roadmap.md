@@ -1,4 +1,8 @@
 # Research dashboard
+- [x] Replace floating navigation with a sticky editorial header and remove the bottom progress capsule.
+- [x] Convert hero KPI cards to a typographic metric rail and refine editorial hero links.
+- [x] Restyle visualizations as numbered figure plates and give the official logo strip more air.
+- [x] Verify desktop/mobile layouts, public interactions, tests, TypeScript, and console/build health.
 - [x] Add final cross-architecture transfer and six-model baseline updates without changing the design.
 - [x] Audit ft-nemotron precision and endorsement language; verify 42 tests, clean TypeScript checks, public pages, and mobile readability.
 - [x] Build the editorial design system and five-tab public dashboard.

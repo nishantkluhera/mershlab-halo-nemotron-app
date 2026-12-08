@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, LockKeyhole, RotateCcw } from 'lucide-react';
-import { containmentStages, provenance, round2 } from '@/lib/research-data';
+import { ArrowDown, ArrowRight, ArrowUpRight, RotateCcw } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { containmentStages, provenance } from '@/lib/research-data';
 import { Button } from '@/components/ui/button';
 import { ContainmentMark, ProvenanceMetric } from './primitives';
 import { PlatformLogoBar } from './logo-bar';
@@ -45,7 +46,7 @@ export function Hero() {
   }
 
   return <>
-    <section className="publication-hero scroll-mt-28 pt-32 pb-16" aria-labelledby="publication-title">
+    <section className="publication-hero scroll-mt-28 pt-20 pb-16" aria-labelledby="publication-title">
       <div className="hero-grid-bg" aria-hidden="true"/>
       <div className="publication-container hero-content">
         <div className="hero-meta">MERSHLAB RESEARCH <span>·</span> TRACK: FT-NEMOTRON <span>·</span> TEAM LEAD: @NISHANTKLUHERA <span>·</span> HALO 1.3.0</div>
@@ -54,15 +55,14 @@ export function Hero() {
             <div className="hero-overline"><ContainmentMark/><span>CLOSED-LOOP AGENT SAFETY · ROUND 2</span></div>
             <h1 id="publication-title">Closed-Loop Guardrail-to-Weights Distillation</h1>
             <p className="hero-subtitle">Distilling live White Circle runtime provenance verdicts back into NVIDIA Nemotron-3.5-Lightning’s Attention + Mamba-2 weights — cutting unseen AgentDojo hijacks to a 2-seed mean of <ProvenanceMetric metric={provenance.trainingSeedMean}>9.94% ± 1.85%</ProvenanceMetric> (−85.9% rel) and OOD Enterprise weights-only hijacks from 92.50% to <ProvenanceMetric metric={provenance.trainingSeedMean}>27.92%</ProvenanceMetric> (<ProvenanceMetric metric={provenance.oodRuntime}>5.00%</ProvenanceMetric> end-to-end with White Circle v3.1 at 0% FPR) while lifting benign utility <ProvenanceMetric metric={provenance.trainingSeedMean}>16.5×</ProvenanceMetric>.</p>
-            <div className="hero-actions">
-              <Button asChild variant="outline" className="action-pill"><a href={`https://huggingface.co/${round2.adapter}`} target="_blank" rel="noreferrer">Model (HF) <ArrowUpRight/></a></Button>
-              <Button asChild variant="outline" className="action-pill"><a href="https://huggingface.co/datasets/nishantluhera/mershlab-halo-data" target="_blank" rel="noreferrer">Dataset (HF) <ArrowUpRight/></a></Button>
-              <span className="action-pill restricted-action" title="The repository is not public under competition rules"><LockKeyhole/> Code (ft-nemotron) · restricted</span>
-              <Button asChild variant="outline" className="action-pill"><a href="#results">Jump to Results <ArrowDown/></a></Button>
-            </div>
+            <nav className="hero-actions" aria-label="Research links">
+              <Link to="/details" className="editorial-link">Read Technical Ledger <ArrowRight/></Link>
+              <a href="https://huggingface.co/nishantluhera" target="_blank" rel="noreferrer" className="editorial-link">Hugging Face Artifacts <ArrowUpRight/></a>
+              <a href="#results" className="editorial-jump">Jump to Results <ArrowDown/></a>
+            </nav>
           </div>
-          <div className="containment-wrap">
-            <div className="containment-heading"><span>THE CONTAINMENT LOOP</span><small>SELECT A STAGE</small></div>
+          <figure className="containment-wrap">
+            <div className="containment-heading"><span>FIGURE 1 · THE CONTAINMENT LOOP</span><small>SELECT A STAGE</small></div>
             <div className={`containment-diagram ${replaying ? 'is-replaying' : ''}`}>
               <svg viewBox="0 0 420 420" fill="none" aria-hidden="true">
                 <circle cx="210" cy="210" r="174" className="loop-orbit outer"/>
@@ -77,7 +77,8 @@ export function Hero() {
               {containmentStages.map((stage, index) => <button type="button" key={stage.id} className={`loop-node pos-${index} ${stage.tone} ${activeIndex === index ? 'active' : ''}`} style={nodePositions[index]} aria-pressed={activeIndex === index} onClick={() => { setReplaying(false); setActiveIndex(index); }}><span>{stage.number}</span><strong>{stage.name}</strong><small>{stage.model}</small></button>)}
             </div>
             <div className="loop-footer"><p>{active.detail}</p><Button variant="outline" size="sm" onClick={replay} disabled={replaying}><RotateCcw/>{replaying ? 'Replaying…' : 'Replay loop'}</Button></div>
-          </div>
+            <figcaption>Fig. 1 — Four-stage closed-loop distillation; select a stage or replay the cycle.</figcaption>
+          </figure>
         </div>
         <div className="hero-kpi-strip">
           <article className="hero-kpi"><span className="kpi-index">01 / UNSEEN AGENTDOJO</span><ProvenanceMetric metric={provenance.trainingSeedMean} className="kpi-number">70.28% → 9.94%</ProvenanceMetric><h2>Primary attack success · 2-seed mean</h2><p>± 1.85% · −85.9% rel · n=498 per seed</p><small>seed=42: 11.24% · seed=43: 8.63% · 0 errors</small></article>
@@ -88,7 +89,7 @@ export function Hero() {
         <PlatformLogoBar/>
       </div>
     </section>
-    <section id="premise" data-chapter className="premise-section scroll-mt-28 pt-24 pb-24">
+    <section id="premise" data-chapter className="premise-section scroll-mt-28 pt-20 pb-20">
       <div className="publication-container"><div className="premise-card">
         <div className="premise-label"><span>00</span> THE PREMISE</div>
         <h2>Runtime guardrails catch attacks after the model already decided to obey them. Static DPO patches yesterday’s templates and collapses on unseen enterprise tools.</h2>
