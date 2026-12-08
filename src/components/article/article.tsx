@@ -61,7 +61,17 @@ export function Article() {
         </Row>
         <Wide>
           <dl className="ar-meta">
-            <div><dt>Author</dt><dd>Nishant Luhera <span className="ar-muted">(@nishantkluhera)</span></dd></div>
+            <div>
+              <dt>Author</dt>
+              <dd>
+                Nishant Luhera
+                <div className="ar-muted" style={{ marginTop: 2, fontSize: 11.5 }}>
+                  <a href="https://github.com/nishantkluhera" target="_blank" rel="noreferrer">GitHub</a> ·{' '}
+                  <a href="https://huggingface.co/nishantluhera" target="_blank" rel="noreferrer">Hugging Face</a> ·{' '}
+                  <a href="https://x.com/243nishant" target="_blank" rel="noreferrer">X (@243nishant)</a>
+                </div>
+              </dd>
+            </div>
             <div><dt>Base model</dt><dd className="ar-meta-model"><Logo src={logo.nvidia}/><code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B</code></dd></div>
             <div><dt>Published</dt><dd>December 2026 · Halo 1.3.0</dd></div>
             <div><dt>Artifacts</dt><dd><code>49/49</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
