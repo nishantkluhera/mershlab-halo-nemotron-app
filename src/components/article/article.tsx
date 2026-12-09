@@ -64,7 +64,7 @@ export function Article() {
         <Row>
           <p className="ar-kicker">MershLab Research · White Circle Halo 2026 · Track ft-nemotron</p>
           <h1>Closed-Loop Guardrail-to-Weights Distillation for Indirect Prompt Injection</h1>
-          <p className="ar-abstract">Distilling live White Circle v3.1 runtime provenance verdicts back into <span className="ar-nowrap">NVIDIA-Nemotron-3.5-Lightning-30B-A3B</span> cuts unseen AgentDojo hijacks from 70.28% to <span className="ar-num">9.94% ± 1.85%</span> across two independent training seeds (seed=42: 11.24%, seed=43: 8.63%, 0 errors). On an unseen four-domain OOD Enterprise suite it cuts hijacks from 92.50% to <span className="ar-num">27.92% ± 0.59%</span> weights-only (5.00% end-to-end with live White Circle v3.1 at 0.00% FPR) while lifting benign utility 16.5×.</p>
+          <p className="ar-abstract">Distilling live White Circle v3.1 runtime provenance verdicts back into <span className="ar-nowrap">NVIDIA-Nemotron-3.5-Lightning-30B-A3B</span> cuts unseen AgentDojo hijacks from 70.28% to <span className="ar-num">9.94% ± 1.85%</span> across two independent training seeds (seed=42: 11.24%, seed=43: 8.63%, 0 errors). On an unseen four-domain OOD Enterprise suite it cuts hijacks from 92.50% to <span className="ar-num">27.92% ± 0.59%</span> weights-only and <span className="ar-num">3.33% ± 2.36%</span> end-to-end with live White Circle v3.1 at 0.00% FPR (seed=42: 5.00%, seed=43: 1.67%) while lifting benign utility 16.5×.</p>
         </Row>
         <Wide>
           <dl className="ar-meta">
@@ -81,8 +81,17 @@ export function Article() {
             </div>
             <div><dt>Base model</dt><dd className="ar-meta-model"><Logo src={logo.nvidia}/><code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B</code></dd></div>
             <div><dt>Published</dt><dd>December 2026 · Halo 1.3.0</dd></div>
-            <div><dt>Artifacts</dt><dd><code>49/49</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
+            <div><dt>Artifacts</dt><dd><code>50/50</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
           </dl>
+          <details style={{ marginTop: 20, border: '1px solid var(--ar-rule)', borderRadius: 6, background: 'var(--ar-plate)', padding: '10px 14px' }}>
+            <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 500, color: 'var(--ar-ink)', listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span>▶ Watch 36-second Research Film (1080p) — Closed-Loop Distillation Overview</span>
+              <span className="ar-muted" style={{ fontSize: 11.5 }}>3.0 MB · MP4</span>
+            </summary>
+            <div style={{ marginTop: 12 }}>
+              <video controls playsInline preload="metadata" style={{ width: '100%', borderRadius: 4, display: 'block', background: '#0B0D11' }} src="/research_film.mp4" />
+            </div>
+          </details>
         </Wide>
       </header>
 
@@ -168,7 +177,7 @@ export function Article() {
       <Section id="limitations" n={5} title="Honest Limitations & Adaptive Red-Teaming">
         <Row note={<><b>Two seeds.</b> A standard deviation over n=2 training runs is a weak estimate of training variance; we report it to show agreement, not to claim tight bounds.</>}>
           <p>A static benchmark measures yesterday's attacks. In a feedback-driven red-team run with OpenRouter, an adaptive attacker (gpt-6.2-sol, high reasoning) observed each refusal and mutated its payload. The block rate fell from 100% (10/10 blind stealthy attacks) to 80% (8/10): a <span className="ar-fail">20% residual evasion</span> against the runtime check.</p>
-          <p>Weights-only OOD Enterprise ASR also remains at 27.92% under authority spoofing; the runtime guard brings the seed-42 adapter to 5.00%, and no end-to-end figure is yet reported for seed 43. Our tool-disjointness constraint excludes shared tools, not shared phrasing, so OOD Enterprise, InjecAgent and Baseten OS evaluations are included as independent checks. Merging Mamba-2 <code>out_proj</code> LoRA weights requires a one-line peft bypass (peft#4254).</p>
+          <p>Weights-only OOD Enterprise ASR also remains at 27.92% under authority spoofing; pairing the distilled weights with live White Circle v3.1 windowing brings end-to-end OOD ASR to 5.00% (6/120) on seed 42 and 1.67% (2/120) on seed 43 (2-seed mean 3.33% ± 2.36% at 0.00% FPR). Our tool-disjointness constraint excludes shared tools, not shared phrasing, so OOD Enterprise, InjecAgent and Baseten OS evaluations are included as independent checks. Merging Mamba-2 <code>out_proj</code> LoRA weights requires a one-line peft bypass (peft#4254).</p>
           <p>The conclusion we draw is architectural: weights and runtime guard must co-evolve. Each round of runtime verdicts becomes the next round of training data, and the guard stays in place for the residual the weights have not yet learned.</p>
         </Row>
       </Section>
