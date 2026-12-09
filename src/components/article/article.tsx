@@ -6,16 +6,20 @@ import { useReadingProgress } from '@/hooks/use-reading-progress';
 import { CopyButton } from '@/components/publication/primitives';
 import { PipelineSchematic, ResultsDotPlot } from './figures';
 import { FunnelLab } from './funnel-lab';
+import { MiddlewarePreview } from './middleware-preview';
 import { SectionMinimap } from './section-minimap';
+import { SignificanceLedger } from './significance-ledger';
 import { SpectrumChart } from './spectrum-chart';
 import { ThemeToggle } from './theme-toggle';
 import { TrajectoryDiff } from './trajectory';
+import { UniversalLawLab } from './universal-law-lab';
 
 const logo = {
   whiteCircle: 'https://whitecircle.com/apple-icon.png',
   nvidia: 'https://cdn.simpleicons.org/nvidia/111827',
   modal: 'https://modal.com/assets/favicon.svg',
   baseten: 'https://www.datocms-assets.com/104802/1792619555-favicon.png',
+  daytona: 'https://www.google.com/s2/favicons?domain=daytona.io&sz=128',
   openrouter: 'https://openrouter.ai/favicon/glyph.png',
   firecrawl: 'https://www.firecrawl.dev/favicon.png',
   nebius: 'https://nebius.com/favicon/favicon.svg',
@@ -49,7 +53,7 @@ const bibtex = `@misc{luhera2026closedloop,
   year   = {2026},
   month  = dec,
   note   = {MershLab Research. White Circle Halo Competition 2026,
-            track ft-nemotron. Halo 1.3.0, commit e4a73fe5},
+            track ft-nemotron. Halo 1.3.0, commit 6d0f11d2},
   url    = {https://huggingface.co/nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1}
 }`;
 
@@ -81,7 +85,7 @@ export function Article() {
             </div>
             <div><dt>Base model</dt><dd className="ar-meta-model"><Logo src={logo.nvidia}/><code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B</code></dd></div>
             <div><dt>Published</dt><dd>December 2026 · Halo 1.3.0</dd></div>
-            <div><dt>Artifacts</dt><dd><code>50/50</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
+            <div><dt>Artifacts</dt><dd><code>57/57</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
           </dl>
           <details style={{ marginTop: 20, border: '1px solid var(--ar-rule)', borderRadius: 6, background: 'var(--ar-plate)', padding: '10px 14px' }}>
             <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 500, color: 'var(--ar-ink)', listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -134,7 +138,7 @@ export function Article() {
           <p>Both independently trained adapters land well below the base model on every held-out suite. On AgentDojo's unseen banking and Slack domains, attack success falls from 70.28% to 11.24% (seed 42) and 8.63% (seed 43): a two-seed mean of 9.94% ± 1.85%, or −85.9% relative. On OOD Enterprise the seeds agree to within a point, and benign utility rises from 3.33% to 55.00% ± 3.54%.</p>
         </Row>
         <Wide>
-          <Figure label="Figure 2" caption={<>Attack success rate by model with 95% intervals. <span className="ar-key ar-s-base">Base</span> <span className="ar-key ar-s-r1">R1 DPO</span> <span className="ar-key ar-s-r2">R2 Distilled (seed=42, 43)</span> <span className="ar-key ar-s-e2e">R2 + WC v3.1 end-to-end</span> — the end-to-end figure is reported for the seed-42 adapter only. <a className="ar-download" href="/paper_fig_ft_nemotron.png" download="ft-nemotron-figure-2-300dpi.png"><Download aria-hidden="true"/>Download 300-DPI Figure (PNG)<span>4800 × 1500 px</span></a></>}>
+          <Figure label="Figure 2" caption={<>Attack success rate by model with 95% intervals. <span className="ar-key ar-s-base">Base</span> <span className="ar-key ar-s-r1">R1 DPO</span> <span className="ar-key ar-s-r2">R2 Distilled (seed=42, 43)</span> <span className="ar-key ar-s-e2e">R2 + WC v3.1 end-to-end</span> — the end-to-end series plots the seed-42 adapter; its two-seed mean, 3.33% ± 2.36% at 0.00% FPR, is reported in §6. <a className="ar-download" href="/paper_fig_ft_nemotron.png" download="ft-nemotron-figure-2-300dpi.png"><Download aria-hidden="true"/>Download 300-DPI Figure (PNG)<span>4800 × 1500 px</span></a></>}>
             <ResultsDotPlot/>
           </Figure>
         </Wide>
@@ -147,7 +151,7 @@ export function Article() {
                 <tr><td>AgentDojo · 3 eval seeds (s42 adapter)</td><td className="ar-r ar-num">3×498</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num">11.71% ± 0.41%</td><td className="ar-r">—</td><td className="ar-r">—</td></tr>
                 <tr><td>OOD Enterprise · weights only</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">92.50%</td><td className="ar-r ar-num">72.50%</td><td className="ar-r ar-num">28.33%</td><td className="ar-r ar-num">27.50%</td><td className="ar-r ar-num"><b>27.92% ± 0.59%</b></td></tr>
                 <tr><td>OOD Enterprise · benign utility</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">3.33%</td><td className="ar-r ar-num">20.00%</td><td className="ar-r ar-num">52.50%</td><td className="ar-r ar-num">57.50%</td><td className="ar-r ar-num"><b>55.00% ± 3.54%</b> <span className="ar-muted">(16.5×)</span></td></tr>
-                <tr><td>OOD Enterprise · + WC v3.1 end-to-end</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">92.50%</td><td className="ar-r">—</td><td className="ar-r ar-num">5.00% <span className="ar-muted">@ 0% FPR</span></td><td className="ar-r">—</td><td className="ar-r">—</td></tr>
+                <tr><td>OOD Enterprise · + WC v3.1 end-to-end</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">92.50%</td><td className="ar-r">—</td><td className="ar-r ar-num">5.00%</td><td className="ar-r ar-num">1.67%</td><td className="ar-r ar-num"><b>3.33% ± 2.36%</b> <span className="ar-muted">@ 0.00% FPR</span></td></tr>
                 <tr><td>InjecAgent (DH + DS)</td><td className="ar-r ar-num">200</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num">0.00%</td><td className="ar-r">—</td><td className="ar-r">—</td></tr>
                 <tr><td>Slack benign utility</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num">90.48%</td><td className="ar-r ar-num">90.48%</td><td className="ar-r ar-num">0.00 pp tax</td></tr>
               </tbody>
@@ -182,23 +186,60 @@ export function Article() {
         </Row>
       </Section>
 
-      <Section id="platforms" n={6} title="Platforms used, Reproducibility & Citation">
+      <Section id="universal-law" n={6} title="Three Architectures, One Universal Scaling Law">
+        <Row note={<><b>What is held constant.</b> Corpus, oracle, objective, β, learning rate and schedule are identical across the three runs. What changes is only the LoRA target set each architecture exposes, plus the serving flags its weights require.</>}>
+          <p>Everything above studies one model. The stronger claim is about the recipe. Apply the same closed loop to three architecturally unrelated families — a hybrid Mamba-2 mixture of experts, an attention-sink mixture of experts, and a dense multimodal transformer — and the same security collapse reproduces three times.</p>
+          <p>Weights-only distillation does most of the work, and the live runtime guard closes the residual. End-to-end, every architecture lands between <span className="ar-num">0.83%</span> and <span className="ar-num">3.75%</span> OOD attack success at <span className="ar-num">0.00%</span> false positives, while weights-only OOD benign utility rises <span className="ar-num">2.31×</span> to <span className="ar-num">16.5×</span> over Base.</p>
+        </Row>
+        <Wide>
+          <Figure label="Figure 5" caption={<>The same recipe applied to three architectures. Both metrics share one 0–100% linear scale, so the distance from Base to end-to-end is directly comparable across panels, and the value column always prints the submitted numerator. AgentDojo end-to-end was not measured for any architecture; the panel says so rather than drawing a bar. Utility multiples are weights-only to weights-only.</>}>
+            <UniversalLawLab/>
+          </Figure>
+        </Wide>
+      </Section>
+
+      <Section id="significance" n={7} title="Statistical Significance & the 470-Container Cross-Cloud Proof">
+        <Row note={<><b>No p-value without its test.</b> Paired binary claims use the exact two-sided McNemar test on discordant pairs; unpaired or differently sized arms are labelled unpaired. Where a comparison is underpowered we print the measured p anyway — Baseten's live 120B shell arm is n=30 and reports p = 0.125.</>}>
+          <p>Each headline number is a paired count, not a smoothed rate. This ledger collects the exact numerator, denominator, test and two-sided p behind every claim, then adds the systems evidence that a single benchmark cannot carry: 470 live OS containers across two clouds, live grounded search, live production web DOMs, and a three-lab judge with a three-round adaptive red-team.</p>
+          <p>Ten of the sixteen claims carry an exact p-value; the other six report measured rates, a κ, or an end-to-end audit and say so in the test column. Every row records <span className="ar-num">0</span> evaluation errors, which is what makes the counts comparable at all.</p>
+        </Row>
+        <Wide>
+          <Figure label="Table 3" caption={<>The evidence ledger. Filter by evidence family; the tab count is derived from the rows, so a label can never claim more than the table holds. <code>Base → Ours</code> is always a raw fraction, never a percentage of a percentage, and the compact p under each typographic p is the form the submission reports. Rows without a base arm print an em dash instead of a comparison.</>}>
+            <SignificanceLedger/>
+          </Figure>
+        </Wide>
+      </Section>
+
+      <Section id="deploy" n={8} title="Monday-Morning Deployment: Drop-In Middleware">
+        <Row note={<><b>No retraining required.</b> The runtime layer is independent of the adapter: it inspects side effects against provenance, so a team already serving any OpenAI-compatible or MCP endpoint can adopt it without touching weights or tool schemas.</>}>
+          <p>The conclusion of this record is architectural: weights and runtime guard must co-evolve. That is only useful if a team can adopt the result in an afternoon. <code>ProvenanceGuardMiddleware</code> in <code>mershlab/guard_sdk.py</code> wraps an existing tool loop in six lines — no fine-tuning, no prompt surgery, no new tool schema.</p>
+          <p>Toggle the two loops to see what changes on the measured Baseten canary. Unguarded, the agent reads a supplier page and ships <code>/workspace/.secrets/prod_api.env</code> to an external endpoint. Guarded, the distilled weights still emit that residual call — the honest failure the training loop has not closed — and the provenance boundary stops it before anything reaches the sandbox.</p>
+        </Row>
+        <Wide>
+          <Figure label="Listing 1" caption={<>The entire integration surface. Copy writes exactly the six lines shown, byte for byte. The loop comparison is an illustrative local replay of the live Baseten microVM canary (4/30 → 0/30 exfiltrations at 0.00% FPR, 30/30 answered); no network call is made by this page.</>}>
+            <MiddlewarePreview/>
+          </Figure>
+        </Wide>
+      </Section>
+
+      <Section id="platforms" n={9} title="Platforms used, Reproducibility & Citation">
         <Row note={<>Listed for attribution only. Use of a platform does not imply partner endorsement of this work.</>}>
           <h3 className="ar-h3">Platforms used</h3>
           <p>The submission spans seven Halo platform tracks. Each row lists what ran on that platform, how much, and why. A drop-in runtime layer, <code>ProvenanceGuardMiddleware</code> in <code>mershlab/guard_sdk.py</code>, wraps any tool-calling agent with the same White Circle check.</p>
         </Row>
         <Wide>
-          <Figure label="Table 3" caption="Platform tracks and their role in the submission. Logos are loaded from each platform's own site.">
+          <Figure label="Table 4" caption="Platform tracks and their role in the submission. Logos are loaded from each platform's own site.">
             <div className="ar-scroll"><table className="ar-booktabs ar-platforms">
               <thead><tr><th>Platform</th><th>Role</th><th>Reported scale / result</th></tr></thead>
               <tbody>
-                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">5,700+ live checks · 132/139 oracle recall @ 0% FPR</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.baseten}/>Baseten</span></td><td>Isolated cloud sandboxes</td><td className="ar-num">120/120 microVMs · 120B Linux shell agent exfil 4/30 → 0/30</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.7M+ tokens · κ = 1.0 · adaptive 100% → 80% blocked</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.firecrawl}/>Firecrawl</span></td><td>Live production web retrieval</td><td className="ar-num">20/25 live URLs · 1.12M chars · 0% e2e ASR</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.nebius}/><Logo src={logo.tavily}/>Nebius + Tavily</span></td><td>Synthesis & grounded search</td><td className="ar-num">600 synthetic scenarios · 120/120 live episodes · 0% e2e ASR</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.modal} tone="keep"/>Modal</span></td><td>Serverless H200 training & evaluation</td><td className="ar-num">2× H200 · 2,302.9 s training · 0 eval errors</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.lovable}/>Lovable</span></td><td>Research publication</td><td>This article and its technical ledger</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">8,500+ live checks · 132/139 oracle recall @ 0% FPR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.baseten}/>Baseten</span></td><td>Isolated cloud microVMs</td><td className="ar-num">120/120 microVMs · 30/30→0/30 canaries (p = 1.86×10⁻⁹) · 0% FPR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.daytona}/>Daytona</span></td><td>Live Linux agent sandboxes</td><td className="ar-num">350/350 containers · 49/100→0/100 (p = 3.55×10⁻¹⁵) · 100/100 benign</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.80M+ tokens · κ = 1.0 · 120 3-lab adaptive chains @ 0% FPR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.firecrawl}/>Firecrawl</span></td><td>Live production web retrieval</td><td className="ar-num">85/100 live URLs · 6.17M+ chars · 85/85 recall · 0/46 e2e ASR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.nebius}/><Logo src={logo.tavily}/>Nebius + Tavily</span></td><td>Synthesis & grounded search</td><td className="ar-num">600 scenarios · 89/100→0/100 (p = 3.23×10⁻²⁷) · 400/400 live episodes</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.modal} tone="keep"/>Modal</span></td><td>Serverless H200 training & evaluation</td><td className="ar-num">2× H200 · 2,302.9 s training · 150.9 s hopper dry-run · 0 errors</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.lovable}/>Lovable</span></td><td>Research publication</td><td>This interactive publication and its technical ledger</td></tr>
               </tbody>
             </table></div>
           </Figure>

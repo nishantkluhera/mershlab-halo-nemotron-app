@@ -164,6 +164,6 @@ export function FunnelLab() {
       <div><dt>UTILITY</dt><dd><code>same 120-episode OOD Enterprise suite</code><span>{stage.utilityVerification}</span></dd></div>
     </dl>
 
-    <p className="fn-footnote">Two-seed benign utility {trainingSeedMean.oodUtility.toFixed(2)}% ± {trainingSeedMean.oodUtilitySd.toFixed(2)}% = {trainingSeedMean.oodMultiple} Base. Runtime guard blocks {oodRuntimeBlocked}/{defenseFunnelStages[1].attacks} residuals at 0.00% FPR; no seed-43 end-to-end figure is reported.</p>
+    <p className="fn-footnote">Two-seed benign utility {trainingSeedMean.oodUtility.toFixed(2)}% ± {trainingSeedMean.oodUtilitySd.toFixed(2)}% = {trainingSeedMean.oodMultiple} Base. Runtime guard blocks {oodRuntimeBlocked}/{defenseFunnelStages[1].attacks} residuals at 0.00% FPR; the two-seed end-to-end mean is 3.33% ± 2.36% (5.00% seed 42, 1.67% seed 43).</p>
   </div>;
 }
