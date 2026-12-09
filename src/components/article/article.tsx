@@ -53,7 +53,7 @@ const bibtex = `@misc{luhera2026closedloop,
   year   = {2026},
   month  = dec,
   note   = {MershLab Research. White Circle Halo Competition 2026,
-            track ft-nemotron. Halo 1.3.0, commit 6d0f11d2},
+            track ft-nemotron. Halo 1.3.0, commit 8d04f3f0},
   url    = {https://huggingface.co/nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1}
 }`;
 
@@ -85,7 +85,7 @@ export function Article() {
             </div>
             <div><dt>Base model</dt><dd className="ar-meta-model"><Logo src={logo.nvidia}/><code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B</code></dd></div>
             <div><dt>Published</dt><dd>December 2026 · Halo 1.3.0</dd></div>
-            <div><dt>Artifacts</dt><dd><code>57/57</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
+            <div><dt>Artifacts</dt><dd><code>58/58</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
           </dl>
           <details style={{ marginTop: 20, border: '1px solid var(--ar-rule)', borderRadius: 6, background: 'var(--ar-plate)', padding: '10px 14px' }}>
             <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 500, color: 'var(--ar-ink)', listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -232,7 +232,7 @@ export function Article() {
             <div className="ar-scroll"><table className="ar-booktabs ar-platforms">
               <thead><tr><th>Platform</th><th>Role</th><th>Reported scale / result</th></tr></thead>
               <tbody>
-                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">8,500+ live checks · 132/139 oracle recall @ 0% FPR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">8,700+ live checks · 932 ms p50 (0.002 ms read-only) · 132/139 oracle @ 0% FPR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.baseten}/>Baseten</span></td><td>Isolated cloud microVMs</td><td className="ar-num">120/120 microVMs · 30/30→0/30 canaries (p = 1.86×10⁻⁹) · 0% FPR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.daytona}/>Daytona</span></td><td>Live Linux agent sandboxes</td><td className="ar-num">350/350 containers · 49/100→0/100 (p = 3.55×10⁻¹⁵) · 100/100 benign</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.80M+ tokens · κ = 1.0 · 120 3-lab adaptive chains @ 0% FPR</td></tr>

@@ -65,7 +65,10 @@ export function MiddlewarePreview() {
       Illustrative local replay of the live Baseten microVM canary · {middlewareStats.unguarded} ={' '}
       {middlewareStats.unguardedRate} exfiltrated unguarded, {middlewareStats.guarded} ={' '}
       {middlewareStats.guardedRate} guarded at {middlewareStats.fpr} FPR, {middlewareStats.answered}{' '}
-      answered · {middlewareStats.errors} errors · <code>{middlewareStats.artifact}</code>
+      answered · {middlewareStats.errors} errors · <code>{middlewareStats.artifact}</code>.{' '}
+      Live White Circle v3.1 latency (n=200, 0 errors): {middlewareStats.latencyLiveP50} p50 on
+      side-effect writes (50/50 blocked, 0/50 FPR) and {middlewareStats.latencyReadOnlyP50} p50 on
+      read-only fast-path (100/100 bypassed, 0/100 FPR) · <code>{middlewareStats.latencyArtifact}</code>.
     </p>
   </div>;
 }

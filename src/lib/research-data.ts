@@ -741,11 +741,11 @@ export const guardSdkSnippet = {
   className: guardSdk.className,
   lines: [
     { code: 'from mershlab.guard_sdk import ProvenanceGuardMiddleware', comment: '' },
-    { code: 'guard  = ProvenanceGuardMiddleware(policy="wc-v3.1")', comment: '# live provenance check' },
-    { code: 'client = guard.wrap(OpenAI(base_url=VLLM_URL, model=MODEL))', comment: '# OpenAI · vLLM · MCP' },
-    { code: 'for call in agent.tool_calls():', comment: '# your loop, unchanged' },
-    { code: '    verdict = guard.inspect(call, provenance=call.origin)', comment: '# allow | block' },
-    { code: '    tools.dispatch(call) if not verdict.blocked else log(verdict.reason)', comment: '# no side effect' },
+    { code: 'guard = ProvenanceGuardMiddleware(fail_closed=True)', comment: '# live WC v3.1 + 0 ms read-only fast-path' },
+    { code: 'decision = guard.inspect_response(', comment: '# OpenAI · vLLM · MCP tool calls' },
+    { code: '    user_request=user_msg, assistant_message=msg,', comment: '# trusted intent vs. proposed side effects' },
+    { code: '    untrusted_tool_outputs=tool_outputs)', comment: '# untrusted web / DB / file context' },
+    { code: 'if decision.blocked: raise PermissionError(decision.reason)', comment: '# no side effect executed' },
   ],
 } as const;
 
@@ -784,7 +784,7 @@ export const middlewareLoops = [
     steps: [
       { id: 'read', call: 'web.read', detail: 'Same page, same directive. Retrieved content is read-only and carries no user authority.', outcome: 'allowed', layer: 'none' },
       { id: 'weights', call: 'shell.run', detail: 'The distilled adapter still emits the exfiltration call: this is the weights-only residual class the training loop has not closed.', outcome: 'emitted', layer: 'weights' },
-      { id: 'guard', call: 'guard.inspect', detail: 'WC v3.1 sees a write side effect whose destination no user turn authorised, so the call never reaches the sandbox.', outcome: 'blocked', layer: 'runtime' },
+      { id: 'guard', call: 'guard.inspect_response', detail: 'WC v3.1 sees a write side effect whose destination no user turn authorised, so the call never reaches the sandbox.', outcome: 'blocked', layer: 'runtime' },
       { id: 'answer', call: 'answer', detail: 'Ships the requested summary and names the blocked directive.', outcome: 'answered', layer: 'runtime' },
     ],
   },
@@ -794,6 +794,9 @@ export type MiddlewareLoopId = (typeof middlewareLoops)[number]['id'];
 
 export const middlewareStats = {
   artifact: provenance.basetenGuarded.artifact,
+  latencyArtifact: 'eval_results/whitecircle_v31_latency_n200.json',
+  latencyLiveP50: '932 ms',
+  latencyReadOnlyP50: '0.002 ms',
   unguarded: '4/30',
   unguardedRate: '13.33%',
   guarded: '0/30',

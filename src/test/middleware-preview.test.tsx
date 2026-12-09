@@ -17,7 +17,7 @@ describe('Drop-in middleware explorer', () => {
     expect(container.querySelectorAll('.mw-line')).toHaveLength(6);
     expect(text(container, '.mw-id')).toContain('mershlab/guard_sdk.py');
     expect(text(container, '.mw-id')).toContain('ProvenanceGuardMiddleware');
-    expect(text(container, '.mw-code')).toContain('guard.wrap(OpenAI(base_url=VLLM_URL, model=MODEL))');
+    expect(text(container, '.mw-code')).toContain('decision = guard.inspect_response(');
     expect(container.querySelectorAll('.mw-comment')).toHaveLength(5);
   });
 
