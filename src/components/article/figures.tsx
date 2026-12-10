@@ -134,7 +134,7 @@ const flowStages = [
   {
     id: 'dpo',
     title: ['Halo 1.3.0', 'DPO · 2 seeds'],
-    meta: ['695 rows · β = 0.03', 'seeds 42 & 43 · 2,302.9 s'],
+    meta: ['695 rows · β = 0.03', '2 seeds · 2,302.9 s'],
     detail: '563 balanced AgentDojo workspace+travel rows plus 132 certified residuals train an Attention + Mamba-2 LoRA (r=32, α=64) for 2.5 epochs on 2× H200.',
     telemetry: [
       { label: 'Training rows', value: '563 + 132 = 695' },
