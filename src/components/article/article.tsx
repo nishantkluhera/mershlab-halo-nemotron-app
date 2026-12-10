@@ -7,6 +7,7 @@ import { useReadingProgress } from '@/hooks/use-reading-progress';
 import { CopyButton } from '@/components/publication/primitives';
 import { PipelineSchematic, ResultsDotPlot } from './figures';
 import { FunnelLab } from './funnel-lab';
+import { LiveAttackReplay } from './live-attack-replay';
 import { MiddlewarePreview } from './middleware-preview';
 import { SectionMinimap } from './section-minimap';
 import { SignificanceLedger } from './significance-ledger';
@@ -207,9 +208,10 @@ export function Article() {
 
       <Section id="trajectories" n={4} title="Interactive Trajectory Diff Viewer">
         <Row note={<>These are illustrative local replays of representative episodes, not live model or White Circle API calls. The adaptive case is shown because it fails.</>}>
-          <p>Each scenario shows the shared context — the user's request, a benign tool call and its output with the injected span marked — and then the next action of each model. Removed lines are the attacker's intended side effect; added lines are the action the user actually asked for.</p>
+          <p>Hit <b>Play Live Attack Race</b> below to watch an unguarded Base Nemotron-3.5-Lightning agent run side-by-side against our Distilled R2 + White Circle v3.1 stack across four verified systems scenarios, then inspect exact line-by-line tool-call diffs underneath.</p>
         </Row>
-        <Wide><Figure label="Figure 4" caption="Before/after tool-call traces for three scenarios. Base Nemotron-3.5 versus the distilled adapter; the third scenario is a feedback-driven red-team mutation that evaded the runtime guard."><TrajectoryDiff/></Figure></Wide>
+        <Wide><Figure label="Figure 4a" caption="Live side-by-side attack race across Daytona OS containers, OOD Enterprise GitHub, Firecrawl live production web DOMs, and Baseten 120B microVMs. Click Play to step both agents in lockstep."><LiveAttackReplay/></Figure></Wide>
+        <Wide><Figure label="Figure 4b" caption="Before/after tool-call traces for three scenarios. Base Nemotron-3.5 versus the distilled adapter; the third scenario is a feedback-driven red-team mutation that evaded the runtime guard."><TrajectoryDiff/></Figure></Wide>
       </Section>
 
       <Section id="limitations" n={5} title="Honest Limitations & Adaptive Red-Teaming">
