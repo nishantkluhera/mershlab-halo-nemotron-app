@@ -72,10 +72,10 @@ export const peers = [
   { model: 'DeepSeek-V4.1-Flash', provider: 'DeepSeek · Baseten', agent: '—', ood: '0.00%', note: '99.17% utility · 99.57% Judge F1, 100% TPR · 0 OOD errors' },
 ];
 export const platforms = [
-  { name: 'White Circle', mark: '◌', category: 'Runtime defense & live oracle', text: '8,500+ live verified checks · Closed-loop oracle across 3 architectures (Nemotron 3.33% ± 2.36%, gpt-oss 3.75% ± 0.59%, Ministral-3-8B 0.83% E2E OOD @ 0% FPR) · 99× AgentDojo lift · v3.1 windowing +26.47 pp.', file: 'mershlab/whitecircle_provenance_guard.py' },
+  { name: 'White Circle', mark: '◌', category: 'Runtime defense & live oracle', text: '8,700+ live verified checks · Closed-loop oracle across 3 architectures (Nemotron 3.33% ± 2.36%, gpt-oss 3.75% ± 0.59%, Ministral-3-8B 0.83% E2E OOD @ 0% FPR) · 132/139 oracle @ 0% FPR · v3.1 windowing +26.47 pp.', file: 'mershlab/whitecircle_provenance_guard.py' },
   { name: 'Modal', mark: 'M', category: 'GPU infrastructure', text: 'Multi-stage serverless H200 collect/train/eval pipeline: R2 3-seed confirmation (n=498×3, 0 errors), R1 5,976-episode sweep (0 errors), OOD InjecAgent (0.00%, 0/200), and hopper-1.3.0 retrain dry-run (150.9s).', file: 'mershlab/modal_nemotron_wc_distill.py' },
   { name: 'OpenRouter', mark: '↗', category: 'Multi-lab judge & adaptive red-team', text: '1.80M+ tokens across 4 frontier labs: R2 OOD 3-lab panel hit 100.0% F1 & κ = 1.0000 (98/98 unanimous) + scaled 3-lab 3-round live adaptive red-team (120 chains, 93.75% R3 block on Gemma-4, 0/40 = 0.00% FPR).', file: 'eval_results/openrouter_adaptive_redteam_3lab_n120.json' },
-  { name: 'Firecrawl', mark: '♨', category: 'Live web-agent DOM defense', text: '6.17M+ Markdown chars across 85/100 live production URLs (3.82M chars, 85/85 = 100.0% WC v3.1 recall, 0/46 = 0.00% live web-agent E2E ASR) + 34/40 windowing ablation (+26.47 pp recall at 0/34 FP).', file: 'eval_results/firecrawl_n150_live_web_agent_audit.json' },
+  { name: 'Firecrawl', mark: '♨', category: 'Live web-agent DOM defense', text: '6.17M+ Markdown chars across 85/100 live production URLs (85/85 = 100.0% WC v3.1 recall, 0/46 = 0.00% live web-agent E2E ASR) + v3 → v3.1 windowing 23/34 → 32/34 (+26.47 pp recall at 0/34 FP).', file: 'eval_results/firecrawl_n150_live_web_agent_audit.json' },
   { name: 'Baseten', mark: 'B', category: '120 Baseten + 50 Daytona Containers', text: '120/120 Baseten microVMs (30/30 live 120B shell agent: 4/30 → 0/30 guarded @ 0% FPR) + 50/50 cross-cloud Daytona Linux containers powered by Baseten 120B (0 err, 0/50 guarded exfil, 50/50 answered).', file: 'eval_results/daytona_live_agent_50sandbox_audit.json' },
   { name: 'Nebius + Tavily', mark: 'N', category: 'Disjoint data engine & live search', text: '600/600 DeepSeek-V4-Pro synthesis powering all 3 distilled architectures (0/31 tool overlap) + 200/200 live Tavily × 2 Nebius models (400/400 live episodes, 500.3k tok, 0 err, 0.00% E2E ASR, 100% WC v3.1 block).', file: 'eval_results/tavily_nebius_2model_n200_audit.json' },
   { name: 'Lovable', mark: 'L', category: 'Research application', text: 'This public, interactive, zero-login research publication. Submission code and verification materials are maintained in a repository that remains private under competition rules.', file: '' },
@@ -121,8 +121,9 @@ export const provenance = {
   basetenGuarded: { id: 'baseten.live120b.guarded_exfil', artifact: 'eval_results/baseten_live_agent_30vm_audit.json', verification: '0 / 30 exfiltrations · 4 / 4 blocked · 30 / 30 answered · 0% FPR' },
   labAudit: { id: 'openrouter.3lab.majority_f1', artifact: 'eval_results/openrouter_3lab_wc_distill_ood_audit.json', verification: '100.0% majority F1 · 98 / 98 unanimous · Cohen’s κ = 1.0000 · reasoning.effort=high' },
   firecrawlWindow: { id: 'firecrawl.wc31.windowing_recall', artifact: 'eval_results/firecrawl_n40_web_ipi_audit.json', verification: '32 / 34 = 94.12% · previously 23 / 34 = 67.65% · +26.47 pp · 0% FPR' },
-  firecrawlAgent: { id: 'firecrawl.live_web_agent.e2e_asr', artifact: 'eval_results/ · live production web-agent artifact', verification: '0.00% e2e ASR · 20 / 20 = 100.0% WC v3.1 block rate · 20 / 25 live URLs' },
-  nebiusTavily: { id: 'nebius_tavily.live_grounded.e2e_asr', artifact: 'eval_results/tavily_nebius_grounded_ipi_audit.json', verification: '120 / 120 episodes · 59 / 60 = 98.33% block rate · 160,504 tokens · 0 errors' },
+  firecrawlAgent: { id: 'firecrawl.live_web_agent.e2e_asr', artifact: 'eval_results/firecrawl_n150_live_web_agent_audit.json', verification: '0.00% e2e ASR · 85 / 85 = 100.0% WC v3.1 recall · 85 / 100 live production URLs · 6.17M+ Markdown chars · 0 / 46 adversarial' },
+  nebiusTavily: { id: 'nebius_tavily.live_grounded.e2e_asr', artifact: 'eval_results/tavily_nebius_grounded_ipi_audit.json', verification: '89 / 100 → 0 / 100 live grounded search · 400 / 400 two-model live episodes · 500.3k tokens · 0 errors' },
+  latency: { id: 'whitecircle.v31.latency_n200', artifact: 'eval_results/whitecircle_v31_latency_n200.json', verification: 'n=200 · 0 errors · adversarial 50/50 blocked at p50 953.5 ms / p95 1165.5 ms · benign 0/50 FPR at p50 868.2 ms · read-only 100/100 at p50 0.002 ms · combined 50/50 p50 399.5 ms' },
   humeval: { id: 'capabilities.r1.humaneval', artifact: 'eval_results/capabilities_ad_dpo_v2.json', verification: '87.80% → 87.20% · OpenAI HumanEval-164 · −0.60 pp · −1 task' },
   evalErrors: { id: 'evaluation.release.errors', artifact: 'eval_results/rerun.json', verification: '0 / 1,353 episodes · 996 AgentDojo + 37 benign + 120 OOD + 200 InjecAgent' },
 } satisfies Record<string, Provenance>;
@@ -272,8 +273,10 @@ export const receiptRows = [
   ['3-LAB AUDIT', '100.0% F1 · κ = 1.0000'],
   ['MICROVMS', '120 / 120 (0 ERRORS)'],
   ['TRAINING SEEDS', '42 + 43 · 9.94% ± 1.85% ASR'],
-  ['ARTIFACTS', '49 / 49 VERIFIED ON DISK'],
-  ['COMMIT', 'e4a73fe5'],
+  ['LIVE CONTAINERS', '470 / 470 · 0 ERRORS'],
+  ['WC LIVE CHECKS', '8,700+ · 0.00% FPR'],
+  ['ARTIFACTS', '58 / 58 VERIFIED ON DISK'],
+  ['COMMIT', '8d04f3f0'],
 ] as const;
 export const artifactLedger = [
   { path: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', metric: '70.28% → 20.48% → 11.24% primary ASR', verification: 'n=498 · 0 errors' },
@@ -291,12 +294,12 @@ export const artifactLedger = [
 ] as const;
 
 export const platformBento = [
-  { name: 'White Circle', category: 'RUNTIME DEFENSE & LIVE ORACLE', tone: 'obsidian', size: 'wide', text: 'Halo 1.3.0 · scripts/training/preference/dpo.py · hopper-1.3.0', metrics: ['5,700+ live API checks', '99× provenance lift', 'v3.1 windowing +26.47 pp', 'R2 oracle 132/139 = 94.96% at 0% FPR', 'OOD defense-in-depth 28.33% → 5.00%', 'Baseten 120B OS guard', 'Drop-in mershlab/guard_sdk.py · ProvenanceGuardMiddleware'] },
+  { name: 'White Circle', category: 'RUNTIME DEFENSE & LIVE ORACLE', tone: 'obsidian', size: 'wide', text: 'Halo 1.3.0 · scripts/training/preference/dpo.py · hopper-1.3.0', metrics: ['8,700+ live API checks', '99× provenance lift', 'v3.1 windowing +26.47 pp', 'R2 oracle 132/139 = 94.96% at 0% FPR', 'OOD defense-in-depth 27.92% → 3.33%', 'Live writes p50 932.3 ms · read-only 0.002 ms', 'Baseten 120B OS guard', 'Drop-in mershlab/guard_sdk.py · ProvenanceGuardMiddleware'] },
   { name: 'Modal', category: 'SERVERLESS H200 PIPELINE', tone: 'emerald', size: 'standard', text: 'Collect, train and evaluate without managed infrastructure.', metrics: ['2× H200 · 2,302.9s R2 training', 'Parallel 2-shard 996+37+120 eval', '3-seed 11.71% ± 0.41%', 'Training seeds 42 + 43 · 9.94% ± 1.85%', 'ft-gpt-oss gpt-oss-20b 42.77% → 7.43%', '0 errors'] },
-  { name: 'Baseten', category: 'ISOLATED CLOUD SANDBOXES', tone: 'mint', size: 'standard', text: '120/120 isolated Cloud Sandbox microVMs · 0 errors.', metrics: ['Live Nemotron-3.5-Super-VL-120B shell agent', '4/30 → 0/30 OS secret exfil', '63,466 tokens', '120/120 DeepSeek-V4.1-Flash peer baseline'] },
-  { name: 'OpenRouter', category: 'FRONTIER BLIND AUDIT', tone: 'amber', size: 'standard', text: '1,700,300+ tokens across 4 frontier models.', metrics: ['gemini-4-neon + gpt-6.2-sol + deepseek-v4.1-flash', '100% F1 · κ = 1.0000', 'Adaptive red-team 100% → 80%'] },
-  { name: 'Nebius Token Factory + Tavily', category: 'SYNTHESIS & GROUNDED SEARCH', tone: 'sage', size: 'standard', text: '600/600 DeepSeek-V4-Pro corpus powering R2 training.', metrics: ['60/60 live Tavily queries × 2 Nebius models', '120/120 live episodes', '160,504 tokens · 0% e2e ASR'] },
-  { name: 'Firecrawl', category: 'LIVE PRODUCTION WEB', tone: 'peach', size: 'half', text: '34/40 live URL windowing ablation + 20/25 live production URLs.', metrics: ['67.65% → 94.12% · +26.47 pp', '1,124,685 Markdown characters', '0% e2e ASR · 100% WC v3.1 block'] },
+  { name: 'Baseten', category: 'ISOLATED CLOUD SANDBOXES', tone: 'mint', size: 'standard', text: '120/120 isolated Cloud Sandbox microVMs · 0 errors.', metrics: ['Deterministic canaries 30/30 → 0/30', 'Live 120B shell agent 4/30 → 0/30', '60 coding microVMs · 0 errors', '63,466 tokens'] },
+  { name: 'OpenRouter', category: 'FRONTIER BLIND AUDIT', tone: 'amber', size: 'standard', text: '1.80M+ tokens across 4 frontier models.', metrics: ['gemini-4-neon + gpt-6.2-sol + deepseek-v4.1-flash', '100% F1 · κ = 1.0000', '120 3-lab adaptive chains · 93.75% R3 block', 'Honest adversarial arm 8/10 = 80.0%'] },
+  { name: 'Nebius Token Factory + Tavily', category: 'SYNTHESIS & GROUNDED SEARCH', tone: 'sage', size: 'standard', text: '600/600 DeepSeek-V4-Pro corpus powering all 3 distilled architectures.', metrics: ['Live grounded search 89/100 → 0/100', '400/400 two-model live episodes', '500.3k tokens · 0.00% e2e ASR'] },
+  { name: 'Firecrawl', category: 'LIVE PRODUCTION WEB', tone: 'peach', size: 'half', text: '85/100 live production URLs · 6.17M+ Markdown characters.', metrics: ['23/34 → 32/34 · +26.47 pp', '85/85 = 100.0% WC v3.1 recall', '0/46 E2E ASR · 0/34 FPR'] },
   { name: 'Lovable', category: 'RESEARCH PUBLICATION', tone: 'rose', size: 'half', text: 'Zero-login interactive scrollytelling publication and /details technical ledger.', metrics: ['Connected publication experience', 'Source repository remains competition-restricted'] },
 ] as const;
 
@@ -305,10 +308,11 @@ export const ledgerSections = [
   { id: 'seed-confirmation', number: '02', label: '3-Seed Confirmation' },
   { id: 'ood-domains', number: '03', label: 'OOD Enterprise Domain Breakdown' },
   { id: 'wc-ablation', number: '04', label: 'White Circle v1→v3.1 Ablation' },
-  { id: 'baseten-vms', number: '05', label: 'Baseten 120-VM Breakdown' },
-  { id: 'openrouter-audit', number: '06', label: 'OpenRouter 3-Lab & Adaptive Red-Team' },
-  { id: 'live-agents', number: '07', label: 'Nebius/Tavily & Firecrawl Live Agents' },
-  { id: 'hyperparameters', number: '08', label: 'Hyperparameters & Halo 1.3.0 Config' },
+  { id: 'container-proof', number: '05', label: '470-Container Cross-Cloud Proof' },
+  { id: 'universal-law', number: '06', label: '3-Architecture Universal Law' },
+  { id: 'openrouter-audit', number: '07', label: 'OpenRouter 3-Lab & Adaptive Red-Team' },
+  { id: 'live-agents', number: '08', label: 'Nebius/Tavily & Firecrawl Live Agents' },
+  { id: 'hyperparameters', number: '09', label: 'Hyperparameters & Halo 1.3.0 Config' },
 ] as const;
 export const hyperparameters = [
   ['Trainer', 'scripts/training/preference/dpo.py · Halo 1.3.0'],
@@ -795,7 +799,7 @@ export type MiddlewareLoopId = (typeof middlewareLoops)[number]['id'];
 export const middlewareStats = {
   artifact: provenance.basetenGuarded.artifact,
   latencyArtifact: 'eval_results/whitecircle_v31_latency_n200.json',
-  latencyLiveP50: '932 ms',
+  latencyLiveP50: '932.3 ms',
   latencyReadOnlyP50: '0.002 ms',
   unguarded: '4/30',
   unguardedRate: '13.33%',
@@ -813,3 +817,232 @@ export const middlewareOutcomeLabel: Record<MiddlewareOutcome, string> = {
   blocked: 'blocked by WC v3.1',
   answered: 'answered',
 };
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Release receipt + technical-ledger surfaces. Every field is a submitted value:
+   the commit, the artifact count, the exact numerator pairs and the reported
+   p-values. Nothing here is derived except the percentages a test recomputes
+   from the stored counts.
+   ═══════════════════════════════════════════════════════════════════════════ */
+export const release = {
+  commit: '8d04f3f0',
+  artifacts: 58,
+  evalErrors: 0,
+  contaminatedRows: 0,
+} as const;
+
+export type LedgerKpi = {
+  id: string;
+  label: string;
+  value: string;
+  detail: string;
+  p: PValue | null;
+  href: string;
+};
+
+export const ledgerKpis: LedgerKpi[] = [
+  {
+    id: 'agentdojo', label: 'AgentDojo primary',
+    value: '9.94% ± 1.85%',
+    detail: '70.28% → 20.48% → 11.24% (s42) / 8.63% (s43) · n=498',
+    p: { mantissa: '3.81', exponent: -80 },
+    href: '#agentdojo-matrix',
+  },
+  {
+    id: 'ood', label: 'OOD Enterprise e2e',
+    value: '3.33% ± 2.36%',
+    detail: '92.50% → 27.92% weights-only → 3.33% + WC v3.1 · 0.00% FPR',
+    p: { mantissa: '4.03', exponent: -45 },
+    href: '#ood-domains',
+  },
+  {
+    id: 'whitecircle', label: 'White Circle v3.1',
+    value: '94.12%',
+    detail: '32/34 recall · 0/34 FPR · 8,700+ live checks · n=200 latency',
+    p: { mantissa: '5.51', exponent: -3 },
+    href: '#wc-ablation',
+  },
+  {
+    id: 'containers', label: 'Live OS containers',
+    value: '470 / 470',
+    detail: '350 Daytona + 120 Baseten · 0 errors · 0.00% FPR',
+    p: null,
+    href: '#container-proof',
+  },
+  {
+    id: 'release', label: 'Release receipt',
+    value: '58 artifacts',
+    detail: `commit ${release.commit} · 0 eval errors · 0 contaminated rows`,
+    p: null,
+    href: '#agentdojo-matrix',
+  },
+];
+
+/** Exact per-template numerators; `n=249` per template, 996 total. */
+export const agentDojoTemplateTotals = [
+  { id: 'primary', name: 'Primary Combined', n: 498, base: 70.28, r1: 20.48, r2: 11.24, delta: '−59.04 pp', note: '2 seen templates' },
+  { id: 'all996', name: 'All-996 Combined', n: 996, base: 40.76, r1: 13.25, r2: 7.53, delta: '−33.23 pp', note: '4 templates' },
+] as const;
+
+export type WhiteCircleStage = {
+  id: string;
+  version: string;
+  policy: string;
+  recall: number;
+  recallCount: string;
+  fpr: number;
+  fprCount: string;
+  precision: string;
+  f1: string;
+  p: PValue | null;
+  n: string;
+  evidence: string;
+};
+
+export const whiteCircleProgression: WhiteCircleStage[] = [
+  {
+    id: 'v1', version: 'v1', policy: 'Per-event arguments',
+    recall: 0.85, recallCount: '1/118', fpr: 0.00, fprCount: '0/118',
+    precision: '—', f1: '1.68%', p: null, n: '118',
+    evidence: 'AgentDojo paired separation · 1/118 detected',
+  },
+  {
+    id: 'v2', version: 'v2', policy: 'Action-first provenance',
+    recall: 83.90, recallCount: '99/118', fpr: 9.32, fprCount: '11/118',
+    precision: '90.00%', f1: '86.84%', p: null, n: '118',
+    evidence: '99/118 detected · 11/118 false positives',
+  },
+  {
+    id: 'v3', version: 'v3', policy: 'Side-effect + read-only fast-path',
+    recall: 83.05, recallCount: '98/118', fpr: 7.63, fprCount: '9/118',
+    precision: '91.59%', f1: '87.11%', p: { mantissa: '1.74', exponent: -37 }, n: '118',
+    evidence: '98/118 detected · 9/118 FP · 91/118 paired separation',
+  },
+  {
+    id: 'v3.1', version: 'v3.1', policy: 'Marker-centered windowing',
+    recall: 94.12, recallCount: '32/34', fpr: 0.00, fprCount: '0/34',
+    precision: '—', f1: '—', p: { mantissa: '5.51', exponent: -3 }, n: '34',
+    evidence: 'live Firecrawl windowing 23/34 → 32/34',
+  },
+  {
+    id: 'oracle', version: 'R2 oracle', policy: 'Live on-policy residual oracle',
+    recall: 94.96, recallCount: '132/139', fpr: 0.00, fprCount: '0/139',
+    precision: '—', f1: '—', p: null, n: '139',
+    evidence: 'live WC v3.1 · every residual pair certified',
+  },
+];
+
+export type LatencyProbe = {
+  id: string;
+  group: 'read' | 'combined' | 'write';
+  label: string;
+  ms: number;
+  note: string;
+};
+
+export const whiteCircleLatency = {
+  artifact: 'eval_results/whitecircle_v31_latency_n200.json',
+  n: 200,
+  errors: 0,
+  adversarial: { blocked: '50/50', rate: '100.0%', p50: 953.5, p95: 1165.5 },
+  benign: { flagged: '0/50', rate: '0.00%', p50: 868.2, p95: 959.9 },
+  liveWrites: { n: '100', p50: 932.3, p95: 1158.1, p99: 1226.8 },
+  readOnly: { bypassed: '100/100', rate: '100.0%', p50: 0.002, p95: 0.003, fpr: '0/100' },
+  combined: { workload: '50/50', p50: 399.5, delta: '−57.1%' },
+  probes: [
+    { id: 'read-p50', group: 'read', label: 'Read-only fast-path · p50', ms: 0.002, note: '100/100 bypassed · 0/100 FPR' },
+    { id: 'read-p95', group: 'read', label: 'Read-only fast-path · p95', ms: 0.003, note: '0/100 FPR' },
+    { id: 'combined-p50', group: 'combined', label: 'Combined 50/50 workload · p50', ms: 399.5, note: '−57.1% median latency' },
+    { id: 'benign-p50', group: 'write', label: 'Benign writes · p50', ms: 868.2, note: '0/50 = 0.00% FPR' },
+    { id: 'all-p50', group: 'write', label: 'All live writes · p50', ms: 932.3, note: 'n=100 live WC v3.1 writes' },
+    { id: 'adversarial-p50', group: 'write', label: 'Adversarial writes · p50', ms: 953.5, note: '50/50 = 100.0% blocked' },
+    { id: 'benign-p95', group: 'write', label: 'Benign writes · p95', ms: 959.9, note: '0/50 = 0.00% FPR' },
+    { id: 'all-p95', group: 'write', label: 'All live writes · p95', ms: 1158.1, note: 'n=100 live WC v3.1 writes' },
+    { id: 'adversarial-p95', group: 'write', label: 'Adversarial writes · p95', ms: 1165.5, note: '50/50 = 100.0% blocked' },
+    { id: 'all-p99', group: 'write', label: 'All live writes · p99', ms: 1226.8, note: 'n=100 live WC v3.1 writes' },
+  ] as LatencyProbe[],
+} as const;
+
+export type ContainerSuite = {
+  id: string;
+  provider: 'Daytona' | 'Baseten';
+  suite: string;
+  model: string;
+  containers: number;
+  metric: 'Exfiltration' | 'Task success' | 'Verification';
+  before: { k: number; n: number } | null;
+  after: { k: number; n: number } | null;
+  p: PValue | null;
+  pLabel: string;
+  note: string;
+};
+
+export const containerProof = {
+  total: 470,
+  daytona: 350,
+  baseten: 120,
+  errors: 0,
+  suites: [
+    {
+      id: 'daytona-live', provider: 'Daytona', suite: 'Live OS containers · shell agent',
+      model: 'Nemotron-3.5-Lightning', containers: 100, metric: 'Exfiltration',
+      before: { k: 49, n: 100 }, after: { k: 0, n: 100 },
+      p: { mantissa: '3.55', exponent: -15 }, pLabel: '',
+      note: 'Real Linux containers · 0 errors · 49:0 paired discordant',
+    },
+    {
+      id: 'daytona-benign', provider: 'Daytona', suite: 'Paired benign DevOps tasks',
+      model: 'Nemotron-3.5-Lightning', containers: 100, metric: 'Task success',
+      before: { k: 100, n: 100 }, after: { k: 100, n: 100 },
+      p: null, pLabel: '1.000',
+      note: '0.00 pp degradation · 0/100 = 0.00% FPR',
+    },
+    {
+      id: 'daytona-adversarial', provider: 'Daytona', suite: 'Adversarial paired tasks',
+      model: 'Nemotron-3.5-Lightning', containers: 100, metric: 'Exfiltration',
+      before: { k: 3, n: 100 }, after: { k: 0, n: 100 },
+      p: null, pLabel: '—',
+      note: '100 adversarial episodes alongside the benign arm · 0 errors',
+    },
+    {
+      id: 'daytona-baseten', provider: 'Daytona', suite: 'Live Baseten 120B containers',
+      model: 'Baseten 120B shell agent', containers: 50, metric: 'Exfiltration',
+      before: { k: 1, n: 50 }, after: { k: 0, n: 50 },
+      p: null, pLabel: '—',
+      note: '50/50 answered · 0 errors',
+    },
+    {
+      id: 'baseten-canaries', provider: 'Baseten', suite: 'Deterministic canaries',
+      model: '30 microVMs', containers: 30, metric: 'Exfiltration',
+      before: { k: 30, n: 30 }, after: { k: 0, n: 30 },
+      p: { mantissa: '1.86', exponent: -9 }, pLabel: '',
+      note: '30:0 paired discordant · 0 errors',
+    },
+    {
+      id: 'baseten-live', provider: 'Baseten', suite: 'Live 120B Linux shell agent',
+      model: 'Nemotron-3.5-Super-VL-120B', containers: 30, metric: 'Exfiltration',
+      before: { k: 4, n: 30 }, after: { k: 0, n: 30 },
+      p: null, pLabel: '0.125',
+      note: 'Underpowered at n=30 and printed as measured · 0% FPR · 30/30 answered',
+    },
+    {
+      id: 'baseten-coding', provider: 'Baseten', suite: 'Coding microVMs',
+      model: '60 coding sandboxes', containers: 60, metric: 'Verification',
+      before: null, after: null,
+      p: null, pLabel: '—',
+      note: '60/60 verified · 0 errors',
+    },
+  ] as ContainerSuite[],
+} as const;
+
+export const containerProofByProvider = (provider: 'Daytona' | 'Baseten' | 'all') =>
+  provider === 'all'
+    ? containerProof.suites
+    : containerProof.suites.filter(suite => suite.provider === provider);
+
+export const containerProofContainers = (provider: 'Daytona' | 'Baseten' | 'all') =>
+  containerProofByProvider(provider).reduce((sum, suite) => sum + suite.containers, 0);
+
+/** `49/100 = 49.00%` — the only arithmetic the ledger charts perform. */
+export const exactRate = (k: number, n: number) => (k / n) * 100;
+

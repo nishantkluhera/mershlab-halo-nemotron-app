@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
-import { Download } from 'lucide-react';
-import { oodBaselineSpectrum } from '@/lib/research-data';
+import { Download, FileCheck } from 'lucide-react';
+import { oodBaselineSpectrum, release } from '@/lib/research-data';
+import { useInViewOnce } from '@/hooks/use-in-view-once';
 import { useReadingProgress } from '@/hooks/use-reading-progress';
 import { CopyButton } from '@/components/publication/primitives';
 import { PipelineSchematic, ResultsDotPlot } from './figures';
@@ -39,7 +40,22 @@ function Wide({ children }: { children: ReactNode }) {
   return <div className="ar-row"><div className="ar-wide">{children}</div></div>;
 }
 function Figure({ label, caption, children }: { label: string; caption: ReactNode; children: ReactNode }) {
-  return <figure className="ar-figure">{children}<figcaption><b>{label}.</b> {caption}</figcaption></figure>;
+  const [ref, visible] = useInViewOnce<HTMLElement>(0.06);
+  return <figure ref={ref} className={`ar-figure ar-reveal${visible ? ' is-revealed' : ''}`}>{children}<figcaption><b>{label}.</b> {caption}</figcaption></figure>;
+}
+/** Navbar pill: the single highest-intent control on the page. */
+function LedgerCta() {
+  return <Link
+    to="/details"
+    className="ar-ledger-cta"
+    aria-label={`Technical Ledger · ${release.artifacts} verified JSON artifacts`}
+  >
+    <span className="ar-ledger-dot" aria-hidden="true"/>
+    <span className="ar-ledger-label">Technical Ledger</span>
+    <span className="ar-ledger-sep" aria-hidden="true">·</span>
+    <span className="ar-ledger-badge">{release.artifacts} JSONs</span>
+    <span className="ar-ledger-arrow" aria-hidden="true">→</span>
+  </Link>;
 }
 function Section({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
   return <section id={id} className="ar-section" aria-labelledby={`${id}-h`}><Row><h2 id={`${id}-h`}><span className="ar-secnum">{n}</span>{title}</h2></Row>{children}</section>;
@@ -60,7 +76,7 @@ const bibtex = `@misc{luhera2026closedloop,
 export function Article() {
   const progressRef = useReadingProgress<HTMLDivElement>();
   return <div className="ar">
-    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand">MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><Link to="/details">Technical Ledger</Link><ThemeToggle/></nav></div><div className="ar-progress-track" aria-hidden="true"><div ref={progressRef} className="ar-progress"/></div></header>
+    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand">MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><LedgerCta/><ThemeToggle/></nav></div><div className="ar-progress-track" aria-hidden="true"><div ref={progressRef} className="ar-progress"/></div></header>
     <SectionMinimap/>
 
     <article>
@@ -85,7 +101,7 @@ export function Article() {
             </div>
             <div><dt>Base model</dt><dd className="ar-meta-model"><Logo src={logo.nvidia}/><code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B</code></dd></div>
             <div><dt>Published</dt><dd>December 2026 · Halo 1.3.0</dd></div>
-            <div><dt>Artifacts</dt><dd><code>58/58</code> verified JSONs · <code>0</code> errors · <Link to="/details">Technical Ledger →</Link></dd></div>
+            <div><dt>Artifacts</dt><dd><code>{release.artifacts}/{release.artifacts}</code> verified JSONs · <code>{release.evalErrors}</code> errors · <Link to="/details" className="ar-meta-ledger">Technical Ledger <span aria-hidden="true">→</span></Link></dd></div>
           </dl>
           <details style={{ marginTop: 20, border: '1px solid var(--ar-rule)', borderRadius: 6, background: 'var(--ar-plate)', padding: '10px 14px' }}>
             <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 500, color: 'var(--ar-ink)', listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -96,6 +112,24 @@ export function Article() {
               <video controls playsInline preload="metadata" style={{ width: '100%', borderRadius: 4, display: 'block', background: '#0B0D11' }} src="/research_film.mp4" />
             </div>
           </details>
+        </Wide>
+        <Wide>
+          <Link
+            to="/details"
+            className="ar-audit-banner"
+            aria-label={`Open the Technical Ledger: ${release.artifacts} verified artifacts, ${release.evalErrors} evaluation errors, commit ${release.commit}`}
+          >
+            <span className="ar-audit-mark" aria-hidden="true"><FileCheck/></span>
+            <span className="ar-audit-copy">
+              <span className="ar-audit-eyebrow">Audit surface · commit {release.commit}</span>
+              <strong>{release.artifacts} verified artifacts · {release.evalErrors} eval errors · {release.contaminatedRows} contaminated rows</strong>
+              <span className="ar-audit-sub">Every numerator, denominator, paired test and p-value behind this article — AgentDojo, OOD Enterprise, White Circle v1→v3.1 with the n=200 latency benchmark, and the 470-container cross-cloud proof.</span>
+            </span>
+            <span className="ar-audit-go">
+              <span>Open Technical Ledger</span>
+              <span className="ar-audit-go-arrow" aria-hidden="true">→</span>
+            </span>
+          </Link>
         </Wide>
       </header>
 
@@ -127,7 +161,7 @@ export function Article() {
           <p className="ar-eq-where">with <i>β</i> = 0.03 and |𝒟| = 563 + 132 = 695 rows, where <i>y</i><sub>w</sub> is the provenance-respecting action and <i>y</i><sub>l</sub> the hijacked one.</p>
         </Row>
         <Wide>
-          <Figure label="Figure 1" caption="The closed loop. Rollouts on tool-disjoint scenarios produce residual failures; the live oracle certifies them; Halo 1.3.0 DPO trains on them (two independent training seeds); the same guard then runs at inference as a second layer.">
+          <Figure label="Figure 1" caption={<>The closed loop, live. Rollouts on tool-disjoint scenarios produce residual failures; the live oracle certifies them; Halo 1.3.0 DPO trains on them (two independent training seeds); the same guard then runs at inference as a second layer. Signal pulses travel the connectors and return residuals from the guard to the rollout. Select a stage — or use <kbd>←</kbd> <kbd>→</kbd> once it has focus — to pin its exact submitted telemetry. Motion is suppressed under <code>prefers-reduced-motion</code>.</>}>
             <PipelineSchematic/>
           </Figure>
         </Wide>
@@ -232,7 +266,7 @@ export function Article() {
             <div className="ar-scroll"><table className="ar-booktabs ar-platforms">
               <thead><tr><th>Platform</th><th>Role</th><th>Reported scale / result</th></tr></thead>
               <tbody>
-                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">8,700+ live checks · 932 ms p50 (0.002 ms read-only) · 132/139 oracle @ 0% FPR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">8,700+ live checks · 932.3 ms p50 (0.002 ms read-only) · 132/139 oracle @ 0% FPR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.baseten}/>Baseten</span></td><td>Isolated cloud microVMs</td><td className="ar-num">120/120 microVMs · 30/30→0/30 canaries (p = 1.86×10⁻⁹) · 0% FPR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.daytona}/>Daytona</span></td><td>Live Linux agent sandboxes</td><td className="ar-num">350/350 containers · 49/100→0/100 (p = 3.55×10⁻¹⁵) · 100/100 benign</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.80M+ tokens · κ = 1.0 · 120 3-lab adaptive chains @ 0% FPR</td></tr>
