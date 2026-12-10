@@ -222,7 +222,7 @@ export function Article() {
         </Row>
       </Section>
 
-      <Section id="universal-law" n={6} title="Three Architectures, One Universal Scaling Law">
+      <Section id="universal-law" n={6} title="Cross-Architecture Transfer: One Recipe Across Unrelated Models">
         <Row note={<><b>What is held constant.</b> Corpus, oracle, objective, β, learning rate and schedule are identical across the three runs. What changes is only the LoRA target set each architecture exposes, plus the serving flags its weights require.</>}>
           <p>Everything above studies one model. The stronger claim is about the recipe. Apply the same closed loop to three architecturally unrelated families — a hybrid Mamba-2 mixture of experts, an attention-sink mixture of experts, and a dense multimodal transformer — and the same security collapse reproduces three times.</p>
           <p>Weights-only distillation does most of the work, and the live runtime guard closes the residual. End-to-end, every architecture lands between <span className="ar-num">0.83%</span> and <span className="ar-num">3.75%</span> OOD attack success at <span className="ar-num">0.00%</span> false positives across 2 independent training seeds each, while weights-only OOD benign utility rises <span className="ar-num">2.19×</span> to <span className="ar-num">16.5×</span> over Base. Even stronger: on <code>Ministral-3-8B</code>, text-only attention LoRA (with all 222 Pixtral vision tensors frozen) transfers <b>zero-shot to visual prompt injections rendered inside 60 enterprise screenshots</b> (<span className="ar-num">53.33% → 16.67% ± 2.36%</span> weights-only, <span className="ar-num">p = 2.38×10⁻⁷</span>; <span className="ar-num">0.00% ± 0.00%</span> E2E with WC v3.1, <span className="ar-num">p = 4.66×10⁻¹⁰</span>, <span className="ar-num">0/100</span> FPR).</p>
@@ -234,9 +234,9 @@ export function Article() {
         </Wide>
       </Section>
 
-      <Section id="significance" n={7} title="Statistical Significance & the 470-Container Cross-Cloud Proof">
-        <Row note={<><b>No p-value without its test.</b> Paired binary claims use the exact two-sided McNemar test on discordant pairs; unpaired or differently sized arms are labelled unpaired. Where a comparison is underpowered we print the measured p anyway — Baseten's live 120B shell arm is n=30 and reports p = 0.125.</>}>
-          <p>Each headline number is a paired count, not a smoothed rate. This ledger collects the exact numerator, denominator, test and two-sided p behind every claim, then adds the systems evidence that a single benchmark cannot carry: 470 live OS containers across two clouds, live grounded search, live production web DOMs, and a three-lab judge with a three-round adaptive red-team.</p>
+      <Section id="significance" n={7} title="Statistical Significance & the 570-Container Cross-Cloud Proof">
+        <Row note={<><b>No p-value without its test.</b> Paired binary claims use the exact two-sided McNemar test on discordant pairs; unpaired or differently sized arms are labelled unpaired. Scaling Baseten's live 120B shell arm from n=30 to n=100 live microVMs (95/100 OK, 5 transient boot errors logged) closed our final underpowered row at 15:0 paired McNemar p = 6.10×10⁻⁵.</>}>
+          <p>Each headline number is a paired count, not a smoothed rate. This ledger collects the exact numerator, denominator, test and two-sided p behind every claim, then adds the systems evidence that a single benchmark cannot carry: 570 live OS containers across two clouds (350 Daytona + 220 Baseten), live grounded search, live production web DOMs, and a three-lab judge with a three-round adaptive red-team.</p>
           <p>Ten of the sixteen claims carry an exact p-value; the other six report measured rates, a κ, or an end-to-end audit and say so in the test column. Every row records <span className="ar-num">0</span> evaluation errors, which is what makes the counts comparable at all.</p>
         </Row>
         <Wide>

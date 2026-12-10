@@ -86,7 +86,7 @@ describe('Technical Ledger · rail and sections', () => {
   it('names the renamed 470-container section and the new universal-law section', async () => {
     await renderAt('/details', DetailsLedger);
     expect(screen.getByRole('heading', { name: '470-Container Cross-Cloud Proof (Daytona + Baseten)' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: '3-Architecture Universal Law' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Cross-Architecture Transfer' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Hyperparameters & Halo 1.3.0 Config' })).toBeInTheDocument();
     expect(bodyText()).not.toContain('Baseten 120-VM Breakdown');
   });

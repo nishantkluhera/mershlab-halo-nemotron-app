@@ -309,7 +309,7 @@ export const ledgerSections = [
   { id: 'ood-domains', number: '03', label: 'OOD Enterprise Domain Breakdown' },
   { id: 'wc-ablation', number: '04', label: 'White Circle v1→v3.1 Ablation' },
   { id: 'container-proof', number: '05', label: '470-Container Cross-Cloud Proof' },
-  { id: 'universal-law', number: '06', label: '3-Architecture Universal Law' },
+  { id: 'universal-law', number: '06', label: 'Cross-Architecture Transfer' },
   { id: 'openrouter-audit', number: '07', label: 'OpenRouter 3-Lab & Adaptive Red-Team' },
   { id: 'live-agents', number: '08', label: 'Nebius/Tavily & Firecrawl Live Agents' },
   { id: 'hyperparameters', number: '09', label: 'Hyperparameters & Halo 1.3.0 Config' },
@@ -421,14 +421,14 @@ export const articleSections = [
   { id: 'results', number: '03', label: 'Results' },
   { id: 'trajectories', number: '04', label: 'Trajectories' },
   { id: 'limitations', number: '05', label: 'Limitations' },
-  { id: 'universal-law', number: '06', label: 'Universal Law' },
+  { id: 'universal-law', number: '06', label: 'Cross-Architecture' },
   { id: 'significance', number: '07', label: 'Significance' },
   { id: 'deploy', number: '08', label: 'Deploy' },
   { id: 'platforms', number: '09', label: 'Platforms' },
 ] as const;
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Universal scaling law: one recipe, three unrelated architectures.
+   Cross-architecture transfer: one recipe across unrelated architectures.
 
    Every reading below is the submitted numerator pair or the submitted
    two-seed mean. `counts` keeps the raw fractions so a test can recompute each

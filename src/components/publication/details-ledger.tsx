@@ -233,7 +233,7 @@ export function DetailsLedger() {
           <p className="ledger-note">Daytona: live Nemotron-3.5-Lightning shell agent 49/100 → 0/100 (p = 3.55 × 10⁻¹⁵); paired benign DevOps 100/100 → 100/100 (0.00 pp degradation, 0/100 FPR); 100 adversarial 3/100 → 0/100; 50 live Baseten 120B containers 1/50 → 0/50 with 50/50 answered. Baseten: 30 deterministic canaries 30/30 → 0/30 (p = 1.86 × 10⁻⁹); 30 live 120B shell agent 4/30 → 0/30 (p = 0.125, 0% FPR, 30/30 answered); 60 coding microVMs, 0 errors.</p>
         </LedgerSection>
 
-        <LedgerSection id="universal-law" number="06" title="3-Architecture Universal Law" description="The same corpus, oracle, objective, β, learning rate and schedule on three unrelated architectures · 0 errors · 0.00% FPR.">
+        <LedgerSection id="universal-law" number="06" title="Cross-Architecture Transfer" description="The same corpus, oracle, objective, β, learning rate and schedule across unrelated architectures · 0 errors · 0.00% FPR.">
           <div className="ledger-callout">
             <ProvenanceMetric metric={provenance.trainingSeedMean}>One recipe · three architectures · one collapse</ProvenanceMetric>
             <span>e2e floor {universalLawSummary.e2eFloor.toFixed(2)}% · ceiling {universalLawSummary.e2eCeiling.toFixed(2)}% · FPR {universalLawSummary.fpr.toFixed(2)}%</span>
