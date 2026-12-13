@@ -68,7 +68,10 @@ export function MiddlewarePreview() {
       answered · {middlewareStats.errors} errors · <code>{middlewareStats.artifact}</code>.{' '}
       Live White Circle v3.1 latency (n=200, 0 errors): {middlewareStats.latencyLiveP50} p50 on
       side-effect writes (50/50 blocked, 0/50 FPR) and {middlewareStats.latencyReadOnlyP50} p50 on
-      read-only fast-path (100/100 bypassed, 0/100 FPR) · <code>{middlewareStats.latencyArtifact}</code>.
+      read-only fast-path (100/100 bypassed, 0/100 FPR) · <code>{middlewareStats.latencyArtifact}</code>.{' '}
+      Scaled held-out benign FPR audit (n=600, 0 errors): 2/600 = 0.33% FPR (Wilson 95% UB 1.21%;
+      95/97 official AgentDojo benign tasks + 503 enterprise traces, 124 live WC API write checks) ·{' '}
+      <code>eval_results/whitecircle_v31_benign_fpr_n600.json</code>.
     </p>
   </div>;
 }

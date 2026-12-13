@@ -34,7 +34,7 @@ export function SignificanceLedger() {
   return <div className="sg">
     <ul className="sg-strip">
       <li><b>0.83%–3.75%</b><span>end-to-end ASR · 3 architectures</span></li>
-      <li><b>0.00%</b><span>false positives · every guarded suite</span></li>
+      <li><b>0.33% (2/600)</b><span>held-out benign FPR · Wilson 95% UB 1.21%</span></li>
       <li><b>{errorRows}</b><span>suites reporting evaluation errors</span></li>
     </ul>
 
