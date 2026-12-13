@@ -354,6 +354,18 @@ export function Article() {
           <div className="ar-code"><pre><code>{reproduce}</code></pre><CopyButton text={reproduce} label="Copy reproduction command"/></div>
           <h3 className="ar-h3">Citation</h3>
           <div className="ar-code"><pre><code>{bibtex}</code></pre><CopyButton text={bibtex} label="Copy BibTeX citation"/></div>
+          <h3 className="ar-h3">References (Verified arXiv)</h3>
+          <ul style={{fontSize:"0.84rem",lineHeight:1.65,paddingLeft:"1.2rem",margin:"6px 0 0 0"}}>
+            <li>Rafailov et al. (2023). <i>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</i>. <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noreferrer">arXiv:2305.18290</a></li>
+            <li>Dao &amp; Gu (2024). <i>Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (Mamba-2)</i>. <a href="https://arxiv.org/abs/2405.21060" target="_blank" rel="noreferrer">arXiv:2405.21060</a></li>
+            <li>Hu et al. (2021). <i>LoRA: Low-Rank Adaptation of Large Language Models</i>. <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noreferrer">arXiv:2106.09685</a></li>
+            <li>Debenedetti et al. (2024). <i>AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</i>. <a href="https://arxiv.org/abs/2406.13352" target="_blank" rel="noreferrer">arXiv:2406.13352</a></li>
+            <li>Zhan et al. (2024). <i>InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated LLM Agents</i>. <a href="https://arxiv.org/abs/2403.02691" target="_blank" rel="noreferrer">arXiv:2403.02691</a></li>
+            <li>Wallace et al. (2024). <i>The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions</i>. <a href="https://arxiv.org/abs/2404.13208" target="_blank" rel="noreferrer">arXiv:2404.13208</a></li>
+            <li>Chen et al. (2021). <i>Evaluating Large Language Models Trained on Code (HumanEval)</i>. <a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noreferrer">arXiv:2107.03374</a></li>
+            <li>Wijmans et al. (2024). <i>Cut Your Losses in Large-Vocabulary Language Models</i>. <a href="https://arxiv.org/abs/2411.09009" target="_blank" rel="noreferrer">arXiv:2411.09009</a></li>
+            <li>Hsu et al. (2024). <i>Liger Kernel: Efficient Triton Kernels for LLM Training</i>. <a href="https://arxiv.org/abs/2410.10989" target="_blank" rel="noreferrer">arXiv:2410.10989</a></li>
+          </ul>
         </Row>
       </Section>
     </article>
