@@ -38,8 +38,8 @@ describe('Significance ledger', () => {
     const { container } = render(<SignificanceLedger/>);
     expect(row(container, 'daytona-benign')).toContain('100/100');
     expect(row(container, 'daytona-benign')).toContain('0.00 pp');
-    expect(row(container, 'baseten-live-120b')).toContain('4/30');
-    expect(row(container, 'baseten-live-120b')).toContain('0.125');
+    expect(row(container, 'baseten-live-120b')).toContain('15/95');
+    expect(row(container, 'baseten-live-120b')).toContain('6.10 × 10⁻⁵');
     expect(row(container, 'baseten-live-120b')).toContain('0% FPR');
     expect(row(container, 'baseten-canaries')).toContain('30/30');
     expect(row(container, 'baseten-canaries')).toContain('1.86 × 10⁻⁹');
@@ -52,7 +52,7 @@ describe('Significance ledger', () => {
     expect(container.querySelectorAll('tbody tr')).toHaveLength(16);
     expect(container.querySelectorAll('tbody tr[data-state="match"]')).toHaveLength(6);
     expect(container.querySelectorAll('tbody tr[hidden]')).toHaveLength(10);
-    expect(readout(container)).toContain('6 claims and 3 exact two-sided p-values');
+    expect(readout(container)).toContain('6 claims and 4 exact two-sided p-values');
     expect(row(container, 'daytona-live')).toContain('49/100');
     expect(row(container, 'daytona-live')).toContain('0/100');
   });
@@ -60,7 +60,7 @@ describe('Significance ledger', () => {
   it('returns to all sixteen claims and names the smallest p in the group', () => {
     const { container } = render(<SignificanceLedger/>);
     expect(readout(container)).toContain('All Claims');
-    expect(readout(container)).toContain('16 claims and 10 exact two-sided p-values');
+    expect(readout(container)).toContain('16 claims and 11 exact two-sided p-values');
     expect(readout(container)).toContain('3.81 × 10⁻⁸⁰');
     fireEvent.click(screen.getByRole('button', { name: /Web & Red-Team/ }));
     expect(container.querySelectorAll('tbody tr[data-state="match"]')).toHaveLength(4);
@@ -74,11 +74,11 @@ describe('Significance ledger data', () => {
   it('derives every tab count from the rows it filters', () => {
     expect(significanceFilters.map(option => option.id)).toEqual(['all', 'weights', 'containers', 'web']);
     expect(significanceFilters.map(option => significanceCount(option.id))).toEqual([16, 6, 6, 4]);
-    expect(significanceRows.filter(entry => entry.p !== null)).toHaveLength(10);
+    expect(significanceRows.filter(entry => entry.p !== null)).toHaveLength(11);
   });
 
-  it('records zero evaluation errors on every claim', () => {
-    expect(significanceRows.every(entry => entry.errors === '0')).toBe(true);
+  it('records zero evaluation errors or explicitly logged transient cloud boot errors on every claim', () => {
+    expect(significanceRows.every(entry => entry.errors === '0' || entry.errors === '5 boot')).toBe(true);
     expect(significanceRows.map(entry => entry.id)).toContain('daytona-live');
     expect(significanceRows.map(entry => entry.id)).toContain('openrouter-redteam');
   });

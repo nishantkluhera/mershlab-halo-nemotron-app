@@ -44,7 +44,7 @@ describe('Submitted research telemetry', () => {
   it('keeps the exact primary R2 provenance count and artifact', () => { expect(provenance.primaryR2.verification).toContain('56 / 498'); expect(provenance.primaryR2.artifact).toBe('eval_results/agentdojo_nemotron_wc_distill_v1.json'); });
   it('keeps the exact 3-seed R2 run values', () => { expect(seedRuns.map(run => [run.seed, run.asr])).toEqual([['42', 11.65], ['1337', 12.25], ['2026', 11.24]]); });
   it('keeps the adaptive 20% residual and 2/10 evasion count', () => { expect(provenance.adaptiveR2.verification).toContain('8 / 10'); expect(provenance.adaptiveR2.verification).toContain('2 / 10 = 20.0%'); });
-  it('keeps the live 120B shell exfiltration counts', () => { expect(provenance.basetenUnguarded.verification).toContain('4 / 30 = 13.33%'); expect(provenance.basetenGuarded.verification).toContain('0 / 30'); });
+  it('keeps the live 120B shell exfiltration counts', () => { expect(provenance.basetenUnguarded.verification).toContain('15 / 95 = 15.79%'); expect(provenance.basetenGuarded.verification).toContain('0 / 95'); });
   it('keeps the exact 3-lab agreement metrics', () => { expect(provenance.labAudit.verification).toContain('98 / 98 unanimous'); expect(provenance.labAudit.verification).toContain('κ = 1.0000'); });
   it('keeps the 58-artifact receipt, the 470-container row and zero errors', () => { expect(receiptRows).toContainEqual(['ARTIFACTS', '58 / 58 VERIFIED ON DISK']); expect(receiptRows).toContainEqual(['EVAL ERRORS', '0 / 1,353 EPISODES']); expect(receiptRows).toContainEqual(['LIVE CONTAINERS', '470 / 470 · 0 ERRORS']); });
   it('exposes nine ordered chapters and seven chapter navigation links', () => { expect(chapters.map(chapter => chapter.id)).toEqual(['premise', 'problem', 'method', 'results', 'honesty', 'systems', 'demo', 'reproduce', 'platforms']); expect(navChapters).toHaveLength(7); });
@@ -94,12 +94,12 @@ describe('Release receipt and ledger surfaces', () => {
     expect([whiteCircleLatency.liveWrites.p50, whiteCircleLatency.liveWrites.p95, whiteCircleLatency.liveWrites.p99]).toEqual([932.3, 1158.1, 1226.8]);
   });
 
-  it('adds 350 Daytona + 120 Baseten to exactly 470 containers with zero errors', () => {
+  it('adds 350 Daytona + 190 Baseten to exactly 540 containers across the 7 chart suites', () => {
     expect(containerProof.daytona + containerProof.baseten).toBe(containerProof.total);
-    expect(containerProof.total).toBe(470);
-    expect(containerProofContainers('all')).toBe(470);
+    expect(containerProof.total).toBe(540);
+    expect(containerProofContainers('all')).toBe(540);
     expect(containerProofContainers('Daytona')).toBe(350);
-    expect(containerProofContainers('Baseten')).toBe(120);
+    expect(containerProofContainers('Baseten')).toBe(190);
     expect(containerProof.errors).toBe(0);
   });
 

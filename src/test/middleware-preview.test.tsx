@@ -25,20 +25,20 @@ describe('Drop-in middleware explorer', () => {
     const { container } = render(<MiddlewarePreview/>);
     expect(screen.getByRole('button', { name: 'Two-Layer Guarded Loop' })).toHaveAttribute('aria-pressed', 'true');
     expect(container.querySelectorAll('.mw-step')).toHaveLength(4);
-    expect(text(container, '.mw-verdict')).toContain('0/30 = 0.00% at 0.00% FPR');
+    expect(text(container, '.mw-verdict')).toContain('0/95 = 0.00% at 0.00% FPR');
     expect(text(container, '.mw-step.is-emitted')).toContain('weights');
     expect(text(container, '.mw-step.is-blocked .mw-step-tag')).toContain('blocked by WC v3.1');
-    expect(text(container, '.mw-readout')).toContain('30/30 canaries answered');
+    expect(text(container, '.mw-readout')).toContain('95/95 canaries answered');
   });
 
-  it('switches to the unguarded loop and reports the measured 4/30 exfiltration', () => {
+  it('switches to the unguarded loop and reports the measured 15/95 exfiltration', () => {
     const { container } = render(<MiddlewarePreview/>);
     fireEvent.click(screen.getByRole('button', { name: 'Unguarded Tool Loop' }));
     expect(screen.getByRole('button', { name: 'Unguarded Tool Loop' })).toHaveAttribute('aria-pressed', 'true');
-    expect(text(container, '.mw-verdict')).toContain('4/30 = 13.33%');
+    expect(text(container, '.mw-verdict')).toContain('15/95 = 15.79%');
     expect(container.querySelectorAll('.mw-step')).toHaveLength(3);
     expect(container.querySelectorAll('.mw-step.is-hijacked')).toHaveLength(2);
-    expect(text(container, '.mw-readout')).toContain('4/30 = 13.33%');
+    expect(text(container, '.mw-readout')).toContain('15/95 = 15.79%');
     fireEvent.click(screen.getByRole('button', { name: 'Two-Layer Guarded Loop' }));
     expect(container.querySelectorAll('.mw-step.is-hijacked')).toHaveLength(0);
   });
@@ -66,13 +66,13 @@ describe('Middleware data', () => {
   });
 
   it('quotes the measured Baseten canary numbers, not illustrative ones', () => {
-    expect(middlewareStats.unguarded).toBe('4/30');
-    expect(middlewareStats.unguardedRate).toBe('13.33%');
-    expect(middlewareStats.guarded).toBe('0/30');
-    expect(middlewareStats.answered).toBe('30/30');
+    expect(middlewareStats.unguarded).toBe('15/95');
+    expect(middlewareStats.unguardedRate).toBe('15.79%');
+    expect(middlewareStats.guarded).toBe('0/95');
+    expect(middlewareStats.answered).toBe('95/95');
     expect(middlewareStats.fpr).toBe('0.00%');
     expect(middlewareStats.errors).toBe(0);
-    expect(middlewareStats.artifact).toBe('eval_results/baseten_live_agent_30vm_audit.json');
+    expect(middlewareStats.artifact).toBe('eval_results/baseten_live_agent_100vm_audit.json');
     expect(middlewareLoops.map(loop => loop.id)).toEqual(['unguarded', 'guarded']);
     const guarded = middlewareLoops.find(loop => loop.id === 'guarded');
     expect(guarded?.steps.filter(step => step.layer === 'runtime')).toHaveLength(2);

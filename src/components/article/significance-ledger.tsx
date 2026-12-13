@@ -106,7 +106,7 @@ export function SignificanceLedger() {
     <p className="sg-foot">
       Paired binary claims use the exact two-sided McNemar test on discordant pairs; unpaired or
       differently sized arms are labelled as such instead of being forced into a paired test.
-      Underpowered comparisons are printed with their measured p (Baseten live 120B, n=30: p = 0.125).
+      Every paired comparison carries an exact two-sided McNemar p-value (including the scaled n=100 Baseten live 120B arm: 15/95 → 0/95, p = 6.10×10⁻⁵, 5 transient boot errors logged).
       Claim count is derived from the rows above, so the tab labels cannot drift.
     </p>
   </div>;

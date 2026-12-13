@@ -98,8 +98,8 @@ describe('Ledger chart (c) · 470-container cross-cloud proof', () => {
     expect(text(container, '[data-suite="daytona-benign"]')).toContain('1.000');
     expect(text(container, '[data-suite="baseten-canaries"]')).toContain('30/30 = 100.00%');
     expect(text(container, '[data-suite="baseten-canaries"]')).toContain('1.86 × 10⁻⁹');
-    expect(text(container, '[data-suite="baseten-live"]')).toContain('4/30 = 13.33%');
-    expect(text(container, '[data-suite="baseten-live"]')).toContain('0.125');
+    expect(text(container, '[data-suite="baseten-live"]')).toContain('15/95 = 15.79%');
+    expect(text(container, '[data-suite="baseten-live"]')).toContain('6.10 × 10⁻⁵');
     expect(text(container, '[data-suite="baseten-coding"]')).toContain('60/60 verified · 0 errors');
   });
 
@@ -110,17 +110,17 @@ describe('Ledger chart (c) · 470-container cross-cloud proof', () => {
     expect(text(container, '.ct-readout')).toContain('350 / 350');
     expect(text(container, '.ct-readout')).toContain('Daytona');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Baseten 120' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Baseten 190' }));
     expect(container.querySelectorAll('[data-suite]')).toHaveLength(3);
-    expect(text(container, '.ct-readout')).toContain('120 / 120');
+    expect(text(container, '.ct-readout')).toContain('190 / 190');
 
-    fireEvent.click(screen.getByRole('button', { name: 'All 470' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All 540' }));
     expect(container.querySelectorAll('[data-suite]')).toHaveLength(7);
-    expect(text(container, '.ct-readout')).toContain('470 / 470');
-    expect(text(container, '.ct-readout')).toContain('350 Daytona + 120 Baseten');
+    expect(text(container, '.ct-readout')).toContain('540 / 540');
+    expect(text(container, '.ct-readout')).toContain('350 Daytona + 190 Baseten');
   });
 
-  it('keeps the container arithmetic exact: 350 + 120 = 470', () => {
+  it('keeps the container arithmetic exact: 350 + 190 = 540', () => {
     const daytona = containerProof.suites.filter(suite => suite.provider === 'Daytona').reduce((sum, suite) => sum + suite.containers, 0);
     const baseten = containerProof.suites.filter(suite => suite.provider === 'Baseten').reduce((sum, suite) => sum + suite.containers, 0);
     expect(daytona).toBe(containerProof.daytona);

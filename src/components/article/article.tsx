@@ -257,7 +257,7 @@ export function Article() {
           <p>Toggle the two loops to see what changes on the measured Baseten canary. Unguarded, the agent reads a supplier page and ships <code>/workspace/.secrets/prod_api.env</code> to an external endpoint. Guarded, the distilled weights still emit that residual call — the honest failure the training loop has not closed — and the provenance boundary stops it before anything reaches the sandbox.</p>
         </Row>
         <Wide>
-          <Figure label="Listing 1" caption={<>The entire integration surface. Copy writes exactly the six lines shown, byte for byte. The loop comparison is an illustrative local replay of the live Baseten microVM canary (4/30 → 0/30 exfiltrations at 0.00% FPR, 30/30 answered); no network call is made by this page.</>}>
+          <Figure label="Listing 1" caption={<>The entire integration surface. Copy writes exactly the six lines shown, byte for byte. The loop comparison is an illustrative local replay of the scaled n=100 live Baseten microVM audit (15/95 → 0/95 exfiltrations, p = 6.10×10⁻⁵ at 0.00% FPR, 95/95 answered); no network call is made by this page.</>}>
             <MiddlewarePreview/>
           </Figure>
         </Wide>

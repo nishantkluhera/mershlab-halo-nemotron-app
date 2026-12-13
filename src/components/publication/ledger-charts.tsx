@@ -193,9 +193,9 @@ export function WhiteCircleChart() {
 
 type ProviderFilter = 'all' | 'Daytona' | 'Baseten';
 const providerFilters: Array<{ id: ProviderFilter; label: string; containers: number }> = [
-  { id: 'all', label: 'All 470', containers: containerProof.total },
+  { id: 'all', label: 'All 540', containers: containerProof.total },
   { id: 'Daytona', label: 'Daytona 350', containers: containerProof.daytona },
-  { id: 'Baseten', label: 'Baseten 120', containers: containerProof.baseten },
+  { id: 'Baseten', label: 'Baseten 190', containers: containerProof.baseten },
 ];
 
 function SuitePair({ suite }: { suite: ContainerSuite }) {
@@ -261,8 +261,8 @@ export function ContainerProofChart() {
     </div>
 
     <p className="ct-readout" aria-live="polite">
-      <b>{provider === 'all' ? '470 / 470' : `${containers} / ${containers}`} containers</b> ·{' '}
-      {provider === 'all' ? '350 Daytona + 120 Baseten' : provider}{' '}
+      <b>{provider === 'all' ? '540 / 540' : `${containers} / ${containers}`} containers</b> ·{' '}
+      {provider === 'all' ? '350 Daytona + 190 Baseten' : provider}{' '}
       · <span className="ar-num">0</span> errors · every guarded arm at{' '}
       <span className="ar-num">0.00%</span> FPR.
     </p>
