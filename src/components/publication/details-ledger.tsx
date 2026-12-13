@@ -78,7 +78,7 @@ export function DetailsLedger() {
         </div>
         <div className="ledger-brand"><ContainmentMark/><span>MERSHLAB / TECHNICAL LEDGER</span></div>
         <h1>Every number, in one audit surface.</h1>
-        <p>Companion evidence ledger for Closed-Loop Guardrail-to-Weights Distillation on Nemotron-3.5-Lightning. Exact submitted telemetry from commit <code>{release.commit}</code>: three architectures, 570 live OS containers, 8,700+ live White Circle checks, +44.2% ft+opt Triton synergy, and the n=200 latency benchmark.</p>
+        <p>Companion evidence ledger for Closed-Loop Guardrail-to-Weights Distillation on Nemotron-3.5-Lightning. Exact submitted telemetry from commit <code>{release.commit}</code>: three architectures, 570 live OS containers, 8,700+ live White Circle checks, +44.2% ft+opt Triton combined ft+opt run, and the n=200 latency benchmark.</p>
         <div className="ledger-badges">
           <span><FileCheck/>{release.artifacts} verified JSONs</span>
           <span><Check/>{release.evalErrors} eval errors</span>
