@@ -1135,7 +1135,7 @@ td code { overflow-wrap: anywhere; font-size: 9px; }
   --sp-mid: #475569;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"], :root.dark {
   color-scheme: dark;
   --ar-paper: #0B0D11;
   --ar-ink: #E8EAF0;
@@ -1304,7 +1304,7 @@ body, .ar, .ar-bar, .ledger-shell, .ledger-hero {
   --ul-track: #EDF1F6;
   --ul-grid: #D7DFE9;
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"], :root.dark {
   --ul-track: rgba(255, 255, 255, 0.07);
   --ul-grid: rgba(255, 255, 255, 0.14);
 }

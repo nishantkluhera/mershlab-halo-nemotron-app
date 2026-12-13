@@ -18,7 +18,7 @@ import { UniversalLawLab } from './universal-law-lab';
 
 const logo = {
   whiteCircle: 'https://whitecircle.com/apple-icon.png',
-  nvidia: 'https://cdn.simpleicons.org/nvidia/111827',
+  nvidia: 'https://cdn.simpleicons.org/nvidia/76B900',
   modal: 'https://modal.com/assets/favicon.svg',
   baseten: 'https://www.datocms-assets.com/104802/1792619555-favicon.png',
   daytona: 'https://www.google.com/s2/favicons?domain=daytona.io&sz=128',

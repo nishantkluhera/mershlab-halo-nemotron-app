@@ -264,7 +264,7 @@ export function PipelineSchematic() {
     onKeyDown: onNodeKeyDown,
   });
 
-  const bw = 172, bh = 116, gap = (960 - stageCount * bw) / (stageCount - 1), by = 32;
+  const bw = 186, bh = 116, gap = (1020 - stageCount * bw) / (stageCount - 1), by = 32;
   const bx = (index: number) => index * (bw + gap);
   const cx = (index: number) => bx(index) + bw / 2;
   const loopY = by + bh + 40;
@@ -286,7 +286,7 @@ export function PipelineSchematic() {
           <line x1={vw / 2} y1={vy(index) + vbh} x2={vw / 2} y2={vy(index + 1)} className="ar-signal" style={pulse(index)}/>
         </g>)}
       </svg>
-      : <svg className={`ar-pipeline ar-pipeline-h${drawn ? ' is-drawn' : ''}`} viewBox={`0 0 960 ${loopY + 26}`} role="group" aria-label="Closed-loop pipeline: 600 disjoint scenarios, on-policy rollout, live White Circle v3.1 oracle, Halo 1.3.0 DPO on two seeds, distilled weights plus runtime guard">
+      : <svg className={`ar-pipeline ar-pipeline-h${drawn ? ' is-drawn' : ''}`} viewBox={`0 0 1020 ${loopY + 26}`} role="group" aria-label="Closed-loop pipeline: 600 disjoint scenarios, on-policy rollout, live White Circle v3.1 oracle, Halo 1.3.0 DPO on two seeds, distilled weights plus runtime guard">
         <defs>
           <marker id="ar-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" className="ar-arrowhead"/></marker>
           <marker id="ar-arrow-active" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" className="ar-arrowhead-active"/></marker>

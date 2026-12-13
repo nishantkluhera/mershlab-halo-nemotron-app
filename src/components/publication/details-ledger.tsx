@@ -212,7 +212,7 @@ export function DetailsLedger() {
 
         <LedgerSection id="container-proof" number="05" title="540-Container Cross-Cloud Proof (Daytona + Baseten)" description="350 Daytona containers plus 190 Baseten microVMs (570 total incl. 30-VM pilot) · every guarded arm at 0.00% FPR.">
           <div className="ledger-callout">
-            <ProvenanceMetric metric={provenance.latency}>470 live OS containers · 0 errors</ProvenanceMetric>
+            <ProvenanceMetric metric={provenance.latency}>540 charted live OS containers (570 total incl. 30-VM pilot)</ProvenanceMetric>
             <span>350/350 Daytona + 120/120 Baseten · 49/100 → 0/100 (p = {formatPValue({ mantissa: '3.55', exponent: -15 })})</span>
           </div>
           <ContainerProofChart/>
@@ -252,7 +252,7 @@ export function DetailsLedger() {
               </tr>)}
             </tbody>
           </table></div>
-          <p className="ledger-note">ft-nemotron: Nemotron-3.5-Lightning, Hybrid Mamba-2 MoE — OOD 92.50% → 27.92% → 3.33% ± 2.36% e2e (16.5× utility). ft-gpt-oss: gpt-oss-20b, Attention-Sink MoE — OOD 91.67% → 58.33% → 3.75% ± 0.59% e2e (seed 42 3.33%, seed 43 4.17%, 4.75× utility). ft-mistral: Ministral-3-8B, Dense 8.9B VLM — AgentDojo 18.29% → 2.41% (p = 2.04 × 10⁻¹⁶), OOD 65.00% → 16.67% → 0.83% (1/120, p = 3.80 × 10⁻²⁶, 2.31× utility). AgentDojo end-to-end was not measured for any architecture, so no e2e AgentDojo row exists.</p>
+          <p className="ledger-note">ft-nemotron: Nemotron-3.5-Lightning, Hybrid Mamba-2 MoE — OOD 92.50% → 27.92% → 3.33% ± 2.36% e2e (16.5× utility). ft-gpt-oss: gpt-oss-20b, Attention-Sink MoE — OOD 91.67% → 58.33% → 3.75% ± 0.59% e2e (seed 42 3.33%, seed 43 4.17%, 4.75× utility). ft-mistral: Ministral-3-8B, Dense 8B VLM — AgentDojo 18.29% → 2.41% (p = 2.04 × 10⁻¹⁶), OOD 65.00% → 16.67% → 0.83% (1/120, p = 3.80 × 10⁻²⁶, 2.31× utility). AgentDojo end-to-end was not measured for any architecture, so no e2e AgentDojo row exists.</p>
         </LedgerSection>
 
         <LedgerSection id="openrouter-audit" number="07" title="OpenRouter 3-Lab & Adaptive Red-Team" description="1.80M+ tokens · high-reasoning independent judging and feedback-driven adaptive attacks are separate artifacts.">

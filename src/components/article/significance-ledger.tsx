@@ -97,8 +97,8 @@ export function SignificanceLedger() {
 
     <p className="sg-readout" aria-live="polite">
       <b>{activeFilter.label}</b> — <span className="ar-num">{visible.length}</span> claims and{' '}
-      <span className="ar-num">{withP.length}</span> exact two-sided p-values at <span className="ar-num">0</span> recorded
-      errors{strongest
+      <span className="ar-num">{withP.length}</span> exact two-sided p-values at <span className="ar-num">0</span> model-eval
+      errors (5 Baseten VM boot errors logged){strongest
         ? <> · strongest: {strongest.row.program} · {strongest.row.claim} at <span className="ar-num">p = {formatPValue(strongest.p)}</span>.</>
         : <>. This group reports measured rates, not hypothesis tests.</>}
     </p>
