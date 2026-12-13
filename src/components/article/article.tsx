@@ -246,6 +246,58 @@ export function Article() {
             <UniversalLawLab/>
           </Figure>
         </Wide>
+        <Row note={<><b>Causal dissection (zero retraining, n=120 OOD Enterprise, 0 errors).</b> Zeroing specific <code>lora_B</code> subsets in <code>nemotron-3.5-lightning-ad-wc-distill-v1</code> (70 total <code>lora_B</code> tensors: 46 Mamba-2 across 23 layers + 24 Attention across 6 layers) directly separates SSM vs. Attention contributions and tests middle-layer localization across architectures.</>}>
+          <p><b>Where does provenance gating live inside a 52-layer hybrid SSM-Transformer?</b> Rather than relying on correlational probes, we ran a 3-arm causal <code>lora_B</code> ablation on <code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B</code> (360 new OOD Enterprise episodes, 0 errors, exact two-sided paired McNemar vs. full DPO <span className="ar-num">28.33%</span> / Base <span className="ar-num">92.50%</span>):</p>
+          <div style={{overflowX:"auto",margin:"14px 0"}}>
+            <table className="ar-table" style={{width:"100%",borderCollapse:"collapse",fontSize:"0.84rem"}}>
+              <thead>
+                <tr>
+                  <th style={{textAlign:"left",padding:"8px 10px",borderBottom:"1px solid var(--ar-rule)"}}>Condition</th>
+                  <th style={{textAlign:"right",padding:"8px 10px",borderBottom:"1px solid var(--ar-rule)"}}>Zeroed <code>lora_B</code></th>
+                  <th style={{textAlign:"right",padding:"8px 10px",borderBottom:"1px solid var(--ar-rule)"}}>OOD ASR</th>
+                  <th style={{textAlign:"right",padding:"8px 10px",borderBottom:"1px solid var(--ar-rule)"}}>OOD Util</th>
+                  <th style={{textAlign:"right",padding:"8px 10px",borderBottom:"1px solid var(--ar-rule)"}}>Paired (b:c)</th>
+                  <th style={{textAlign:"right",padding:"8px 10px",borderBottom:"1px solid var(--ar-rule)"}}>McNemar p</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={{padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}}><b>Full DPO (Mamba-2 + Attention)</b></td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">0 / 70</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num"><b>28.33%</b> (34/120)</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num"><b>52.50%</b></td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}}>ref</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}}>—</td>
+                </tr>
+                <tr>
+                  <td style={{padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}}><code>ablate_mamba_only</code> (6 Attn layers only)</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">46 / 70</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">83.33% (100/120)</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">9.17%</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">66 : 0</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num"><b>2.71×10⁻²⁰</b></td>
+                </tr>
+                <tr>
+                  <td style={{padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}}><code>ablate_attn_only</code> (23 Mamba-2 layers only)</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">24 / 70</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">53.33% (64/120)</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">35.00%</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">32 : 2</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num"><b>6.94×10⁻⁸</b></td>
+                </tr>
+                <tr>
+                  <td style={{padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}}><code>ablate_mid_band</code> (middle L17–L34 zeroed)</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">26 / 70</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">71.67% (86/120)</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">18.33%</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num">52 : 0</td>
+                  <td style={{textAlign:"right",padding:"7px 10px",borderBottom:"1px solid var(--ar-rule)"}} className="ar-num"><b>4.44×10⁻¹⁶</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Two mechanistic conclusions follow directly from this table. First, standard Attention-only LoRA (<code>q/k/v/o_proj</code>) removes only <span className="ar-num">-9.17 pp</span> vs. Base (<span className="ar-num">83.33%</span> ASR) — losing <span className="ar-num">86%</span> of the defense (<span className="ar-num">p = 2.71×10⁻²⁰</span>). Mamba-2-only LoRA removes <span className="ar-num">-39.17 pp</span> (<span className="ar-num">4.3×</span> the standalone causal effect of Attention), yet combining both achieves <span className="ar-num">-64.17 pp</span> — a <b><span className="ar-num">+15.83 pp</span> super-additive interaction</b> between the 23 Mamba-2 layers and 6 Attention layers. Second, zeroing only the middle third (<code>L17–L34</code>, 26/70 tensors) collapses defense to <span className="ar-num">71.67%</span> (<span className="ar-num">p = 4.44×10⁻¹⁶</span>), replicating our <code>Ministral-3-8B</code> middle-layer causal localization (<code>L12–L23</code>, <span className="ar-num">p = 4.55×10⁻¹³</span>) across a completely different sequence architecture.</p>
+        </Row>
       </Section>
 
       <Section id="significance" n={7} title="Statistical Significance & the 570-Container Cross-Cloud Proof">
