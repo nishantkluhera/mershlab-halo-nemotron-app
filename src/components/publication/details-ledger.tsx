@@ -78,7 +78,7 @@ export function DetailsLedger() {
         </div>
         <div className="ledger-brand"><ContainmentMark/><span>MERSHLAB / TECHNICAL LEDGER</span></div>
         <h1>Every number, in one audit surface.</h1>
-        <p>Companion evidence ledger for Closed-Loop Guardrail-to-Weights Distillation on Nemotron-3.5-Lightning. Exact submitted telemetry from commit <code>{release.commit}</code>: three architectures, 470 live OS containers, 8,700+ live White Circle checks and the n=200 latency benchmark.</p>
+        <p>Companion evidence ledger for Closed-Loop Guardrail-to-Weights Distillation on Nemotron-3.5-Lightning. Exact submitted telemetry from commit <code>{release.commit}</code>: three architectures, 570 live OS containers, 8,700+ live White Circle checks, +44.2% ft+opt Triton synergy, and the n=200 latency benchmark.</p>
         <div className="ledger-badges">
           <span><FileCheck/>{release.artifacts} verified JSONs</span>
           <span><Check/>{release.evalErrors} eval errors</span>
@@ -286,6 +286,19 @@ export function DetailsLedger() {
             </tbody>
           </table></div>
           <p className="ledger-note">The 89/100 → 0/100 grounded-search arm and the 400/400 two-model sweep are separate runs: the first measures WC v3.1 block rate on injected search results, the second is the end-to-end audit across two Nebius models. Firecrawl's 85/100 live URLs produced 6.17M+ Markdown characters in total.</p>
+          <div className="ledger-table-wrap" style={{ marginTop: 18 }}><table>
+            <thead><tr><th>Platform</th><th>Verified Workload &amp; Volume</th><th>Key Auditable Artifact</th></tr></thead>
+            <tbody>
+              <tr><td><strong>White Circle</strong></td><td>8,700+ live API checks · v1→v3.1 (99× lift) · n=200 latency (0.002 ms read fast-path) · online DPO oracle</td><td><code>whitecircle_v31_latency_n200.json</code></td></tr>
+              <tr><td><strong>Modal</strong></td><td>2× H200 Iterative DPO (2,303s) · 4× H100 retention sweep · 1× H200 ft+opt A/B (+44.2% step speedup, |Δloss|=0.0109)</td><td><code>combined_ft_plus_opt_nemotron_ab.json</code></td></tr>
+              <tr><td><strong>Baseten</strong></td><td>220 live Cloud Sandbox microVMs · 204k tokens on 120B API · 15/95 → 0/95 exfil (p = 6.10×10⁻⁵, 0% FPR)</td><td><code>baseten_live_agent_100vm_audit.json</code></td></tr>
+              <tr><td><strong>Daytona</strong></td><td>350 live Linux containers (n=200 paired + n=100 Nemotron + n=50 cross-cloud 120B) · 0% guarded exfil</td><td><code>daytona_n200_paired_benchmark.json</code></td></tr>
+              <tr><td><strong>Firecrawl</strong></td><td>6.17M+ live Markdown chars · 85/100 live URLs · 85/85 = 100% recall · +26.47 pp v3→v3.1 windowing lift</td><td><code>firecrawl_n150_live_web_agent_audit.json</code></td></tr>
+              <tr><td><strong>Nebius + Tavily</strong></td><td>600/600 DeepSeek-V4-Pro disjoint synthesis + 400/400 live grounded search episodes (500.3k tokens, 0% e2e ASR)</td><td><code>tavily_nebius_2model_n200_audit.json</code></td></tr>
+              <tr><td><strong>OpenRouter</strong></td><td>1.80M+ tokens · 3-lab blind audit (100% F1, κ=1.000) · n=120 3-round adaptive red-team (0/40 FPR)</td><td><code>openrouter_adaptive_redteam_3lab_n120.json</code></td></tr>
+              <tr><td><strong>Lovable &amp; HF</strong></td><td>Interactive publication &amp; 70-artifact ledger (Lovable) · 12 open-weight adapters &amp; dataset (Hugging Face)</td><td><code>nishantluhera/mershlab-halo-data</code></td></tr>
+            </tbody>
+          </table></div>
         </LedgerSection>
 
         <LedgerSection id="hyperparameters" number="09" title="Hyperparameters & Halo 1.3.0 Config" description="Exact R2 training and serving parity settings.">

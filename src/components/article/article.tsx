@@ -104,7 +104,12 @@ export function Article() {
             <div><dt>Published</dt><dd>December 2026 · Halo 1.3.0</dd></div>
             <div><dt>Artifacts</dt><dd><code>{release.artifacts}/{release.artifacts}</code> verified JSONs · <code>{release.evalErrors}</code> errors · <Link to="/details" className="ar-meta-ledger">Technical Ledger <span aria-hidden="true">→</span></Link></dd></div>
           </dl>
-          <details style={{ marginTop: 20, border: '1px solid var(--ar-rule)', borderRadius: 6, background: 'var(--ar-plate)', padding: '10px 14px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
+            <a href="#trajectories" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--ar-accent)', background: 'var(--ar-accent-soft, rgba(185,56,21,0.08))', color: 'var(--ar-accent)', fontSize: 12.5, fontWeight: 600, textDecoration: 'none' }}>▶ Live Attack Replay (570 Containers) ↓</a>
+            <a href="#deploy" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--ar-rule)', background: 'var(--ar-plate)', color: 'var(--ar-ink)', fontSize: 12.5, fontWeight: 500, textDecoration: 'none' }}>Drop-in Guard SDK (0.002 ms fast-path) ↓</a>
+            <a href="#universal-law" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--ar-rule)', background: 'var(--ar-plate)', color: 'var(--ar-ink)', fontSize: 12.5, fontWeight: 500, textDecoration: 'none' }}>3 Architectures + 44.2% ft+opt ↓</a>
+          </div>
+          <details style={{ marginTop: 14, border: '1px solid var(--ar-rule)', borderRadius: 6, background: 'var(--ar-plate)', padding: '10px 14px' }}>
             <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 500, color: 'var(--ar-ink)', listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>▶ Watch 36-second Research Film (1080p) — Closed-Loop Distillation Overview</span>
               <span className="ar-muted" style={{ fontSize: 11.5 }}>3.0 MB · MP4</span>
@@ -124,7 +129,7 @@ export function Article() {
             <span className="ar-audit-copy">
               <span className="ar-audit-eyebrow">Audit surface · commit {release.commit}</span>
               <strong>{release.artifacts} verified artifacts · {release.evalErrors} eval errors · {release.contaminatedRows} contaminated rows</strong>
-              <span className="ar-audit-sub">Every numerator, denominator, paired test and p-value behind this article — AgentDojo, OOD Enterprise, White Circle v1→v3.1 with the n=200 latency benchmark, and the 470-container cross-cloud proof.</span>
+              <span className="ar-audit-sub">Every numerator, denominator, paired test and p-value behind this article — AgentDojo, OOD Enterprise, White Circle v1→v3.1 with the n=200 latency benchmark, +44.2% ft+opt Triton synergy, and the 570-container cross-cloud proof.</span>
             </span>
             <span className="ar-audit-go">
               <span>Open Technical Ledger</span>

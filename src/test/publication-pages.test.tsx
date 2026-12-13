@@ -25,7 +25,7 @@ describe('Article · Technical Ledger call to action', () => {
     expect(within(banner).getByText(`Audit surface · commit ${release.commit}`)).toBeInTheDocument();
     expect(within(banner).getByText('58 verified artifacts · 0 eval errors · 0 contaminated rows')).toBeInTheDocument();
     expect(within(banner).getByText('Open Technical Ledger')).toBeInTheDocument();
-    expect(bodyText()).toContain('470-container cross-cloud proof');
+    expect(bodyText()).toContain('570-container cross-cloud proof');
   });
 
   it('publishes no stale commit, artifact or platform figures', async () => {
