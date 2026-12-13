@@ -108,7 +108,7 @@ describe('Technical Ledger · rail and sections', () => {
     expect(page).toContain('953.5 ms');
     expect(page).toContain('0.002 ms');
     expect(page).toContain('932.3 ms');
-    expect(page).toContain('350/350 Daytona + 120/120 Baseten');
+    expect(page).toContain('350/350 Daytona + 190 charted Baseten');
     expect(page).toContain('85/100 URLs · 6.17M+ chars');
     expect(page).toContain('89/100 → 0/100');
     expect(page).toContain('400/400 episodes');
