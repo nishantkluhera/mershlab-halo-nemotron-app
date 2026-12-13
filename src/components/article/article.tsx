@@ -27,6 +27,7 @@ const logo = {
   nebius: 'https://nebius.com/favicon/favicon.svg',
   tavily: 'https://tavily.com/logos/tavily-mark-black.svg',
   lovable: 'https://www.google.com/s2/favicons?domain=lovable.dev&sz=128',
+  huggingface: 'https://huggingface.co/front/assets/huggingface_logo-noborder.svg',
 } as const;
 
 /** `invert` marks dark-source artwork that flips to a light mark in dark mode. */
@@ -279,7 +280,8 @@ export function Article() {
                 <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.80M+ tokens · κ = 1.0 · 120 3-lab adaptive chains @ 0% FPR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.firecrawl}/>Firecrawl</span></td><td>Live production web retrieval</td><td className="ar-num">85/100 live URLs · 6.17M+ chars · 85/85 recall · 0/46 e2e ASR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.nebius}/><Logo src={logo.tavily}/>Nebius + Tavily</span></td><td>Synthesis & grounded search</td><td className="ar-num">600 scenarios · 89/100→0/100 (p = 3.23×10⁻²⁷) · 400/400 live episodes</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.modal} tone="keep"/>Modal</span></td><td>Serverless H200 training & evaluation</td><td className="ar-num">2× H200 · 2,302.9 s training · 150.9 s hopper dry-run · 0 errors</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.modal} tone="keep"/>Modal</span></td><td>Serverless H200/H100 training &amp; eval</td><td className="ar-num">2× H200 · 2,302.9 s DPO · 4× H100 retention · +44.2% ft+opt A/B</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.huggingface}/>Hugging Face</span></td><td>Model &amp; dataset hosting + Jobs</td><td>Hosted adapters (<code>nemotron-3.5-lightning-ad-wc-distill-v1</code>, <code>-seed43</code>), <code>mershlab-halo-data</code> dataset &amp; HF Jobs probes</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.lovable}/>Lovable</span></td><td>Interactive writeup</td><td>This interactive technical writeup and its audit ledger</td></tr>
               </tbody>
             </table></div>
