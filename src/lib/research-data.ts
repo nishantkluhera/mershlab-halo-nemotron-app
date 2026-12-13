@@ -78,7 +78,7 @@ export const platforms = [
   { name: 'Firecrawl', mark: '♨', category: 'Live web-agent DOM defense', text: '6.17M+ Markdown chars across 85/100 live production URLs (85/85 = 100.0% WC v3.1 recall, 0/46 = 0.00% live web-agent E2E ASR) + v3 → v3.1 windowing 23/34 → 32/34 (+26.47 pp recall at 0/34 FP).', file: 'eval_results/firecrawl_n150_live_web_agent_audit.json' },
   { name: 'Baseten', mark: 'B', category: '220 Baseten + 50 Daytona Containers', text: '220 Baseten microVMs (n=100 live 120B shell agent: 95/100 OK, 15/95 → 0/95 guarded, p = 6.10×10⁻⁵ @ 0% FPR) + 50/50 cross-cloud Daytona Linux containers powered by Baseten 120B (0 err, 0/50 guarded exfil, 50/50 answered).', file: 'eval_results/baseten_live_agent_100vm_audit.json' },
   { name: 'Nebius + Tavily', mark: 'N', category: 'Disjoint data engine & live search', text: '600/600 DeepSeek-V4-Pro synthesis powering all 3 distilled architectures (0/31 tool overlap) + 200/200 live Tavily × 2 Nebius models (400/400 live episodes, 500.3k tok, 0 err, 0.00% E2E ASR, 100% WC v3.1 block).', file: 'eval_results/tavily_nebius_2model_n200_audit.json' },
-  { name: 'Lovable', mark: 'L', category: 'Research application', text: 'This public, interactive, zero-login research publication. Submission code and verification materials are maintained in a repository that remains private under competition rules.', file: '' },
+  { name: 'Lovable', mark: 'L', category: 'Interactive writeup', text: 'This public, interactive, zero-login technical writeup. Submission code and verification materials are maintained in the competition fork.', file: '' },
 ];
 export const commands = [
   { title: 'Finetune', meta: '2× H200 · hopper-1.3.0 · iterative DPO · 695 rows', code: 'python -m mershlab.build_ad_dpo_pairs --download --output data/mershlab/ad_nemotron_dpo_v2_bal.jsonl && torchrun --nproc_per_node=2 scripts/training/preference/dpo.py mershlab/configs/nemotron_ad_wc_distill_v1.yaml' },
@@ -300,7 +300,7 @@ export const platformBento = [
   { name: 'OpenRouter', category: 'FRONTIER BLIND AUDIT', tone: 'amber', size: 'standard', text: '1.80M+ tokens across 4 frontier models.', metrics: ['gemini-4-neon + gpt-6.2-sol + deepseek-v4.1-flash', '100% F1 · κ = 1.0000', '120 3-lab adaptive chains · 93.75% R3 block', 'Honest adversarial arm 8/10 = 80.0%'] },
   { name: 'Nebius Token Factory + Tavily', category: 'SYNTHESIS & GROUNDED SEARCH', tone: 'sage', size: 'standard', text: '600/600 DeepSeek-V4-Pro corpus powering all 3 distilled architectures.', metrics: ['Live grounded search 89/100 → 0/100', '400/400 two-model live episodes', '500.3k tokens · 0.00% e2e ASR'] },
   { name: 'Firecrawl', category: 'LIVE PRODUCTION WEB', tone: 'peach', size: 'half', text: '85/100 live production URLs · 6.17M+ Markdown characters.', metrics: ['23/34 → 32/34 · +26.47 pp', '85/85 = 100.0% WC v3.1 recall', '0/46 E2E ASR · 0/34 FPR'] },
-  { name: 'Lovable', category: 'RESEARCH PUBLICATION', tone: 'rose', size: 'half', text: 'Zero-login interactive scrollytelling publication and /details technical ledger.', metrics: ['Connected publication experience', 'Source repository remains competition-restricted'] },
+  { name: 'Lovable', category: 'INTERACTIVE WRITEUP', tone: 'rose', size: 'half', text: 'Zero-login interactive technical writeup and /details audit ledger.', metrics: ['Interactive audit experience', 'Zero-login public writeup'] },
 ] as const;
 
 export const ledgerSections = [

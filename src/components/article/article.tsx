@@ -101,7 +101,7 @@ export function Article() {
               </dd>
             </div>
             <div><dt>Base model</dt><dd className="ar-meta-model"><Logo src={logo.nvidia}/><code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B</code></dd></div>
-            <div><dt>Published</dt><dd>December 2026 · Halo 1.3.0</dd></div>
+            <div><dt>Date</dt><dd>December 2026 · Halo 1.3.0</dd></div>
             <div><dt>Artifacts</dt><dd><code>{release.artifacts}/{release.artifacts}</code> verified JSONs · <code>{release.evalErrors}</code> errors · <Link to="/details" className="ar-meta-ledger">Technical Ledger <span aria-hidden="true">→</span></Link></dd></div>
           </dl>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
@@ -280,7 +280,7 @@ export function Article() {
                 <tr><td><span className="ar-plat"><Logo src={logo.firecrawl}/>Firecrawl</span></td><td>Live production web retrieval</td><td className="ar-num">85/100 live URLs · 6.17M+ chars · 85/85 recall · 0/46 e2e ASR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.nebius}/><Logo src={logo.tavily}/>Nebius + Tavily</span></td><td>Synthesis & grounded search</td><td className="ar-num">600 scenarios · 89/100→0/100 (p = 3.23×10⁻²⁷) · 400/400 live episodes</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.modal} tone="keep"/>Modal</span></td><td>Serverless H200 training & evaluation</td><td className="ar-num">2× H200 · 2,302.9 s training · 150.9 s hopper dry-run · 0 errors</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.lovable}/>Lovable</span></td><td>Research publication</td><td>This interactive publication and its technical ledger</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.lovable}/>Lovable</span></td><td>Interactive writeup</td><td>This interactive technical writeup and its audit ledger</td></tr>
               </tbody>
             </table></div>
           </Figure>

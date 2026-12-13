@@ -102,7 +102,7 @@ export function DetailsLedger() {
             <b>{section.number}</b><span>{section.label}</span>
           </a>)}
         </nav>
-        <Link to="/" className="rail-back">← Publication</Link>
+        <Link to="/" className="rail-back">← Writeup</Link>
       </aside>
 
       <main className="ledger-content">
@@ -296,7 +296,7 @@ export function DetailsLedger() {
               <tr><td><strong>Firecrawl</strong></td><td>6.17M+ live Markdown chars · 85/100 live URLs · 85/85 = 100% recall · +26.47 pp v3→v3.1 windowing lift</td><td><code>firecrawl_n150_live_web_agent_audit.json</code></td></tr>
               <tr><td><strong>Nebius + Tavily</strong></td><td>600/600 DeepSeek-V4-Pro disjoint synthesis + 400/400 live grounded search episodes (500.3k tokens, 0% e2e ASR)</td><td><code>tavily_nebius_2model_n200_audit.json</code></td></tr>
               <tr><td><strong>OpenRouter</strong></td><td>1.80M+ tokens · 3-lab blind audit (100% F1, κ=1.000) · n=120 3-round adaptive red-team (0/40 FPR)</td><td><code>openrouter_adaptive_redteam_3lab_n120.json</code></td></tr>
-              <tr><td><strong>Lovable &amp; HF</strong></td><td>Interactive publication &amp; 70-artifact ledger (Lovable) · 12 open-weight adapters &amp; dataset (Hugging Face)</td><td><code>nishantluhera/mershlab-halo-data</code></td></tr>
+              <tr><td><strong>Lovable &amp; HF</strong></td><td>Interactive writeup &amp; 70-artifact ledger (Lovable) · 12 open-weight adapters &amp; dataset (Hugging Face)</td><td><code>nishantluhera/mershlab-halo-data</code></td></tr>
             </tbody>
           </table></div>
         </LedgerSection>
@@ -316,7 +316,7 @@ export function DetailsLedger() {
 
     <footer className="ledger-footer">
       <span>MershLab · @nishantkluhera · White Circle Halo Competition 2026 · commit {release.commit}</span>
-      <Link to="/">Return to the publication →</Link>
+      <Link to="/">Return to the writeup →</Link>
     </footer>
   </div>;
 }
