@@ -270,7 +270,7 @@ export function Article() {
           <p>The submission spans seven Halo platform tracks. Each row lists what ran on that platform, how much, and why. A drop-in runtime layer, <code>ProvenanceGuardMiddleware</code> in <code>mershlab/guard_sdk.py</code>, wraps any tool-calling agent with the same White Circle check.</p>
         </Row>
         <Wide>
-          <Figure label="Table 4" caption="Platform tracks and their role in the submission. Logos are loaded from each platform's own site.">
+          <Figure label="Table 4" caption="Platform tracks and their role in the submission. Logos are loaded from each platform's own site. Compute & credit accounting (from competition credits, GPU-hours estimated at published cloud rates): Modal ~3.8 GPU-hrs (~$15 est. across 2× H200 DPO, 4× H100 retention sweep & 1× H200 ft+opt A/B); White Circle 8,700+ live API checks; Baseten 220 live microVMs + 204k 120B tokens; Daytona 350 live Linux containers (524k tokens); Firecrawl 6.17M+ live Markdown chars; Nebius + Tavily 600 synth + 400 live grounded episodes (500k tokens); OpenRouter 1.80M+ tokens; Hugging Face Jobs ~$0.15 (a10g-large probes).">
             <div className="ar-scroll"><table className="ar-booktabs ar-platforms">
               <thead><tr><th>Platform</th><th>Role</th><th>Reported scale / result</th></tr></thead>
               <tbody>
