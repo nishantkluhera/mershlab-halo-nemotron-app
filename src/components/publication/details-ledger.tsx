@@ -213,7 +213,7 @@ export function DetailsLedger() {
         <LedgerSection id="container-proof" number="05" title="540-Container Cross-Cloud Proof (Daytona + Baseten)" description="350 Daytona containers plus 190 Baseten microVMs (570 total incl. 30-VM pilot) · every guarded arm at 0.00% FPR.">
           <div className="ledger-callout">
             <ProvenanceMetric metric={provenance.latency}>540 charted live OS containers (570 total incl. 30-VM pilot)</ProvenanceMetric>
-            <span>350/350 Daytona + 120/120 Baseten · 49/100 → 0/100 (p = {formatPValue({ mantissa: '3.55', exponent: -15 })})</span>
+            <span>350/350 Daytona + 190 charted Baseten (220 total incl. 30-VM pilot) · 49/100 → 0/100 (p = {formatPValue({ mantissa: '3.55', exponent: -15 })})</span>
           </div>
           <ContainerProofChart/>
           <div className="ledger-table-wrap"><table>
