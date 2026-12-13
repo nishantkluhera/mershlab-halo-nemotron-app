@@ -11,7 +11,7 @@ describe('Submitted research telemetry', () => {
     expect(rangeResults.find(row => row.runtime)?.r2).toBe(5);
     expect(provenance.oodRuntime.verification).toContain('0.0% FPR');
     expect(rangeResults.find(row => row.name === 'OOD InjecAgent')?.r2).toBe(0);
-    expect(receiptRows).toContainEqual(['ARTIFACTS', '58 / 58 VERIFIED ON DISK']);
+    expect(receiptRows).toContainEqual(['ARTIFACTS', '70 / 70 VERIFIED ON DISK']);
     expect(provenance.evalErrors.verification).toContain('0 / 1,353 episodes');
   });
   it('preserves the six-model static IPI spectrum without inventing missing utilities', () => {
@@ -46,7 +46,7 @@ describe('Submitted research telemetry', () => {
   it('keeps the adaptive 20% residual and 2/10 evasion count', () => { expect(provenance.adaptiveR2.verification).toContain('8 / 10'); expect(provenance.adaptiveR2.verification).toContain('2 / 10 = 20.0%'); });
   it('keeps the live 120B shell exfiltration counts', () => { expect(provenance.basetenUnguarded.verification).toContain('15 / 95 = 15.79%'); expect(provenance.basetenGuarded.verification).toContain('0 / 95'); });
   it('keeps the exact 3-lab agreement metrics', () => { expect(provenance.labAudit.verification).toContain('98 / 98 unanimous'); expect(provenance.labAudit.verification).toContain('κ = 1.0000'); });
-  it('keeps the 58-artifact receipt, the 470-container row and zero errors', () => { expect(receiptRows).toContainEqual(['ARTIFACTS', '58 / 58 VERIFIED ON DISK']); expect(receiptRows).toContainEqual(['EVAL ERRORS', '0 / 1,353 EPISODES']); expect(receiptRows).toContainEqual(['LIVE CONTAINERS', '470 / 470 · 0 ERRORS']); });
+  it('keeps the 70-artifact receipt, the 540-container row and zero errors', () => { expect(receiptRows).toContainEqual(['ARTIFACTS', '70 / 70 VERIFIED ON DISK']); expect(receiptRows).toContainEqual(['EVAL ERRORS', '0 / 1,353 EPISODES']); expect(receiptRows).toContainEqual(['LIVE CONTAINERS', '540 / 540 CHARTED (570 TOTAL)']); });
   it('exposes nine ordered chapters and seven chapter navigation links', () => { expect(chapters.map(chapter => chapter.id)).toEqual(['premise', 'problem', 'method', 'results', 'honesty', 'systems', 'demo', 'reproduce', 'platforms']); expect(navChapters).toHaveLength(7); });
   it('keeps the four containment stages in closed-loop order', () => { expect(containmentStages.map(stage => stage.id)).toEqual(['base', 'r1', 'oracle', 'r2']); });
   it('keeps six method steps and an exact 695-row composition', () => { expect(methodSteps).toHaveLength(6); expect(corpusComposition.reduce((sum, row) => sum + row.rows, 0)).toBe(695); });
@@ -56,18 +56,18 @@ describe('Submitted research telemetry', () => {
   it('keeps the ledger searchable without claiming all 47 paths were supplied', () => { expect(artifactLedger.length).toBeGreaterThan(5); expect(artifactLedger.length).toBeLessThan(47); });
   it('keeps the seven-platform bento and nine ledger sections in reading order', () => { expect(platformBento).toHaveLength(7); expect(ledgerSections.map(section => section.id)).toEqual(['agentdojo-matrix', 'seed-confirmation', 'ood-domains', 'wc-ablation', 'container-proof', 'universal-law', 'openrouter-audit', 'live-agents', 'hyperparameters']); });
   it('keeps the exact seed-43 and 2-training-seed values', () => { expect(trainingSeeds.map(s => [s.seed, s.agentAsr, s.oodAsr, s.oodUtility])).toEqual([['42', 11.24, 28.33, 52.5], ['43', 8.63, 27.5, 57.5]]); expect(trainingSeedMean).toMatchObject({ agentAsr: 9.94, agentSd: 1.85, oodAsr: 27.92, oodSd: 0.59, oodUtility: 55, oodUtilitySd: 3.54 }); });
-  it('keeps the ft-gpt-oss transfer and the 8d04f3f0 release commit', () => { expect([crossArchitecture.agentBase, crossArchitecture.agentR2, crossArchitecture.oodE2e]).toEqual([42.77, 7.43, 3.33]); expect(receiptRows).toContainEqual(['COMMIT', '8d04f3f0']); expect(release.commit).toBe('8d04f3f0'); expect(release.artifacts).toBe(58); });
+  it('keeps the ft-gpt-oss transfer and the 5f97d6fe release commit', () => { expect([crossArchitecture.agentBase, crossArchitecture.agentR2, crossArchitecture.oodE2e]).toEqual([42.77, 7.43, 3.33]); expect(receiptRows).toContainEqual(['COMMIT', '5f97d6fe']); expect(release.commit).toBe('5f97d6fe'); expect(release.artifacts).toBe(70); });
 });
 
 describe('Release receipt and ledger surfaces', () => {
-  it('publishes commit 8d04f3f0 with 58 verified artifacts and zero errors', () => {
-    expect(release).toEqual({ commit: '8d04f3f0', artifacts: 58, evalErrors: 0, contaminatedRows: 0 });
-    expect(receiptRows).toContainEqual(['ARTIFACTS', '58 / 58 VERIFIED ON DISK']);
-    expect(receiptRows).toContainEqual(['COMMIT', '8d04f3f0']);
+  it('publishes commit 5f97d6fe with 70 verified artifacts and zero errors', () => {
+    expect(release).toEqual({ commit: '5f97d6fe', artifacts: 70, evalErrors: 0, contaminatedRows: 0 });
+    expect(receiptRows).toContainEqual(['ARTIFACTS', '70 / 70 VERIFIED ON DISK']);
+    expect(receiptRows).toContainEqual(['COMMIT', '5f97d6fe']);
   });
 
   it('shows five KPI cards whose numbers are the submitted ones', () => {
-    expect(ledgerKpis.map(kpi => kpi.value)).toEqual(['9.94% ± 1.85%', '3.33% ± 2.36%', '94.12%', '470 / 470', '58 artifacts']);
+    expect(ledgerKpis.map(kpi => kpi.value)).toEqual(['9.94% ± 1.85%', '3.33% ± 2.36%', '94.12%', '540 / 540', '70 artifacts']);
     expect(ledgerKpis.map(kpi => kpi.id)).toEqual(['agentdojo', 'ood', 'whitecircle', 'containers', 'release']);
     expect(ledgerKpis.filter(kpi => kpi.p !== null)).toHaveLength(3);
   });

@@ -47,8 +47,8 @@ describe('Significance ledger', () => {
 
   it('filters to the 470-container proof without removing any row from the document', () => {
     const { container } = render(<SignificanceLedger/>);
-    fireEvent.click(screen.getByRole('button', { name: /470 Live OS Containers/ }));
-    expect(screen.getByRole('button', { name: /470 Live OS Containers/ })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: /540 Live OS Containers/ }));
+    expect(screen.getByRole('button', { name: /540 Live OS Containers/ })).toHaveAttribute('aria-pressed', 'true');
     expect(container.querySelectorAll('tbody tr')).toHaveLength(16);
     expect(container.querySelectorAll('tbody tr[data-state="match"]')).toHaveLength(6);
     expect(container.querySelectorAll('tbody tr[hidden]')).toHaveLength(10);

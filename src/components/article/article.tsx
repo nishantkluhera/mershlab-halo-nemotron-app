@@ -70,7 +70,7 @@ const bibtex = `@misc{luhera2026closedloop,
   year   = {2026},
   month  = dec,
   note   = {MershLab Research. White Circle Halo Competition 2026,
-            track ft-nemotron. Halo 1.3.0, commit 8d04f3f0},
+            track ft-nemotron. Halo 1.3.0, commit 5f97d6fe},
   url    = {https://huggingface.co/nishantluhera/nemotron-3.5-lightning-ad-wc-distill-v1}
 }`;
 

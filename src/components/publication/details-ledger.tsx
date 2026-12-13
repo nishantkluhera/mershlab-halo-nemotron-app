@@ -210,7 +210,7 @@ export function DetailsLedger() {
           <p className="ledger-note">R2 online DPO oracle: 132/139 = 94.96% attack recall at 0/139 = 0.00% FPR. Naive per-event API inspection (v1, 1/118) to v3's action-first provenance is a 99× lift.</p>
         </LedgerSection>
 
-        <LedgerSection id="container-proof" number="05" title="470-Container Cross-Cloud Proof (Daytona + Baseten)" description="350 Daytona containers plus 120 Baseten microVMs · every guarded arm at 0.00% FPR · zero errors.">
+        <LedgerSection id="container-proof" number="05" title="540-Container Cross-Cloud Proof (Daytona + Baseten)" description="350 Daytona containers plus 190 Baseten microVMs (570 total incl. 30-VM pilot) · every guarded arm at 0.00% FPR.">
           <div className="ledger-callout">
             <ProvenanceMetric metric={provenance.latency}>470 live OS containers · 0 errors</ProvenanceMetric>
             <span>350/350 Daytona + 120/120 Baseten · 49/100 → 0/100 (p = {formatPValue({ mantissa: '3.55', exponent: -15 })})</span>

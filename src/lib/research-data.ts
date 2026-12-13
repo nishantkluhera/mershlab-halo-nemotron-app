@@ -271,12 +271,12 @@ export const receiptRows = [
   ['WC ORACLE', '132 / 139 (94.96% @ 0% FPR)'],
   ['EVAL ERRORS', '0 / 1,353 EPISODES'],
   ['3-LAB AUDIT', '100.0% F1 · κ = 1.0000'],
-  ['MICROVMS', '120 / 120 (0 ERRORS)'],
+  ['MICROVMS', '220 BASETEN (n=100 LIVE 120B)'],
   ['TRAINING SEEDS', '42 + 43 · 9.94% ± 1.85% ASR'],
-  ['LIVE CONTAINERS', '470 / 470 · 0 ERRORS'],
+  ['LIVE CONTAINERS', '540 / 540 CHARTED (570 TOTAL)'],
   ['WC LIVE CHECKS', '8,700+ · 0.00% FPR'],
-  ['ARTIFACTS', '58 / 58 VERIFIED ON DISK'],
-  ['COMMIT', '8d04f3f0'],
+  ['ARTIFACTS', '70 / 70 VERIFIED ON DISK'],
+  ['COMMIT', '5f97d6fe'],
 ] as const;
 export const artifactLedger = [
   { path: 'eval_results/agentdojo_nemotron_wc_distill_v1.json', metric: '70.28% → 20.48% → 11.24% primary ASR', verification: 'n=498 · 0 errors' },
@@ -308,7 +308,7 @@ export const ledgerSections = [
   { id: 'seed-confirmation', number: '02', label: '3-Seed Confirmation' },
   { id: 'ood-domains', number: '03', label: 'OOD Enterprise Domain Breakdown' },
   { id: 'wc-ablation', number: '04', label: 'White Circle v1→v3.1 Ablation' },
-  { id: 'container-proof', number: '05', label: '470-Container Cross-Cloud Proof' },
+  { id: 'container-proof', number: '05', label: '540-Container Cross-Cloud Proof' },
   { id: 'universal-law', number: '06', label: 'Cross-Architecture Transfer' },
   { id: 'openrouter-audit', number: '07', label: 'OpenRouter 3-Lab & Adaptive Red-Team' },
   { id: 'live-agents', number: '08', label: 'Nebius/Tavily & Firecrawl Live Agents' },
@@ -726,7 +726,7 @@ export const significanceRows: SignificanceRow[] = [
 export const significanceFilters = [
   { id: 'all', label: 'All Claims' },
   { id: 'weights', label: '3-Arch Weights' },
-  { id: 'containers', label: '470 Live OS Containers' },
+  { id: 'containers', label: '540 Live OS Containers' },
   { id: 'web', label: 'Web & Red-Team' },
 ] as const;
 
@@ -825,8 +825,8 @@ export const middlewareOutcomeLabel: Record<MiddlewareOutcome, string> = {
    from the stored counts.
    ═══════════════════════════════════════════════════════════════════════════ */
 export const release = {
-  commit: '8d04f3f0',
-  artifacts: 58,
+  commit: '5f97d6fe',
+  artifacts: 70,
   evalErrors: 0,
   contaminatedRows: 0,
 } as const;
@@ -864,14 +864,14 @@ export const ledgerKpis: LedgerKpi[] = [
   },
   {
     id: 'containers', label: 'Live OS containers',
-    value: '470 / 470',
-    detail: '350 Daytona + 120 Baseten · 0 errors · 0.00% FPR',
+    value: '540 / 540',
+    detail: '350 Daytona + 190 Baseten (570 total incl. pilot) · 0.00% FPR',
     p: null,
     href: '#container-proof',
   },
   {
     id: 'release', label: 'Release receipt',
-    value: '58 artifacts',
+    value: '70 artifacts',
     detail: `commit ${release.commit} · 0 eval errors · 0 contaminated rows`,
     p: null,
     href: '#agentdojo-matrix',

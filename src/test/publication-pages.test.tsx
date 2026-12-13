@@ -10,20 +10,20 @@ const bodyText = () => document.body.textContent ?? '';
 describe('Article · Technical Ledger call to action', () => {
   it('puts a 58-JSON ledger pill in the navbar that points at /details', async () => {
     await renderAt('/', Article);
-    const pill = screen.getByRole('link', { name: /Technical Ledger · 58 verified JSON artifacts/ });
+    const pill = screen.getByRole('link', { name: /Technical Ledger · 70 verified JSON artifacts/ });
     expect(pill).toHaveAttribute('href', '/details');
     expect(within(pill).getByText('Technical Ledger')).toBeInTheDocument();
-    expect(within(pill).getByText('58 JSONs')).toBeInTheDocument();
+    expect(within(pill).getByText('70 JSONs')).toBeInTheDocument();
     expect(within(pill).getByText('→')).toBeInTheDocument();
     expect(pill).toHaveClass('ar-ledger-cta');
   });
 
   it('adds the hero audit-surface banner with the release receipt', async () => {
     await renderAt('/', Article);
-    const banner = screen.getByRole('link', { name: /Open the Technical Ledger: 58 verified artifacts/ });
+    const banner = screen.getByRole('link', { name: /Open the Technical Ledger: 70 verified artifacts/ });
     expect(banner).toHaveAttribute('href', '/details');
     expect(within(banner).getByText(`Audit surface · commit ${release.commit}`)).toBeInTheDocument();
-    expect(within(banner).getByText('58 verified artifacts · 0 eval errors · 0 contaminated rows')).toBeInTheDocument();
+    expect(within(banner).getByText('70 verified artifacts · 0 eval errors · 0 contaminated rows')).toBeInTheDocument();
     expect(within(banner).getByText('Open Technical Ledger')).toBeInTheDocument();
     expect(bodyText()).toContain('570-container cross-cloud proof');
   });
@@ -51,10 +51,10 @@ describe('Technical Ledger · release receipt and KPI ribbon', () => {
   it('prints commit 8d04f3f0, 58 artifacts, zero errors and zero contamination', async () => {
     await renderAt('/details', DetailsLedger);
     const hero = document.querySelector('.ledger-hero') as HTMLElement;
-    expect(hero.textContent).toContain('58 verified JSONs');
+    expect(hero.textContent).toContain('70 verified JSONs');
     expect(hero.textContent).toContain('0 eval errors');
     expect(hero.textContent).toContain('0 contaminated rows');
-    expect(hero.textContent).toContain('commit 8d04f3f0');
+    expect(hero.textContent).toContain('commit 5f97d6fe');
     expect(hero.textContent).toContain('8,700+ live White Circle checks');
     expect(bodyText()).not.toContain('e4a73fe5');
     expect(bodyText()).not.toContain('49 verified artifacts');
@@ -69,8 +69,8 @@ describe('Technical Ledger · release receipt and KPI ribbon', () => {
     expect(cards[0]?.textContent).toContain('3.81 × 10⁻⁸⁰');
     expect(cards[1]?.textContent).toContain('3.33% ± 2.36%');
     expect(cards[2]?.textContent).toContain('94.12%');
-    expect(cards[3]?.textContent).toContain('470 / 470');
-    expect(cards[4]?.textContent).toContain('58 artifacts');
+    expect(cards[3]?.textContent).toContain('540 / 540');
+    expect(cards[4]?.textContent).toContain('70 artifacts');
   });
 });
 
@@ -85,7 +85,7 @@ describe('Technical Ledger · rail and sections', () => {
 
   it('names the renamed 470-container section and the new universal-law section', async () => {
     await renderAt('/details', DetailsLedger);
-    expect(screen.getByRole('heading', { name: '470-Container Cross-Cloud Proof (Daytona + Baseten)' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '540-Container Cross-Cloud Proof (Daytona + Baseten)' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cross-Architecture Transfer' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Hyperparameters & Halo 1.3.0 Config' })).toBeInTheDocument();
     expect(bodyText()).not.toContain('Baseten 120-VM Breakdown');

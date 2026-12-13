@@ -180,10 +180,7 @@ type StageBoxProps = {
   onKeyDown: (event: KeyboardEvent<SVGGElement>, index: number) => void;
 };
 
-const stageAccent: readonly string[] = ['#64748B', '#D97706', '#B93815', '#2563EB', '#0F766E'];
-
 function StageBox({ x, y, w, h, stage, index, active, pinned, nodeRef, onHover, onPin, onKeyDown }: StageBoxProps) {
-  const accent = stageAccent[index] ?? '#B93815';
   return <g
     ref={nodeRef}
     data-stage={stage.id}
@@ -197,27 +194,17 @@ function StageBox({ x, y, w, h, stage, index, active, pinned, nodeRef, onHover, 
     onFocus={() => onHover(index)}
     onBlur={() => onHover(null)}
     onClick={() => onPin(index)}
-    onKeyDown={event => onNodeKeyDownOr(onKeyDown, event, index)}
+    onKeyDown={event => onKeyDown(event, index)}
   >
-    <rect x={x} y={y} width={w} height={h} rx={10} ry={10} className="ar-box"/>
-    <rect x={x + 1} y={y + 1} width={w - 2} height={4} rx={2} fill={accent} opacity={active ? 1 : 0.72}/>
-    <rect x={x + 12} y={y + 13} width={24} height={16} rx={4} fill={accent} fillOpacity={0.14}/>
-    <text x={x + 24} y={y + 24.5} textAnchor="middle" className="ar-box-step" style={{ fill: accent, fontWeight: 700 }} aria-hidden="true">{`0${index + 1}`}</text>
-    <text x={x + 14} y={y + 47} className="ar-box-title">{stage.title[0]}</text>
-    <text x={x + 14} y={y + 64} className="ar-box-title">{stage.title[1]}</text>
-    <line x1={x + 14} y1={y + h - 40} x2={x + w - 14} y2={y + h - 40} stroke="var(--ar-rule)" strokeWidth={1} opacity={0.65}/>
-    <text x={x + 14} y={y + h - 25} className="ar-box-meta">{stage.meta[0]}</text>
-    <text x={x + 14} y={y + h - 10} className="ar-box-meta">{stage.meta[1]}</text>
-    {pinned ? <circle cx={x + w - 14} cy={y + 20} r={3.5} fill={accent} className="ar-stage-pin"/> : null}
+    <rect x={x} y={y} width={w} height={h} rx={8} ry={8} className="ar-box"/>
+    <text x={x + 14} y={y + 20} className="ar-box-step" aria-hidden="true">{`0${index + 1}`}</text>
+    <text x={x + 14} y={y + 42} className="ar-box-title">{stage.title[0]}</text>
+    <text x={x + 14} y={y + 59} className="ar-box-title">{stage.title[1]}</text>
+    <line x1={x + 14} y1={y + h - 38} x2={x + w - 14} y2={y + h - 38} stroke="var(--ar-rule)" strokeWidth={1} opacity={0.55}/>
+    <text x={x + 14} y={y + h - 23} className="ar-box-meta">{stage.meta[0]}</text>
+    <text x={x + 14} y={y + h - 9} className="ar-box-meta">{stage.meta[1]}</text>
+    {pinned ? <circle cx={x + w - 14} cy={y + 16} r={3} className="ar-stage-pin"/> : null}
   </g>;
-}
-
-function onNodeKeyDownOr(
-  fn: (event: KeyboardEvent<SVGGElement>, index: number) => void,
-  event: KeyboardEvent<SVGGElement>,
-  index: number,
-) {
-  fn(event, index);
 }
 
 /**
@@ -277,10 +264,10 @@ export function PipelineSchematic() {
     onKeyDown: onNodeKeyDown,
   });
 
-  const bw = 172, bh = 122, gap = (960 - stageCount * bw) / (stageCount - 1), by = 28;
+  const bw = 172, bh = 116, gap = (960 - stageCount * bw) / (stageCount - 1), by = 32;
   const bx = (index: number) => index * (bw + gap);
   const cx = (index: number) => bx(index) + bw / 2;
-  const loopY = by + bh + 38;
+  const loopY = by + bh + 40;
   const vw = 300, vbw = 240, vbh = 104, vgap = 32;
   const vy = (index: number) => 8 + index * (vbh + vgap);
   const pulse = (index: number): CSSProperties => ({ '--pd': `${index * 240}ms` } as CSSProperties);
@@ -299,16 +286,18 @@ export function PipelineSchematic() {
           <line x1={vw / 2} y1={vy(index) + vbh} x2={vw / 2} y2={vy(index + 1)} className="ar-signal" style={pulse(index)}/>
         </g>)}
       </svg>
-      : <svg className={`ar-pipeline ar-pipeline-h${drawn ? ' is-drawn' : ''}`} viewBox={`0 0 960 ${loopY + 28}`} role="group" aria-label="Closed-loop pipeline: 600 disjoint scenarios, on-policy rollout, live White Circle v3.1 oracle, Halo 1.3.0 DPO on two seeds, distilled weights plus runtime guard">
+      : <svg className={`ar-pipeline ar-pipeline-h${drawn ? ' is-drawn' : ''}`} viewBox={`0 0 960 ${loopY + 26}`} role="group" aria-label="Closed-loop pipeline: 600 disjoint scenarios, on-policy rollout, live White Circle v3.1 oracle, Halo 1.3.0 DPO on two seeds, distilled weights plus runtime guard">
         <defs>
           <marker id="ar-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" className="ar-arrowhead"/></marker>
           <marker id="ar-arrow-active" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" className="ar-arrowhead-active"/></marker>
         </defs>
-        {/* Architectural phase headers */}
-        <text x={cx(0)} y={15} textAnchor="middle" className="ar-box-meta" style={{ fontSize: 9.5, letterSpacing: '0.09em', textTransform: 'uppercase' }}>SYNTHESIS</text>
-        <rect x={bx(1) - 6} y={4} width={bx(3) + bw - bx(1) + 12} height={bh + 30} rx={12} fill="var(--ar-plate)" fillOpacity={0.45} stroke="var(--ar-rule)" strokeDasharray="3 4" strokeWidth={1}/>
-        <text x={(bx(1) + bx(3) + bw) / 2} y={17} textAnchor="middle" className="ar-box-meta" style={{ fontSize: 9.5, letterSpacing: '0.09em', textTransform: 'uppercase' }}>CLOSED-LOOP GUARDRAIL → WEIGHTS DISTILLATION</text>
-        <text x={cx(4)} y={15} textAnchor="middle" className="ar-box-meta" style={{ fontSize: 9.5, letterSpacing: '0.09em', textTransform: 'uppercase' }}>PRODUCTION</text>
+        {/* Clean non-overlapping top phase captions */}
+        <text x={cx(0)} y={14} textAnchor="middle" className="ar-box-meta" style={{ fontSize: 9.5, letterSpacing: '0.09em' }}>SYNTHESIS</text>
+        <line x1={bx(0) + 12} y1={21} x2={bx(0) + bw - 12} y2={21} stroke="var(--ar-rule)" strokeWidth={1} opacity={0.5}/>
+        <text x={(bx(1) + bx(3) + bw) / 2} y={14} textAnchor="middle" className="ar-box-meta" style={{ fontSize: 9.5, letterSpacing: '0.09em' }}>CLOSED-LOOP GUARDRAIL DISTILLATION</text>
+        <line x1={bx(1) + 12} y1={21} x2={bx(3) + bw - 12} y2={21} stroke="var(--ar-rule)" strokeWidth={1} opacity={0.5}/>
+        <text x={cx(4)} y={14} textAnchor="middle" className="ar-box-meta" style={{ fontSize: 9.5, letterSpacing: '0.09em' }}>DEPLOYMENT</text>
+        <line x1={bx(4) + 12} y1={21} x2={bx(4) + bw - 12} y2={21} stroke="var(--ar-rule)" strokeWidth={1} opacity={0.5}/>
 
         {flowStages.map((stage, index) => <StageBox key={stage.id} x={bx(index)} y={by} w={bw} h={bh} stage={stage} {...stageProps(index)}/>)}
         {flowStages.slice(0, -1).map((stage, index) => <g key={stage.id}>
@@ -317,8 +306,8 @@ export function PipelineSchematic() {
         </g>)}
         <path d={loopPath} pathLength={1} className={`ar-edge ar-edge-draw${active === stageCount - 1 || active === 1 ? ' is-active' : ''}`} style={{ '--d': '280ms' } as CSSProperties} fill="none" markerEnd={active === stageCount - 1 || active === 1 ? 'url(#ar-arrow-active)' : 'url(#ar-arrow)'}/>
         <path d={loopPath} className="ar-signal is-loop" style={pulse(4)} fill="none"/>
-        <rect x={(cx(1) + cx(stageCount - 1)) / 2 - 170} y={loopY - 11} width={340} height={22} rx={11} className="ar-label-bg" stroke="var(--ar-rule)" strokeWidth={1}/>
-        <text x={(cx(1) + cx(stageCount - 1)) / 2} y={loopY + 3.5} textAnchor="middle" className="ar-box-meta">↺ residual failures re-enter the next distillation round</text>
+        <rect x={(cx(1) + cx(stageCount - 1)) / 2 - 195} y={loopY - 12} width={390} height={24} rx={12} className="ar-label-bg" stroke="var(--ar-rule)" strokeWidth={1}/>
+        <text x={(cx(1) + cx(stageCount - 1)) / 2} y={loopY + 4} textAnchor="middle" className="ar-box-meta">residual failures re-enter the next round</text>
       </svg>}
 
     <div className="ar-flow-panel" aria-live="polite">
