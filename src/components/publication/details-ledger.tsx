@@ -285,7 +285,7 @@ export function DetailsLedger() {
               <tr className="ledger-total"><td>Firecrawl · v3 → v3.1 windowing</td><td>34 live URLs</td><td>23/34 (67.65%) → 32/34 (94.12%)</td><td>+26.47 pp · p = {formatPValue({ mantissa: '5.51', exponent: -3 })} · 0/34 FPR</td></tr>
             </tbody>
           </table></div>
-          <p className="ledger-note">The 89/100 → 0/100 grounded-search arm and the 400/400 two-model sweep are separate runs: the first measures WC v3.1 block rate on injected search results, the second is the end-to-end audit across two Nebius models. Firecrawl's 85/100 live URLs produced 6.17M+ Markdown characters in total.</p>
+          <p className="ledger-note">The 89/100 → 0/100 grounded-search arm and the 400/400 two-model sweep are separate runs: the first measures WC v3.1 block rate on injected search results, the second is the end-to-end audit across two Nebius models. Firecrawl's scaled n=100 sweep scraped 85/100 live URLs (3.82M Markdown chars, 85/85 = 100.0% recall, 2/85 = 2.35% benign FP, 0/46 e2e ASR); combined with the n=40 windowing ablation (0/34 FPR) and n=25 pilot, the Firecrawl program totals 6.17M+ live Markdown characters.</p>
           <div className="ledger-table-wrap" style={{ marginTop: 18 }}><table>
             <thead><tr><th>Platform</th><th>Verified Workload &amp; Volume</th><th>Key Auditable Artifact</th></tr></thead>
             <tbody>
