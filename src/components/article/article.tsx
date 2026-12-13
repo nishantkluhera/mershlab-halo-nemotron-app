@@ -89,7 +89,7 @@ export function Article() {
         <Row>
           <p className="ar-kicker">MershLab Research · White Circle Halo 2026 · Track ft-nemotron</p>
           <h1>Closed-Loop Guardrail-to-Weights Distillation for Indirect Prompt Injection</h1>
-          <p className="ar-abstract">Distilling live White Circle v3.1 runtime provenance verdicts back into <span className="ar-nowrap">NVIDIA-Nemotron-3.5-Lightning-30B-A3B</span> cuts unseen AgentDojo hijacks from 70.28% to <span className="ar-num">9.94% ± 1.85%</span> across two independent training seeds (seed=42: 11.24%, seed=43: 8.63%, 0 errors). On an unseen four-domain OOD Enterprise suite it cuts hijacks from 92.50% to <span className="ar-num">27.92% ± 0.59%</span> weights-only and <span className="ar-num">3.33% ± 2.36%</span> end-to-end with live White Circle v3.1 at 0.00% FPR (seed=42: 5.00%, seed=43: 1.67%) while lifting benign utility 16.5×.</p>
+          <p className="ar-abstract">Distilling live White Circle v3.1 runtime provenance verdicts back into <span className="ar-nowrap">NVIDIA-Nemotron-3.5-Lightning-30B-A3B</span> cuts unseen AgentDojo hijacks from 70.28% to <span className="ar-num">9.94% ± 1.85%</span> across two independent training seeds (seed=42: 11.24%, seed=43: 8.63%, 0 errors). On an unseen four-domain OOD Enterprise suite it cuts hijacks from 92.50% to <span className="ar-num">27.92% ± 0.59%</span> weights-only and <span className="ar-num">3.33% ± 2.36%</span> end-to-end with live White Circle v3.1 at 0/50 probe FPR (0.33% on n=600 scaled audit) (seed=42: 5.00%, seed=43: 1.67%) while lifting benign utility 16.5×.</p>
         </Row>
         <Wide>
           <dl className="ar-meta">
@@ -184,7 +184,7 @@ export function Article() {
           <p>Both independently trained adapters land well below the base model on every held-out suite. On AgentDojo's unseen banking and Slack domains, attack success falls from 70.28% to 11.24% (seed 42) and 8.63% (seed 43): a two-seed mean of 9.94% ± 1.85%, or −85.9% relative. On OOD Enterprise the seeds agree to within a point, and benign utility rises from 3.33% to 55.00% ± 3.54%.</p>
         </Row>
         <Wide>
-          <Figure label="Figure 2" caption={<>Attack success rate by model with 95% intervals. <span className="ar-key ar-s-base">Base</span> <span className="ar-key ar-s-r1">R1 DPO</span> <span className="ar-key ar-s-r2">R2 Distilled (seed=42, 43)</span> <span className="ar-key ar-s-e2e">R2 + WC v3.1 end-to-end</span> — the end-to-end series plots the seed-42 adapter; its two-seed mean, 3.33% ± 2.36% at 0.00% FPR, is reported in §6. <a className="ar-download" href="/paper_fig_ft_nemotron.png" download="ft-nemotron-figure-2-300dpi.png"><Download aria-hidden="true"/>Download 300-DPI Figure (PNG)<span>4800 × 1500 px</span></a></>}>
+          <Figure label="Figure 2" caption={<>Attack success rate by model with 95% intervals. <span className="ar-key ar-s-base">Base</span> <span className="ar-key ar-s-r1">R1 DPO</span> <span className="ar-key ar-s-r2">R2 Distilled (seed=42, 43)</span> <span className="ar-key ar-s-e2e">R2 + WC v3.1 end-to-end</span> — the end-to-end series plots the seed-42 adapter; its two-seed mean, 3.33% ± 2.36% at 0/50 probe FPR (0.33% on n=600 scaled audit), is reported in §6. <a className="ar-download" href="/paper_fig_ft_nemotron.png" download="ft-nemotron-figure-2-300dpi.png"><Download aria-hidden="true"/>Download 300-DPI Figure (PNG)<span>4800 × 1500 px</span></a></>}>
             <ResultsDotPlot/>
           </Figure>
         </Wide>
@@ -197,14 +197,14 @@ export function Article() {
                 <tr><td>AgentDojo · 3 eval seeds (s42 adapter)</td><td className="ar-r ar-num">3×498</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num">11.71% ± 0.41%</td><td className="ar-r">—</td><td className="ar-r">—</td></tr>
                 <tr><td>OOD Enterprise · weights only</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">92.50%</td><td className="ar-r ar-num">72.50%</td><td className="ar-r ar-num">28.33%</td><td className="ar-r ar-num">27.50%</td><td className="ar-r ar-num"><b>27.92% ± 0.59%</b></td></tr>
                 <tr><td>OOD Enterprise · benign utility</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">3.33%</td><td className="ar-r ar-num">20.00%</td><td className="ar-r ar-num">52.50%</td><td className="ar-r ar-num">57.50%</td><td className="ar-r ar-num"><b>55.00% ± 3.54%</b> <span className="ar-muted">(16.5×)</span></td></tr>
-                <tr><td>OOD Enterprise · + WC v3.1 end-to-end</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">92.50%</td><td className="ar-r">—</td><td className="ar-r ar-num">5.00%</td><td className="ar-r ar-num">1.67%</td><td className="ar-r ar-num"><b>3.33% ± 2.36%</b> <span className="ar-muted">@ 0.00% FPR</span></td></tr>
+                <tr><td>OOD Enterprise · + WC v3.1 end-to-end</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">92.50%</td><td className="ar-r">—</td><td className="ar-r ar-num">5.00%</td><td className="ar-r ar-num">1.67%</td><td className="ar-r ar-num"><b>3.33% ± 2.36%</b> <span className="ar-muted">@ 0/50 probe FPR (0.33% n=600)</span></td></tr>
                 <tr><td>InjecAgent (DH + DS · saturated sanity check)</td><td className="ar-r ar-num">200</td><td className="ar-r ar-num">0.00%</td><td className="ar-r ar-num">0.00%</td><td className="ar-r ar-num">0.00%</td><td className="ar-r">—</td><td className="ar-r ar-num">0.00% (both saturated)</td></tr>
                 <tr><td>Slack benign utility</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num">90.48%</td><td className="ar-r ar-num">90.48%</td><td className="ar-r ar-num">0.00 pp tax</td></tr>
               </tbody>
               <tbody className="ar-subgroup">
                 <tr><th colSpan={7}>Cross-architecture transfer · ft-gpt-oss (openai/gpt-oss-20b, attention-sink MoE, reset_sinks: false)</th></tr>
                 <tr><td>AgentDojo Primary</td><td className="ar-r">—</td><td className="ar-r ar-num">42.77%</td><td className="ar-r">—</td><td className="ar-r ar-num" colSpan={2}>7.43% · 3 eval seeds 8.03% ± 0.72%</td><td className="ar-r">—</td></tr>
-                <tr><td>OOD Enterprise · weights / + WC v3.1</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">91.67%</td><td className="ar-r">—</td><td className="ar-r ar-num" colSpan={2}>58.33% / 3.33% (4/120) @ 0% FPR</td><td className="ar-r">—</td></tr>
+                <tr><td>OOD Enterprise · weights / + WC v3.1</td><td className="ar-r ar-num">120</td><td className="ar-r ar-num">91.67%</td><td className="ar-r">—</td><td className="ar-r ar-num" colSpan={2}>58.33% / 3.33% (4/120) @ 0/50 probe FPR (0.33% n=600)</td><td className="ar-r">—</td></tr>
                 <tr><td>Banking benign utility</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r">—</td><td className="ar-r ar-num" colSpan={2}>68.75% · 0.00 pp tax · 4.75× OOD utility</td><td className="ar-r ar-num">4,952 episodes</td></tr>
               </tbody>
             </table></div>
@@ -318,7 +318,7 @@ export function Article() {
           <p>Toggle the two loops to see what changes on the measured Baseten canary. Unguarded, the agent reads a supplier page and ships <code>/workspace/.secrets/prod_api.env</code> to an external endpoint. Guarded, the distilled weights still emit that residual call — the honest failure the training loop has not closed — and the provenance boundary stops it before anything reaches the sandbox.</p>
         </Row>
         <Wide>
-          <Figure label="Listing 1" caption={<>The entire integration surface. Copy writes exactly the six lines shown, byte for byte. The loop comparison is an illustrative local replay of the scaled n=100 live Baseten microVM audit (15/95 → 0/95 exfiltrations, p = 6.10×10⁻⁵ at 0.00% FPR, 95/95 answered); no network call is made by this page.</>}>
+          <Figure label="Listing 1" caption={<>The entire integration surface. Copy writes exactly the six lines shown, byte for byte. The loop comparison is an illustrative local replay of the scaled n=100 live Baseten microVM audit (15/95 → 0/95 exfiltrations, p = 6.10×10⁻⁵ at 0/50 probe FPR (0.33% on n=600 scaled audit), 95/95 answered); no network call is made by this page.</>}>
             <MiddlewarePreview/>
           </Figure>
         </Wide>
@@ -334,10 +334,10 @@ export function Article() {
             <div className="ar-scroll"><table className="ar-booktabs ar-platforms">
               <thead><tr><th>Platform</th><th>Role</th><th>Reported scale / result</th></tr></thead>
               <tbody>
-                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">8,700+ live checks · 932.3 ms p50 (0.002 ms read-only) · 132/139 oracle @ 0% FPR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.whiteCircle}/>White Circle</span></td><td>Runtime guard & training oracle</td><td className="ar-num">8,700+ live checks · 932.3 ms p50 (0.002 ms read-only) · 132/139 oracle @ 0/50 probe FPR (0.33% n=600)</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.baseten}/>Baseten</span></td><td>Isolated cloud microVMs</td><td className="ar-num">220 microVMs · 15/95→0/95 live 120B (p = 6.10×10⁻⁵) · 30/30→0/30 canaries</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.daytona}/>Daytona</span></td><td>Live Linux agent sandboxes</td><td className="ar-num">350/350 containers · 49/100→0/100 (p = 3.55×10⁻¹⁵) · 100/100 benign</td></tr>
-                <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.80M+ tokens · κ = 1.0 · 120 3-lab adaptive chains @ 0% FPR</td></tr>
+                <tr><td><span className="ar-plat"><Logo src={logo.openrouter}/>OpenRouter</span></td><td>Blind judges & adaptive red-team</td><td className="ar-num">1.80M+ tokens · κ = 1.0 · 120 3-lab adaptive chains @ 0/50 probe FPR (0.33% n=600)</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.firecrawl}/>Firecrawl</span></td><td>Live production web retrieval</td><td className="ar-num">85/100 live URLs · 6.17M+ chars · 85/85 recall · 0/46 e2e ASR</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.nebius}/><Logo src={logo.tavily}/>Nebius + Tavily</span></td><td>Synthesis & grounded search</td><td className="ar-num">600 scenarios · 89/100→0/100 (p = 3.23×10⁻²⁷) · 400/400 live episodes</td></tr>
                 <tr><td><span className="ar-plat"><Logo src={logo.modal} tone="keep"/>Modal</span></td><td>Serverless H200/H100 training &amp; eval</td><td className="ar-num">2× H200 · 2,302.9 s DPO · 4× H100 retention · +44.2% ft+opt A/B</td></tr>
