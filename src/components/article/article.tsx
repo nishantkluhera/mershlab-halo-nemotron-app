@@ -70,7 +70,7 @@ const reproduce = 'bash mershlab/run_ft_nemotron_eval.sh --adapter nishantluhera
 const bibtex = `@misc{luhera2026closedloop,
   title  = {Closed-Loop Guardrail-to-Weights Distillation
             for Indirect Prompt Injection},
-  author = {Luhera, Nishant},
+  author = {Luhera, Nishant and Gupta, Mohak},
   year   = {2026},
   month  = dec,
   note   = {MershLab Research. White Circle Halo Competition 2026,
