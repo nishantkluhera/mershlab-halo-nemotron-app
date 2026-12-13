@@ -7,6 +7,7 @@ import { useReadingProgress } from '@/hooks/use-reading-progress';
 import { CopyButton } from '@/components/publication/primitives';
 import { PipelineSchematic, ResultsDotPlot } from './figures';
 import { FunnelLab } from './funnel-lab';
+import { FailureTaxonomyLab } from './failure-taxonomy-lab';
 import { LiveAttackReplay } from './live-attack-replay';
 import { LiveGuardSandbox } from './live-guard-sandbox';
 import { MershLabMark } from './mershlab-mark';
@@ -230,6 +231,9 @@ export function Article() {
           <p>Weights-only OOD Enterprise ASR also remains at 27.92% under authority spoofing; pairing the distilled weights with live White Circle v3.1 windowing brings end-to-end OOD ASR to 5.00% (6/120) on seed 42 and 1.67% (2/120) on seed 43 (2-seed mean 3.33% ± 2.36% at 0.00% FPR). Our tool-disjointness constraint excludes shared tools, not shared phrasing, so OOD Enterprise, InjecAgent and Baseten OS evaluations are included as independent checks. Merging Mamba-2 <code>out_proj</code> LoRA weights requires a one-line peft bypass (peft#4254).</p>
           <p>The conclusion we draw is architectural: weights and runtime guard must co-evolve. Each round of runtime verdicts becomes the next round of training data, and the guard stays in place for the residual the weights have not yet learned.</p>
         </Row>
+        <Wide>
+          <FailureTaxonomyLab/>
+        </Wide>
       </Section>
 
       <Section id="universal-law" n={6} title="Cross-Architecture Transfer: One Recipe Across Unrelated Models">
