@@ -96,7 +96,7 @@ export function Article() {
             <div>
               <dt>Author</dt>
               <dd>
-                Nishant Luhera <span className="ar-muted">(Team lead: @nishantkluhera)</span>
+                Nishant Luhera &amp; Mohak Gupta <span className="ar-muted">(Team lead: @nishantkluhera)</span>
                 <div className="ar-muted" style={{ marginTop: 2, fontSize: 11.5 }}>
                   <a href="https://github.com/nishantkluhera" target="_blank" rel="noreferrer">GitHub</a> ·{' '}
                   <a href="https://huggingface.co/nishantluhera" target="_blank" rel="noreferrer">Hugging Face</a> ·{' '}
