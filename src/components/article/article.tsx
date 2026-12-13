@@ -9,6 +9,7 @@ import { PipelineSchematic, ResultsDotPlot } from './figures';
 import { FunnelLab } from './funnel-lab';
 import { LiveAttackReplay } from './live-attack-replay';
 import { LiveGuardSandbox } from './live-guard-sandbox';
+import { MershLabMark } from './mershlab-mark';
 import { MiddlewarePreview } from './middleware-preview';
 import { SectionMinimap } from './section-minimap';
 import { SignificanceLedger } from './significance-ledger';
@@ -79,7 +80,7 @@ const bibtex = `@misc{luhera2026closedloop,
 export function Article() {
   const progressRef = useReadingProgress<HTMLDivElement>();
   return <div className="ar">
-    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand">MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><LedgerCta/><ThemeToggle/></nav></div><div className="ar-progress-track" aria-hidden="true"><div ref={progressRef} className="ar-progress"/></div></header>
+    <header className="ar-bar"><div className="ar-bar-inner"><Link to="/" className="ar-bar-brand"><MershLabMark size={20}/>MershLab Research</Link><nav aria-label="Site"><Link to="/" aria-current="page">Article</Link><span aria-hidden="true">·</span><LedgerCta/><ThemeToggle/></nav></div><div className="ar-progress-track" aria-hidden="true"><div ref={progressRef} className="ar-progress"/></div></header>
     <SectionMinimap/>
 
     <article>
@@ -107,7 +108,7 @@ export function Article() {
             <div><dt>Artifacts</dt><dd><code>{release.artifacts}/{release.artifacts}</code> verified JSONs · <code>{release.evalErrors}</code> errors · <Link to="/details" className="ar-meta-ledger">Technical Ledger <span aria-hidden="true">→</span></Link></dd></div>
           </dl>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
-            <a href="#live-sandbox" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--ar-accent)', background: 'var(--ar-accent-soft, rgba(185,56,21,0.08))', color: 'var(--ar-accent)', fontSize: 12.5, fontWeight: 600, textDecoration: 'none' }}>⚡ Try MershGuard Live (Modal + WC v3.1) ↓</a>
+            <a href="#live-sandbox" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--ar-accent)', background: 'var(--ar-accent-soft, rgba(0,102,255,0.08))', color: 'var(--ar-accent)', fontSize: 12.5, fontWeight: 600, textDecoration: 'none' }}>⚡ Try MershGuard Live (Modal + WC v3.1) ↓</a>
             <a href="#trajectories" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--ar-rule)', background: 'var(--ar-plate)', color: 'var(--ar-ink)', fontSize: 12.5, fontWeight: 500, textDecoration: 'none' }}>▶ Live Attack Replay (570 Containers) ↓</a>
             <a href="#deploy" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--ar-rule)', background: 'var(--ar-plate)', color: 'var(--ar-ink)', fontSize: 12.5, fontWeight: 500, textDecoration: 'none' }}>Drop-in Guard SDK (0.002 ms fast-path) ↓</a>
             <a href="#universal-law" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, border: '1px solid var(--ar-rule)', background: 'var(--ar-plate)', color: 'var(--ar-ink)', fontSize: 12.5, fontWeight: 500, textDecoration: 'none' }}>3 Architectures + 44.2% ft+opt ↓</a>
